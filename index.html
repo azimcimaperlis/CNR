@@ -124,6 +124,10 @@ svg.no-vec .it:not(.zone) { display: none; }
 .tour .cs { font-size: 14px; min-height: 9em; }
 
 .tour-nav { display: flex; gap: 6px; }
+.steps { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; margin: 4px 0 6px; }
+.steps button { border: 1px solid var(--line); background: none; border-radius: 4px; padding: 7px 0; cursor: pointer; font: 600 13px var(--font-mono); color: var(--ink); }
+.steps button:hover { border-color: var(--muted); }
+.steps button.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .tb { border: 1px solid var(--line); background: none; border-radius: 4px; padding: 6px 12px; cursor: pointer; font-size: 13.5px; }
 .tb.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
 .tb:disabled { opacity: .4; cursor: default; }
@@ -238,6 +242,7 @@ footer { font-size: 12.5px; color: var(--muted); }
           <span class="eyebrow" id="tour-step">Lawatan berpandu</span>
           <div class="tour-nav"><button class="tb" id="tour-prev" type="button" disabled>Sebelum</button><button class="tb primary" id="tour-next" type="button">Mula</button></div>
         </div>
+        <div class="steps" id="tour-steps" role="group" aria-label="Pilih langkah"></div>
         <div class="ct" id="tour-t">Ikut perjalanan air hujan dalam 8 langkah</div>
         <div class="cs" id="tour-s">Tekan Mula. Setiap langkah menyerlahkan satu bahagian cadangan pada pelan dan menerangkannya dalam bahasa mudah.</div>
       </div>
@@ -677,6 +682,13 @@ const TOUR = [
   { t: "Sementara menunggu siap", ids: ["checkdam", "deslA", "gravA", "deslB", "deslC", "gravB"], s: "Kerja dijangka 6 bulan. Sementara itu, empangan kecil (check dam) dipasang dalam longkang untuk menahan habuk, enapan tebal dalam longkang dan sump dikorek keluar, dan penapis kerikil yang sedia ada diservis atau diganti." }
 ];
 let ti = -1;
+TOUR.forEach((st, i) => {
+  const b = document.createElement("button");
+  b.type = "button"; b.textContent = i + 1; b.title = st.t;
+  b.setAttribute("aria-label", `Langkah ${i + 1}: ${st.t}`);
+  b.addEventListener("click", () => tourGo(i));
+  $("tour-steps").appendChild(b);
+});
 function highlight(ids, work) {
   select(null); multi = new Set(ids);
   svg.classList.add("has-sel");
@@ -698,6 +710,7 @@ function tourGo(i) {
   $("tour-next").textContent = ti === TOUR.length - 1 ? "Ulang dari mula" : "Seterusnya";
   $("tour-step").textContent = `Langkah ${ti + 1} daripada ${TOUR.length}`;
   $("tour-t").textContent = st.t; $("tour-s").textContent = st.s;
+  [...$("tour-steps").children].forEach((b, i) => { b.classList.toggle("on", i === ti); b.setAttribute("aria-pressed", i === ti); });
   preset(true, true, false, false);
   ITEMS.forEach(it => { if (st.ids.includes(it.id) && !vis[it.id]) { vis[it.id] = true; $("c-" + it.id).checked = true; } });
   applyVis();
