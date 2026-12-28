@@ -44,22 +44,24 @@
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { color-scheme: light; }
-body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.5; }
+html { color-scheme: light; height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.5; height: 100%; }
 button, input { font: inherit; color: inherit; }
 button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-.wrap { max-width: 1500px; margin: 0 auto; padding: 18px 16px 40px; }
-header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; padding-bottom: 12px; border-bottom: 2px solid var(--ink); margin-bottom: 16px; }
-h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.4rem, 3vw, 2rem); line-height: 1.1; margin: 0; text-wrap: balance; }
+.wrap { height: 100%; display: flex; flex-direction: column; padding: 10px 16px 12px; padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
+header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 24px; padding-bottom: 8px; border-bottom: 2px solid var(--ink); margin-bottom: 10px; }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.15rem, 2vw, 1.5rem); line-height: 1.1; margin: 0; text-wrap: balance; }
 .ref { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
-.grid { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(300px, 1fr); gap: 18px; align-items: start; }
-@media (max-width: 900px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+.grid { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 22px clamp(320px, 27vw, 400px); grid-template-rows: minmax(0, 1fr); gap: 0 10px; }
+.grid.closed { grid-template-columns: minmax(0, 1fr) 22px; }
+.grid.closed .panel { display: none; }
+@media (max-width: 900px) { html, body, .wrap { height: auto; } .wrap { display: block; padding-bottom: 32px; } .grid, .grid.closed { display: block; } .grid.closed .panel { display: flex; } .handle { display: none; } }
 
 /* ---- stage ---- */
-.stage-col { position: sticky; top: 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-@media (max-width: 900px) { .stage-col { position: static; } }
-.stage { position: relative; height: min(calc(100vh - 300px), 860px); min-height: 380px; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
-@media (max-width: 900px) { .stage { height: 64vh; } }
+.stage-col { display: flex; flex-direction: column; gap: 8px; min-width: 0; min-height: 0; }
+@media (max-width: 900px) { .stage-col { margin-bottom: 16px; } }
+.stage { position: relative; flex: 1; min-height: 300px; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+@media (max-width: 900px) { .stage { flex: none; height: 62vh; } }
 .stage.drag { cursor: grabbing; }
 .world { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; --k: 1; }
 .world img, .world svg { position: absolute; left: 0; top: 0; display: block; max-width: none; pointer-events: none; -webkit-user-drag: none; }
@@ -103,15 +105,15 @@ svg.no-vec .it:not(.zone) { display: none; }
 .north::before { content: ""; display: block; margin: 0 auto 3px; border: 6px solid transparent; border-bottom: 14px solid var(--paper-ink); border-top: 0; width: 0; }
 .loading { position: absolute; inset: 0; display: grid; place-items: center; font: 13px var(--font-mono); color: #5b6662; background: var(--paper); text-align: center; padding: 16px; }
 
-.caption { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--cap, var(--line)); border-radius: 6px; padding: 9px 12px; display: flex; gap: 10px; align-items: flex-start; min-height: 46px; }
+.caption { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--cap, var(--line)); border-radius: 6px; padding: 7px 12px; display: flex; gap: 10px; align-items: flex-start; min-height: 46px; flex: none; }
 .caption .ct { font-weight: 600; }
 .caption .cs { color: var(--muted); font-size: 13.5px; }
 .caption .grow { flex: 1; min-width: 0; }
 .x { border: 1px solid var(--line); background: none; border-radius: 4px; width: 30px; height: 30px; cursor: pointer; flex: none; }
 
-.intro { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
-@media (max-width: 900px) { .intro { grid-template-columns: minmax(0, 1fr); } }
-.intro-card { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; }
+.intro { display: flex; flex-direction: column; gap: 12px; }
+
+.intro-card { padding: 0; }
 .intro-card p { margin: 4px 0 0; font-size: 14.5px; max-width: 65ch; }
 .intro-card .big { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; }
 .intro-card .small { font-size: 13px; color: var(--muted); }
@@ -119,8 +121,8 @@ svg.no-vec .it:not(.zone) { display: none; }
 .tour-head { display: flex; justify-content: space-between; align-items: center; gap: 8px 12px; flex-wrap: wrap; }
 .tour-head .eyebrow { margin: 0; }
 .tour .ct { font-family: var(--font-display); font-weight: 600; font-size: 1.08rem; }
-.tour .cs { font-size: 14px; min-height: 4.5em; max-width: 75ch; }
-@media (max-width: 900px) { .tour .cs { min-height: 9em; } }
+.tour .cs { font-size: 14px; min-height: 9em; }
+
 .tour-nav { display: flex; gap: 6px; }
 .tb { border: 1px solid var(--line); background: none; border-radius: 4px; padding: 6px 12px; cursor: pointer; font-size: 13.5px; }
 .tb.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
@@ -130,7 +132,7 @@ svg.no-vec .it:not(.zone) { display: none; }
 .key i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; background: var(--c); }
 .fig { margin: 0; }
 .fig-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); padding: 8px; }
-.fig svg { display: block; width: 100%; min-width: 430px; height: auto; color: var(--ink); font-family: var(--font-body); font-size: 12.5px; }
+.fig svg { display: block; width: 100%; min-width: 300px; height: auto; color: var(--ink); font-family: var(--font-body); font-size: 12.5px; }
 .dg-water { fill: #2f8fe0; fill-opacity: .22; }
 .fig figcaption { font-size: 13.5px; color: var(--muted); margin-top: 6px; }
 .gloss { display: flex; flex-direction: column; gap: 9px; margin: 0; font-size: 14px; }
@@ -140,14 +142,17 @@ svg.no-vec .it:not(.zone) { display: none; }
 .dl-h { font: 11px var(--font-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 8px 0 3px; }
 
 /* ---- panel ---- */
-.panel { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.panel { display: flex; flex-direction: column; gap: 20px; min-width: 0; min-height: 0; overflow-y: auto; padding: 0 6px 24px 2px; scrollbar-gutter: stable; }
+@media (max-width: 900px) { .panel { overflow: visible; padding: 0; } }
+.handle { border: 1px solid var(--line); background: var(--surface); border-radius: 6px; cursor: pointer; padding: 0; font: 600 14px var(--font-mono); color: var(--muted); }
+.handle:hover { color: var(--ink); border-color: var(--muted); }
 .eyebrow { font-family: var(--font-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 3px; }
 h2 { font-family: var(--font-display); font-weight: 600; font-size: 1.12rem; margin: 0 0 8px; }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 12px; }
-.seg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 5px; overflow: hidden; margin-bottom: 10px; }
+.seg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 5px; overflow: hidden; margin-bottom: 10px; }
 .seg button { border: 0; background: none; padding: 8px 6px; cursor: pointer; font-size: 13.5px; border-right: 1px solid var(--line); }
 .seg button:last-child { border-right: 0; }
-@media (max-width: 480px) { .seg { grid-template-columns: repeat(2, minmax(0, 1fr)); } .seg button:nth-child(2) { border-right: 0; } .seg button:nth-child(-n+2) { border-bottom: 1px solid var(--line); } }
+.seg button:nth-child(2) { border-right: 0; } .seg button:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
 .seg button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
 .lay { display: flex; flex-direction: column; gap: 7px; }
 .lay label { display: flex; gap: 9px; align-items: center; cursor: pointer; }
@@ -185,7 +190,7 @@ h2 { font-family: var(--font-display); font-weight: 600; font-size: 1.12rem; mar
 .qs { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 7px; font-size: 14px; }
 .qs b { font-weight: 600; }
 .note { background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 6px; padding: 10px 12px; font-size: 13.5px; }
-footer { margin-top: 26px; font-size: 12.5px; color: var(--muted); }
+footer { font-size: 12.5px; color: var(--muted); }
 </style>
 </head>
 <body>
@@ -195,32 +200,9 @@ footer { margin-top: 26px; font-size: 12.5px; color: var(--muted); }
     <div class="ref">Lukisan CNR/CIMA/3392/03–07/15 · 20.09.2026</div>
   </header>
 
-  <section class="intro" aria-label="Ringkasan dalam bahasa mudah">
-    <div class="intro-card">
-      <div class="eyebrow">Masalahnya</div>
-      <p>Arang batu dan black carbon disimpan di tempat terbuka. Bila hujan lebat, air membawa habuk hitam itu ke dalam longkang plant dan seterusnya ke Sungai Chuping. Habuk itu mendap dalam longkang sampai longkang jadi cetek. Workshop pula selalu banjir kilat kerana tanahnya rendah dan tiada longkang yang membawa air keluar.</p>
-    </div>
-    <div class="intro-card">
-      <div class="eyebrow">Apa yang CNR cadangkan</div>
-      <p>Kumpulkan semua arang di satu kawasan di utara plant. Kepung kawasan itu dengan longkang supaya air kotor tak boleh lari. Alirkan air kotor itu ke satu kolam panjang; di situ habuk jatuh ke dasar dan hanya air yang sudah jernih keluar. Bina jalan konkrit dan pencuci tayar untuk lori, serta satu longkang baharu untuk workshop.</p>
-    </div>
-    <div class="intro-card">
-      <div class="eyebrow">Kos dan tempoh</div>
-      <p><span class="big">RM2.09 juta</span>, kira-kira 6 bulan kerja.</p>
-      <p class="small">Paling besar: kerja konkrit RM842 ribu (jalan dan kolam) dan saliran RM727 ribu (longkang dan sump). Selebihnya: tembok RM189 ribu, kerja tanah RM95 ribu, kos am RM90 ribu, tandas RM68 ribu, peruntukan sementara RM50 ribu, kerja roboh RM25 ribu.</p>
-    </div>
-  </section>
 
   <div class="grid">
     <div class="stage-col">
-      <div class="tour" id="tour">
-        <div class="tour-head">
-          <span class="eyebrow" id="tour-step">Lawatan berpandu</span>
-          <div class="tour-nav"><button class="tb" id="tour-prev" type="button" disabled>Sebelum</button><button class="tb primary" id="tour-next" type="button">Mula</button></div>
-        </div>
-        <div class="ct" id="tour-t">Ikut perjalanan air hujan dalam 8 langkah</div>
-        <div class="cs" id="tour-s">Tekan Mula. Setiap langkah menyerlahkan satu bahagian cadangan pada pelan dan menerangkannya dalam bahasa mudah.</div>
-      </div>
       <div class="stage" id="stage" aria-label="Pelan pandangan atas plant">
         <div class="world" id="world">
           <img id="L-base" src="base.webp" alt="Pelan ukur sedia ada" draggable="false">
@@ -248,7 +230,38 @@ footer { margin-top: 26px; font-size: 12.5px; color: var(--muted); }
       </div>
     </div>
 
-    <div class="panel">
+    <button class="handle" id="handle" type="button" aria-label="Sorok panel kanan" aria-expanded="true" title="Sorok atau buka panel">›</button>
+
+    <div class="panel" id="panel">
+      <div class="tour" id="tour">
+        <div class="tour-head">
+          <span class="eyebrow" id="tour-step">Lawatan berpandu</span>
+          <div class="tour-nav"><button class="tb" id="tour-prev" type="button" disabled>Sebelum</button><button class="tb primary" id="tour-next" type="button">Mula</button></div>
+        </div>
+        <div class="ct" id="tour-t">Ikut perjalanan air hujan dalam 8 langkah</div>
+        <div class="cs" id="tour-s">Tekan Mula. Setiap langkah menyerlahkan satu bahagian cadangan pada pelan dan menerangkannya dalam bahasa mudah.</div>
+      </div>
+
+      <section>
+        <div class="eyebrow">Ringkasan dalam bahasa mudah</div>
+        <h2>Apa cerita cadangan ini</h2>
+        <div class="card intro">
+          <div class="intro-card">
+            <div class="eyebrow">Masalahnya</div>
+            <p>Arang batu dan black carbon disimpan di tempat terbuka. Bila hujan lebat, air membawa habuk hitam itu ke dalam longkang plant dan seterusnya ke Sungai Chuping. Habuk itu mendap dalam longkang sampai longkang jadi cetek. Workshop pula selalu banjir kilat kerana tanahnya rendah dan tiada longkang yang membawa air keluar.</p>
+          </div>
+          <div class="intro-card">
+            <div class="eyebrow">Apa yang CNR cadangkan</div>
+            <p>Kumpulkan semua arang di satu kawasan di utara plant. Kepung kawasan itu dengan longkang supaya air kotor tak boleh lari. Alirkan air kotor itu ke satu kolam panjang; di situ habuk jatuh ke dasar dan hanya air yang sudah jernih keluar. Bina jalan konkrit dan pencuci tayar untuk lori, serta satu longkang baharu untuk workshop.</p>
+          </div>
+          <div class="intro-card">
+            <div class="eyebrow">Kos dan tempoh</div>
+            <p><span class="big">RM2.09 juta</span>, kira-kira 6 bulan kerja.</p>
+            <p class="small">Paling besar: kerja konkrit RM842 ribu (jalan dan kolam) dan saliran RM727 ribu (longkang dan sump). Selebihnya: tembok RM189 ribu, kerja tanah RM95 ribu, kos am RM90 ribu, tandas RM68 ribu, peruntukan sementara RM50 ribu, kerja roboh RM25 ribu.</p>
+          </div>
+        </div>
+      </section>
+
       <section>
         <div class="eyebrow">Tampal lapisan</div>
         <h2>Apa yang dipaparkan</h2>
@@ -279,32 +292,32 @@ footer { margin-top: 26px; font-size: 12.5px; color: var(--muted); }
         <h2>Macam mana kolam enapan berfungsi</h2>
         <figure class="fig">
           <div class="fig-scroll">
-            <svg viewBox="0 0 480 196" role="img" aria-label="Kolam enapan dilihat dari atas. Air kotor masuk di dua hujung, berliku melalui baffle, bergerak perlahan sehingga habuk jatuh ke dasar, dan air jernih keluar di tengah.">
+            <svg viewBox="0 0 340 190" role="img" aria-label="Kolam enapan dilihat dari atas. Air kotor masuk di dua hujung, berliku melalui baffle, bergerak perlahan sehingga habuk jatuh ke dasar, dan air jernih keluar di tengah.">
               <defs><marker id="dg-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
-              <rect x="30" y="80" width="420" height="50" class="dg-water"/>
-              <path d="M225 80H30V130H450V80H255" fill="none" stroke="currentColor" stroke-width="2.5"/>
-              <g stroke="currentColor" stroke-width="4">
-                <line x1="56" y1="80" x2="56" y2="112"/><line x1="76" y1="130" x2="76" y2="98"/><line x1="96" y1="80" x2="96" y2="112"/><line x1="116" y1="130" x2="116" y2="98"/>
-                <line x1="424" y1="80" x2="424" y2="112"/><line x1="404" y1="130" x2="404" y2="98"/><line x1="384" y1="80" x2="384" y2="112"/><line x1="364" y1="130" x2="364" y2="98"/>
+              <rect x="20" y="80" width="300" height="50" class="dg-water"/>
+              <path d="M158 80H20V130H320V80H182" fill="none" stroke="currentColor" stroke-width="2.5"/>
+              <g stroke="currentColor" stroke-width="3.5">
+                <line x1="40" y1="80" x2="40" y2="112"/><line x1="56" y1="130" x2="56" y2="98"/><line x1="72" y1="80" x2="72" y2="112"/><line x1="88" y1="130" x2="88" y2="98"/>
+                <line x1="300" y1="80" x2="300" y2="112"/><line x1="284" y1="130" x2="284" y2="98"/><line x1="268" y1="80" x2="268" y2="112"/><line x1="252" y1="130" x2="252" y2="98"/>
               </g>
               <g fill="none" stroke="currentColor" stroke-width="1.5">
-                <line x1="2" y1="121" x2="28" y2="121" marker-end="url(#dg-ar)"/>
-                <line x1="478" y1="121" x2="452" y2="121" marker-end="url(#dg-ar)"/>
-                <path d="M36 121H66V89H86V121H106V89H126V105H132"/>
-                <path d="M444 121H414V89H394V121H374V89H354V105H348"/>
-                <line x1="160" y1="105" x2="212" y2="105" stroke-dasharray="5 4" marker-end="url(#dg-ar)"/>
-                <line x1="320" y1="105" x2="268" y2="105" stroke-dasharray="5 4" marker-end="url(#dg-ar)"/>
-                <line x1="240" y1="98" x2="240" y2="46" marker-end="url(#dg-ar)"/>
+                <line x1="1" y1="121" x2="18" y2="121" marker-end="url(#dg-ar)"/>
+                <line x1="339" y1="121" x2="322" y2="121" marker-end="url(#dg-ar)"/>
+                <path d="M25 121H48V89H64V121H80V89H96V105H100"/>
+                <path d="M315 121H292V89H276V121H260V89H244V105H240"/>
+                <line x1="112" y1="105" x2="148" y2="105" stroke-dasharray="5 4" marker-end="url(#dg-ar)"/>
+                <line x1="228" y1="105" x2="192" y2="105" stroke-dasharray="5 4" marker-end="url(#dg-ar)"/>
+                <line x1="170" y1="98" x2="170" y2="46" marker-end="url(#dg-ar)"/>
               </g>
-              <g fill="currentColor"><circle cx="136" cy="92" r="2.2"/><circle cx="142" cy="120" r="2.2"/><circle cx="152" cy="88" r="2.2"/><circle cx="158" cy="116" r="2.2"/><circle cx="166" cy="97" r="2.2"/><circle cx="174" cy="122" r="2.2"/><circle cx="182" cy="90" r="2.2"/><circle cx="192" cy="118" r="2.2"/><circle cx="204" cy="95" r="2.2"/><circle cx="216" cy="120" r="2.2"/><circle cx="344" cy="92" r="2.2"/><circle cx="338" cy="120" r="2.2"/><circle cx="328" cy="88" r="2.2"/><circle cx="322" cy="116" r="2.2"/><circle cx="314" cy="97" r="2.2"/><circle cx="306" cy="122" r="2.2"/><circle cx="298" cy="90" r="2.2"/><circle cx="288" cy="118" r="2.2"/><circle cx="276" cy="95" r="2.2"/><circle cx="264" cy="120" r="2.2"/></g>
+              <g fill="currentColor"><circle cx="106" cy="92" r="2"/><circle cx="110" cy="120" r="2"/><circle cx="118" cy="88" r="2"/><circle cx="122" cy="114" r="2"/><circle cx="130" cy="98" r="2"/><circle cx="136" cy="122" r="2"/><circle cx="142" cy="90" r="2"/><circle cx="150" cy="116" r="2"/><circle cx="234" cy="92" r="2"/><circle cx="230" cy="120" r="2"/><circle cx="222" cy="88" r="2"/><circle cx="218" cy="114" r="2"/><circle cx="210" cy="98" r="2"/><circle cx="204" cy="122" r="2"/><circle cx="198" cy="90" r="2"/><circle cx="190" cy="116" r="2"/></g>
               <g fill="currentColor">
-                <text x="2" y="70">Air kotor masuk</text>
-                <text x="478" y="70" text-anchor="end">Air kotor masuk</text>
-                <text x="240" y="36" text-anchor="middle">Air jernih melimpah keluar</text>
-                <text x="86" y="150" text-anchor="middle">Baffle</text>
-                <text x="394" y="150" text-anchor="middle">Baffle</text>
-                <text x="240" y="150" text-anchor="middle">Arus perlahan, habuk jatuh</text>
-                <text x="240" y="182" text-anchor="middle">185 m panjang, 3.5 m lebar, purata 3.75 m dalam</text>
+                <text x="1" y="70">Air kotor masuk</text>
+                <text x="339" y="70" text-anchor="end">Air kotor masuk</text>
+                <text x="170" y="36" text-anchor="middle">Air jernih melimpah keluar</text>
+                <text x="64" y="150" text-anchor="middle">Baffle</text>
+                <text x="276" y="150" text-anchor="middle">Baffle</text>
+                <text x="170" y="150" text-anchor="middle">Habuk jatuh</text>
+                <text x="170" y="178" text-anchor="middle">185 m panjang, 3.5 m lebar, purata 3.75 m dalam</text>
               </g>
             </svg>
           </div>
@@ -378,9 +391,9 @@ footer { margin-top: 26px; font-size: 12.5px; color: var(--muted); }
       </section>
 
       <div class="note"><b>Had halaman ini.</b> Garisan longkang, kolam dan jalan diambil terus daripada vektor lukisan CNR, jadi kedudukannya tepat pada skala lukisan. Petak stor, tembok dan titik bernombor saya tanda dengan tangan, jadi boleh lari beberapa meter.<br><br><b>Peta aras.</b> Dibina daripada 1,469 aras tanah yang dibaca dari pelan ukur (03, 04/15); 1,324 daripadanya dalam lot. 56 aras invert longkang (IL) diasingkan, dan 9 titik yang lebih 1 m di bawah jiran (dasar sump atau longkang) dikeluarkan. Antara dua titik, aras dianggar secara garis lurus, jadi lekuk kecil di antara titik tak kelihatan. Dalam bangunan tiada titik ukur. Petak zon ialah anggaran saya; nombor zon dikira daripada titik ukur di dalamnya. Peta ini tunjuk bentuk tanah sahaja, bukan kapasiti longkang.</div>
+      <footer>Sumber: laporan akhir CNR/NCSI/3392/2026/001 (14.10.2026), Appendix B: Survey Plan 1–2 (03, 04/15; aras berdasarkan BM R5031, RL 14.757 m), Proposed Road and Drainage Site Plan 1–2 (05, 06/15), Proposed Road and Drainage Layout at Coal Storage (07/15). Ukur oleh Prismatic Survey. Halaman ini ringkasan untuk rujukan, bukan lukisan pembinaan.</footer>
     </div>
   </div>
-  <footer>Sumber: laporan akhir CNR/NCSI/3392/2026/001 (14.10.2026), Appendix B: Survey Plan 1–2 (03, 04/15; aras berdasarkan BM R5031, RL 14.757 m), Proposed Road and Drainage Site Plan 1–2 (05, 06/15), Proposed Road and Drainage Layout at Coal Storage (07/15). Ukur oleh Prismatic Survey. Halaman ini ringkasan untuk rujukan, bukan lukisan pembinaan.</footer>
 </div>
 
 <script>
@@ -640,6 +653,17 @@ function focusOn(it) {
   else if (a) { const nk = Math.max(k, 1.8); tx = stage.clientWidth / 2 - a[0] * nk; ty = stage.clientHeight / 2 - a[1] * nk; k = nk; apply(); }
 }
 $("cap-x").addEventListener("click", () => select(null));
+
+/* ---------- right panel: hide / show ---------- */
+const gridEl = document.querySelector(".grid"), handle = $("handle");
+function setPanel(open) {
+  gridEl.classList.toggle("closed", !open);
+  handle.textContent = open ? "›" : "‹";
+  handle.setAttribute("aria-expanded", open);
+  handle.setAttribute("aria-label", open ? "Sorok panel kanan" : "Buka panel kanan");
+}
+handle.addEventListener("click", () => setPanel(gridEl.classList.contains("closed")));
+handle.addEventListener("pointerenter", e => { if (e.pointerType === "mouse" && gridEl.classList.contains("closed")) setPanel(true); });
 
 /* ---------- guided tour ---------- */
 const TOUR = [
