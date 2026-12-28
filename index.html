@@ -117,7 +117,9 @@ svg.no-vec .it:not(.zone) { display: none; }
 .intro-card p { margin: 4px 0 0; font-size: 14.5px; max-width: 65ch; }
 .intro-card .big { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; }
 .intro-card .small { font-size: 13px; color: var(--muted); }
-.tour { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 6px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; }
+.note { margin-top: 16px; }
+.panel footer { margin-top: 14px; }
+.tour { margin-bottom: 14px; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 6px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; }
 .tour-head { display: flex; justify-content: space-between; align-items: center; gap: 8px 12px; flex-wrap: wrap; }
 .tour-head .eyebrow { margin: 0; }
 .tour .ct { font-family: var(--font-display); font-weight: 600; font-size: 1.08rem; }
@@ -146,7 +148,7 @@ svg.no-vec .it:not(.zone) { display: none; }
 .dl-h { font: 11px var(--font-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 8px 0 3px; }
 
 /* ---- panel ---- */
-.panel { display: flex; flex-direction: column; gap: 20px; min-width: 0; min-height: 0; overflow-y: auto; padding: 0 6px 24px 2px; scrollbar-gutter: stable; }
+.panel { display: flex; flex-direction: column; gap: 0; min-width: 0; min-height: 0; overflow-y: auto; padding: 0 6px 24px 2px; scrollbar-gutter: stable; }
 @media (max-width: 900px) { .panel { overflow: visible; padding: 0; } }
 .handle { border: 1px solid var(--line); background: var(--surface); border-radius: 6px; cursor: pointer; padding: 0; font: 600 14px var(--font-mono); color: var(--muted); }
 .handle:hover { color: var(--ink); border-color: var(--muted); }
@@ -172,7 +174,21 @@ h2 { font-family: var(--font-display); font-weight: 600; font-size: 1.12rem; mar
 .sum { margin: 0 0 10px; padding-left: 18px; display: flex; flex-direction: column; gap: 5px; font-size: 14px; }
 .group { border-top: 1px solid var(--line); }
 .group:last-child { border-bottom: 1px solid var(--line); }
-.gh { display: flex; align-items: center; gap: 9px; padding: 9px 2px 5px; font-family: var(--font-display); font-weight: 600; }
+.gh { display: flex; align-items: center; gap: 9px; padding: 0 2px; font-family: var(--font-display); font-weight: 600; }
+.gt { flex: 1; min-width: 0; display: flex; align-items: center; gap: 9px; background: none; border: 0; padding: 9px 2px 9px 0; cursor: pointer; color: inherit; font: inherit; text-align: left; }
+.gt .gtt { flex: 1; min-width: 0; }
+.gt .cnt { font: 400 12px var(--font-mono); color: var(--muted); }
+.gb { padding-bottom: 8px; }
+.chev { flex: none; width: 8px; height: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); margin: 0 4px 3px 2px; transition: transform .15s; }
+[aria-expanded="true"] > .chev { transform: rotate(-135deg); margin-bottom: -3px; }
+@media (prefers-reduced-motion: reduce) { .chev { transition: none; } }
+.panel > section { border-top: 1px solid var(--line); }
+.panel > section:last-of-type { border-bottom: 1px solid var(--line); }
+h2.sec-h { margin: 0; font-size: 1.05rem; }
+.sec-h button { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; background: none; border: 0; padding: 10px 2px; cursor: pointer; color: inherit; font: inherit; text-align: left; }
+.sec-h button:hover .sec-t, .gt:hover .gtt { text-decoration: underline; text-underline-offset: 3px; }
+.sec-h .eyebrow { display: block; font-weight: 400; }
+.sec-b { padding: 2px 0 16px; }
 .gh .dot { width: 11px; height: 11px; border-radius: 50%; background: var(--c); flex: none; }
 .gh small { font: 400 12.5px var(--font-body); color: var(--muted); }
 .row { display: grid; grid-template-columns: 17px minmax(0, 1fr); gap: 9px; align-items: start; padding: 2px 2px; }
@@ -510,12 +526,34 @@ let n = 0;
 ITEMS.forEach(it => { if (it.cat !== "aras") it.n = ++n; });
 
 /* ---------- list ---------- */
+function setOpen(btn, body, open) { body.hidden = !open; btn.setAttribute("aria-expanded", open); }
+function openSection(sec) { if (sec && sec._btn) setOpen(sec._btn, sec._body, true); }
+function reveal(it) {
+  const g = groups[it.cat]; if (!g) return;
+  setOpen(g.querySelector(".gt"), g.querySelector(".gb"), true);
+  openSection(g.closest("section"));
+  if (matchMedia("(min-width: 901px)").matches) rows[it.id].scrollIntoView({ block: "nearest" });
+}
+document.querySelectorAll(".panel > section").forEach((sec, i) => {
+  const eb = sec.querySelector(":scope > .eyebrow"), h = sec.querySelector(":scope > h2");
+  const body = document.createElement("div"); body.className = "sec-b"; body.id = "sec-" + i;
+  [...sec.children].forEach(ch => { if (ch !== eb && ch !== h) body.appendChild(ch); });
+  const btn = document.createElement("button"); btn.type = "button"; btn.setAttribute("aria-controls", body.id);
+  btn.innerHTML = `<span><span class="eyebrow">${eb.textContent}</span><span class="sec-t">${h.textContent}</span></span><span class="chev"></span>`;
+  eb.remove(); h.textContent = ""; h.className = "sec-h"; h.appendChild(btn); sec.appendChild(body);
+  sec._btn = btn; sec._body = body;
+  setOpen(btn, body, i < 2);
+  btn.addEventListener("click", () => setOpen(btn, body, body.hidden));
+});
 function buildList() {
 ITEMS.forEach(it => { byId[it.id] = it; vis[it.id] = true; });
 CATS.forEach(c => {
   const listEl = $(c.k === "zon" || c.k === "aras" ? "list-zon" : "list");
   const g = document.createElement("div"); g.className = "group cat-" + c.k;
-  g.innerHTML = `<div class="gh"><input type="checkbox" id="g-${c.k}" checked aria-label="Papar ${c.t}"><span class="dot"></span><span>${c.t} <small>${c.s}</small></span></div>`;
+  const n = ITEMS.filter(i => i.cat === c.k).length;
+  g.innerHTML = `<div class="gh"><input type="checkbox" id="g-${c.k}" checked aria-label="Papar ${c.t}"><button type="button" class="gt" aria-expanded="false" aria-controls="gb-${c.k}"><span class="dot"></span><span class="gtt">${c.t} <small>${c.s}</small></span><span class="cnt">${n}</span><span class="chev"></span></button></div><div class="gb" id="gb-${c.k}" hidden></div>`;
+  const gb = g.querySelector(".gb");
+  g.querySelector(".gt").addEventListener("click", () => setOpen(g.querySelector(".gt"), gb, gb.hidden));
   ITEMS.filter(i => i.cat === c.k).forEach(it => {
     const r = document.createElement("div"); r.className = "row"; r.id = "row-" + it.id;
     const dl = (it.d || []).map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("");
@@ -524,7 +562,7 @@ CATS.forEach(c => {
       <div class="detail" hidden>${it.p ? `<p>${it.p}</p>` : ""}${it.flag ? `<p class="flag">${it.flag}</p>` : ""}${dl ? `<div class="dl-h">Butiran teknikal</div><dl>${dl}</dl>` : ""}<p class="src">Rujukan: ${it.src}</p></div>`;
     r.querySelector("button").addEventListener("click", () => select(sel === it.id ? null : it.id, true));
     r.querySelector("input").addEventListener("change", e => { vis[it.id] = e.target.checked; if (!vis[it.id] && sel === it.id) select(null); syncGroup(c.k); applyVis(); });
-    g.appendChild(r); rows[it.id] = r;
+    gb.appendChild(r); rows[it.id] = r;
   });
   listEl.appendChild(g); groups[c.k] = g;
   g.querySelector(".gh input").addEventListener("change", e => {
@@ -650,6 +688,7 @@ function select(id, focus) {
   cap.style.setProperty("--cap", it ? `var(--c-${it.cat})` : "var(--line)");
   if (it && it.cat === "zon" && !lay.aras.checked) { lay.aras.checked = true; applyLayers(); }
   if (it && focus) focusOn(it);
+  if (it) reveal(it);
   placePins();
 }
 function focusOn(it) {
@@ -675,7 +714,7 @@ const TOUR = [
   { t: "Masalah hari ini", ids: ["stock"], work: 1, s: "Stok arang di utara terdedah kepada hujan. Air hujan membawa habuk arang ke dalam longkang dan ke selatan plant. Di workshop, air bertakung kerana tanahnya rendah dan tiada longkang keluar." },
   { t: "Kumpul arang di satu tempat", ids: ["store1", "store2", "pcw", "exwall"], s: "Dua petak hijau ialah tapak stor arang yang baharu. Tembok konkrit setinggi sekurang-kurangnya 2.4 m dipasang di sisinya supaya arang boleh ditimbun tinggi tanpa melimpah keluar. Bumbung stor ditanda sebagai kerja pihak lain." },
   { t: "Kepung dengan longkang keliling", ids: ["cutoff", "exdrainW", "exdrainE", "sumpup"], s: "Garisan biru ialah cut-off drain, longkang konkrit selebar 600 mm yang mengelilingi stor. Semua air hujan yang jatuh atas kawasan arang masuk ke sini, jadi air kotor tak bercampur dengan longkang lain." },
-  { t: "Mendapkan habuk dalam kolam", ids: ["pond", "baffleA", "baffleB", "culvert"], s: "Air kotor masuk ke kolam enapan, satu saluran konkrit sepanjang 185 m yang mengelilingi tapak stok arang lama. Air bergerak perlahan di dalamnya, jadi habuk jatuh ke dasar. Rajah kolam di bahagian senarai menunjukkan caranya." },
+  { t: "Mendapkan habuk dalam kolam", ids: ["pond", "baffleA", "baffleB", "culvert"], s: "Air kotor masuk ke kolam enapan, satu saluran konkrit sepanjang 185 m yang mengelilingi tapak stok arang lama. Air bergerak perlahan di dalamnya, jadi habuk jatuh ke dasar. Rajah “Macam mana kolam enapan berfungsi” di panel ini menunjukkan caranya." },
   { t: "Air jernih dibawa keluar", ids: ["outlet", "rail", "join"], s: "Bila kolam penuh, air di bahagian atas yang sudah jernih melimpah keluar. Longkang konkrit baharu membawanya ±560 m ke selatan di tepi landasan KTM, dan bersambung dengan longkang sedia ada." },
   { t: "Lori keluar tanpa bawa habuk", ids: ["road", "wash", "turn", "toilet"], s: "Jalan konkrit selebar 8 m dibina untuk lori ke stor. Sebelum keluar, lori lalu di pencuci tayar automatik supaya habuk tak dibawa ke jalan lain. Di hujung jalan ada tempat lori berpusing dan tandas." },
   { t: "Selesaikan banjir workshop", ids: ["transfer"], s: "Longkang baharu selebar 600 mm dipasang di tiga sisi workshop. Ia mengumpul air yang selama ini bertakung dan menghantarnya ke longkang konkrit besar di utara workshop." },
@@ -715,6 +754,7 @@ function tourGo(i) {
   ITEMS.forEach(it => { if (st.ids.includes(it.id) && !vis[it.id]) { vis[it.id] = true; $("c-" + it.id).checked = true; } });
   applyVis();
   highlight(st.ids, st.work);
+  if (ti === 3) openSection(document.querySelector(".fig").closest("section"));
 }
 $("tour-next").addEventListener("click", () => tourGo(ti === TOUR.length - 1 ? 0 : ti + 1));
 $("tour-prev").addEventListener("click", () => tourGo(ti - 1));
