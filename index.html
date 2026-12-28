@@ -102,12 +102,21 @@ svg.no-vec .it:not(.zone) { display: none; }
 .pin { position: absolute; left: 0; top: 0; min-width: 22px; height: 22px; margin: -11px 0 0 -11px; padding: 0 3px; border-radius: 11px; border: 2px solid var(--paper);
   background: var(--c); color: #fff; font: 600 11.5px/18px var(--font-mono); text-align: center; cursor: pointer; pointer-events: auto; box-shadow: 0 1px 3px rgba(0,0,0,.4); }
 .pin .nm { display: none; }
-.pin.named { display: inline-flex; align-items: center; gap: 5px; padding: 0 9px 0 6px; white-space: nowrap; }
-.pin.named .nm { display: inline; font: 600 12px/18px var(--font-body); letter-spacing: 0; }
-.pin.named.al { flex-direction: row-reverse; padding: 0 6px 0 9px; transform: translateX(calc(-100% + 22px)); }
+.pin.named { display: inline-flex; align-items: stretch; gap: 0; padding: 0; white-space: nowrap; background: #fff; color: var(--paper-ink); border: 1.5px solid var(--c); border-radius: 5px; overflow: hidden; box-shadow: 0 0 0 2px rgba(255,255,255,.8); }
+.pin.named > span:first-child { background: var(--c); color: #fff; min-width: 21px; padding: 0 4px; line-height: 19px; }
+.pin.named .nm { display: inline; font: 600 12px/19px var(--font-body); letter-spacing: 0; padding: 0 7px 0 6px; }
+.pin.named.al { flex-direction: row-reverse; transform: translateX(calc(-100% + 22px)); }
+.pin.call { margin: 0; }
 .pin.sel { background: var(--paper-ink); transform: scale(1.25); z-index: 2; }
-.pin.named.sel { transform: none; }
+.pin.named.sel { transform: none; background: #fff; border-color: var(--paper-ink); box-shadow: 0 0 0 2px var(--paper-ink); }
+.pin.named.sel > span:first-child { background: var(--paper-ink); }
 .pin.named.al.sel { transform: translateX(calc(-100% + 22px)); }
+.leads { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.leads .lh { stroke: #fff; stroke-opacity: .85; stroke-width: 4.5; stroke-linecap: round; }
+.leads .lv { stroke: var(--c); stroke-width: 1.8; stroke-linecap: round; }
+.leads circle { fill: var(--c); stroke: #fff; stroke-width: 1.6; }
+.leads .dim { opacity: .35; }
+.leads .on .lv { stroke: var(--paper-ink); stroke-width: 2.4; } .leads .on circle { fill: var(--paper-ink); }
 .lbl { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%) rotate(var(--r, 0deg)); font: 600 10.5px/1.1 var(--font-display); letter-spacing: .1em; text-transform: uppercase; color: #5a645f; white-space: nowrap; pointer-events: none;
   text-shadow: 0 0 2px #fbfaf6, 0 0 3px #fbfaf6, 0 0 4px #fbfaf6; }
 .lbl.w { color: #2a6aa6; font-style: italic; text-shadow: 0 0 2px #fff, 0 0 3px #fff; }
@@ -169,7 +178,7 @@ svg.no-vec .it:not(.zone) { display: none; }
 .tb.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
 .tb:disabled { opacity: .4; cursor: default; }
 .key { display: flex; flex-wrap: wrap; gap: 3px 12px; padding-left: 26px; font-size: 12.5px; color: var(--muted); }
-.key span { white-space: nowrap; }
+.key span { white-space: normal; }
 .key i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; background: var(--c); }
 .fig { margin: 0; }
 .fig-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); padding: 8px; }
@@ -266,6 +275,7 @@ footer { font-size: 12.5px; color: var(--muted); }
           <img id="L-prop" src="prop.webp" alt="Lukisan cadangan CNR" draggable="false" hidden>
           <svg id="L-vec" xmlns="http://www.w3.org/2000/svg"></svg>
         </div>
+        <svg class="leads" id="leads" aria-hidden="true"></svg>
         <div class="pins" id="pins"><div class="probe" id="probe" hidden></div></div>
         <div class="views">
           <button class="zb txt" id="v-work" type="button">Kawasan kerja</button>
@@ -706,7 +716,16 @@ function readAt(cx, cy, pinIt) {
   ro.textContent = isNaN(z) ? "Tiada titik ukur berdekatan" : "Aras di sini ≈ " + z.toFixed(1) + " m";
   if (pinIt) { probe = [wx, wy]; placePins(); }
 }
-const SHORT = { pond: "Kolam enapan", road: "Jalan konkrit", pcw: "Tembok konkrit", cutoff: "Longkang keliling", rail: "Longkang ke selatan", transfer: "Longkang workshop", store1: "Stor arang", store2: "Stor arang" };
+const SHORT = { pond: "Kolam enapan", baffleA: "Tembok baffle", baffleB: "Tembok baffle", culvert: "Box culvert", road: "Jalan konkrit lori", turn: "Tempat lori pusing", wash: "Wheel wash", toilet: "Tandas",
+  pcw: "Tembok konkrit", cutoff: "Longkang keliling", outlet: "Longkang limpahan", rail: "Longkang ke selatan", join: "Sambung longkang lama", transfer: "Longkang workshop", stock: "Stok arang dialih",
+  exdrainW: "Longkang tanah ditimbus", exdrainE: "Longkang 0.9 m dibaiki", sumpup: "Sump dinaik taraf", exwall: "Tembok lama dibaiki", checkdam: "Check dam", deslA: "Kuras enapan", gravA: "Penapis kerikil",
+  deslB: "Kuras enapan", deslC: "Kuras enapan", gravB: "Penapis kerikil", store1: "Stor arang 83 × 85 m", store2: "Stor arang 30 × 85 m" };
+/* callout position per item in plan pixels: [x, y, side of the label that x refers to, 0 = no leader line] */
+const CALL = { outlet: [30, 159, "l"], turn: [30, 237, "l"], toilet: [30, 315, "l"], baffleA: [30, 393, "l"], culvert: [30, 471, "l"], exdrainW: [30, 549, "l"], wash: [30, 627, "l"], pcw: [30, 705, "l"], road: [30, 783, "l"],
+  rail: [30, 1179, "l"], join: [292, 2469, "l"], pond: [1470, 91, "l"], stock: [1470, 169, "l"], baffleB: [1470, 247, "l"], sumpup: [1470, 325, "l"], exdrainE: [1470, 403, "l"], cutoff: [1490, 909, "l"],
+  store1: [950, 700, "c", 0], store2: [935, 1014, "c", 0], exwall: [720, 1241, "c"], transfer: [1505, 1703, "c", 0], checkdam: [1210, 1314, "r"], deslA: [1210, 1394, "r"], gravA: [1180, 1604, "r"],
+  deslB: [1720, 1491, "l"], deslC: [2010, 2309, "r"], gravB: [2440, 2114, "r"] };
+const K0 = 0.4, KMIN = 0.3;
 const LABELS = [
   { t: "Stok arang terbuka", x: 1085, y: 318 }, { t: "Stor arang sedia ada", x: 975, y: 720 }, { t: "Padang bola", x: 1450, y: 690, z: 0.8 },
   { t: "Pejabat dan kantin", x: 1900, y: 1040 }, { t: "Workshop", x: 1400, y: 1640 }, { t: "Kawasan kilang", x: 1300, y: 2150 },
@@ -726,20 +745,41 @@ function placePins() {
     const x = a[0] * k + tx, y = a[1] * k + ty;
     const ok = shown(it) && x > -10 && y > -10 && x < w + 10 && y < h + 10 && (!far || it.major || sel === it.id || multi.has(it.id));
     p.hidden = !ok;
-    if (ok) { p.style.left = x + "px"; p.style.top = y + "px"; boxes.push([x - 12, y - 12, x + 12, y + 12, it.id]); if (SHORT[it.id]) named.push([it, p, x, y]); }
+    if (ok) { p.style.left = x + "px"; p.style.top = y + "px"; boxes.push([x - 12, y - 12, x + 12, y + 12, it.id, 1]); if (SHORT[it.id]) named.push([it, p, x, y]); }
     const on = sel === it.id || multi.has(it.id);
     p.classList.toggle("sel", on);
     p.classList.toggle("dim", (!!sel || multi.size > 0) && !on);
-    if (!SHORT[it.id] || !ok) p.classList.remove("named", "al");
+    if (!SHORT[it.id] || !ok) p.classList.remove("named", "al", "call");
   });
+  const sr = stage.getBoundingClientRect();
+  stage.querySelectorAll(".views, .zoom, .mapkey, .scalebar").forEach(e => { const r = e.getBoundingClientRect(); if (r.width) boxes.push([r.left - sr.left, r.top - sr.top, r.right - sr.left, r.bottom - sr.top, "ui"]); });
+  let leads = "";
+  named.sort((a, b) => (b[0].major || 0) - (a[0].major || 0));
   named.forEach(([it, p, x, y]) => {
-    const cw = 34 + SHORT[it.id].length * 6.5;
+    p.classList.add("named"); p.classList.remove("al", "call");
+    if (!p._w) p._w = p.offsetWidth;
+    const cw = p._w, c = CALL[it.id], a = D.anchors[it.id];
+    const clear = B => !boxes.some(o => o[4] !== it.id && hits(B, o.length === 6 ? [o[0] + 6, o[1] + 6, o[2] - 6, o[3] - 6] : o));
+    if (c && k >= KMIN) {
+      const s = Math.min(k, K0), cx = x + (c[0] - a[0]) * s, cy = y + (c[1] - a[1]) * s;
+      const l = c[2] === "l" ? cx : c[2] === "r" ? cx - cw : cx - cw / 2, T = [l, cy - 11, l + cw, cy + 11, it.id];
+      if (T[0] > 4 && T[2] < w - 4 && T[1] > 4 && T[3] < h - 4 && clear(T)) {
+        p.classList.add("call"); p.style.left = l + "px"; p.style.top = (cy - 11) + "px"; boxes.push(T);
+        if (c[3] !== 0) {
+          const px = x > l + cw ? l + cw : x < l ? l : Math.min(Math.max(x, l + 10), l + cw - 10), py = x > l + cw || x < l ? cy : y < cy ? cy - 11 : cy + 11;
+          const on = sel === it.id || multi.has(it.id), dim = (!!sel || multi.size > 0) && !on, ln = `x1="${px.toFixed(1)}" y1="${py.toFixed(1)}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"`;
+          leads += `<g class="cat-${it.cat}${on ? " on" : ""}${dim ? " dim" : ""}"><line class="lh" ${ln}/><line class="lv" ${ln}/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5"/></g>`;
+        }
+        return;
+      }
+    }
     const R = [x - 12, y - 12, x - 11 + cw, y + 12, it.id], L = [x + 11 - cw, y - 12, x + 12, y + 12, it.id];
-    const free = B => zm >= 0.95 && B[0] > 4 && B[2] < w - 4 && !boxes.some(o => o[4] !== it.id && hits(B, o));
+    const free = B => zm >= 0.95 && it.major && B[0] > 4 && B[2] < w - 4 && clear(B);
     const pick = free(R) ? R : free(L) ? L : null;
     p.classList.toggle("named", !!pick); p.classList.toggle("al", pick === L);
     if (pick) boxes.push(pick);
   });
+  $("leads").innerHTML = leads;
   const showL = lay.lbl.checked && lay.base.checked && !lay.survey.checked;
   LABELS.forEach(l => {
     const x = l.x * k + tx, y = l.y * k + ty;
@@ -881,7 +921,7 @@ $("v-all").addEventListener("click", () => fitAll());
 /* ---------- boot ---------- */
 fetch("plan-data.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(data => {
   D = data;
-  D.anchors.pond = [1305, 290];
+  D.anchors.pond = [1301, 179]; D.anchors.road = [725, 773]; D.anchors.rail = [537, 1180]; D.anchors.cutoff = [1420, 985];
   const zs = D.zones.slice().sort((a, b) => a.med - b.med).map(z => {
     const m = ZONES[z.id], col = bandColor(z.med);
     return Object.assign({ id: z.id, cat: "zon", kind: "zone", lvl: z.med.toFixed(1), col,
@@ -920,6 +960,7 @@ fetch("plan-data.json").then(r => { if (!r.ok) throw new Error(r.status); return
   });
   kMin = Math.min(stage.clientWidth / D.w, stage.clientHeight / D.h) * 0.85;
   applyLayers(); fitWork();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { Object.values(pins).forEach(p => { p._w = 0; }); placePins(); });
   const base = $("L-base");
   const done = () => { $("loading").hidden = true; };
   if (base.complete && base.naturalWidth) done(); else { base.addEventListener("load", done); base.addEventListener("error", () => { $("loading").textContent = "Imej pelan gagal dimuatkan. Cuba muat semula halaman."; }); }
