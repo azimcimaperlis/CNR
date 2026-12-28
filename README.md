@@ -6,6 +6,8 @@ Buka `index.html` melalui pelayan web (GitHub Pages atau `python3 -m http.server
 
 ## Apa yang ada
 
+- Pelan asas ringkas (`base-clean.webp`) yang dilukis semula daripada vektor pelan ukur: bangunan berisi rata, longkang dan kolam sedia ada, sungai, tanpa angka aras. Pelan ukur asal (`base.webp`) masih boleh dihidupkan.
+- Nama tempat, anak panah arah aliran air dan petunjuk warna pada pelan.
 - Ringkasan bahasa mudah (masalah, cadangan, kos) dan lawatan berpandu 8 langkah yang menyerlahkan setiap bahagian cadangan pada pelan.
 - Rajah cara kolam enapan berfungsi dan senarai istilah.
 - Pelan ukur sedia ada (helaian 03 dan 04/15) sebagai dasar.

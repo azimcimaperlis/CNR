@@ -60,34 +60,65 @@ h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.15re
 /* ---- stage ---- */
 .stage-col { display: flex; flex-direction: column; gap: 8px; min-width: 0; min-height: 0; }
 @media (max-width: 900px) { .stage-col { margin-bottom: 16px; } }
-.stage { position: relative; flex: 1; min-height: 300px; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+.stage { position: relative; flex: 1; min-height: 300px; background: #e9ece7; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
 @media (max-width: 900px) { .stage { flex: none; height: 62vh; } }
 .stage.drag { cursor: grabbing; }
+.stage.plain { background: var(--paper); }
 .world { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; --k: 1; }
 .world img, .world svg { position: absolute; left: 0; top: 0; display: block; max-width: none; pointer-events: none; -webkit-user-drag: none; }
-#L-prop, #L-aras { mix-blend-mode: multiply; }
+#L-prop, #L-aras, #L-survey { mix-blend-mode: multiply; }
 .world svg { overflow: visible; }
 .it { cursor: pointer; }
-.it .vis { fill: none; stroke: var(--c); stroke-width: calc(2.2px * var(--k)); stroke-linecap: round; stroke-linejoin: round; }
+.it .halo { fill: none; stroke: #fff; stroke-opacity: .92; stroke-width: calc(6px * var(--k)); stroke-linecap: round; stroke-linejoin: round; }
+.it.heavy .halo { stroke-width: calc(7.5px * var(--k)); }
+.it.dash .halo { stroke-width: calc(5px * var(--k)); }
+.it.area .halo, .it.zone .halo { display: none; }
+.it .vis { fill: none; stroke: var(--c); stroke-width: calc(2.8px * var(--k)); stroke-linecap: round; stroke-linejoin: round; }
+.flow { pointer-events: none; }
+.flow path { fill: none; stroke-linecap: round; }
+.flow .fh { stroke: #fff; stroke-opacity: .9; stroke-width: calc(6.5px * var(--k)); }
+.flow .fv { stroke: #0b3f86; stroke-width: calc(2.6px * var(--k)); }
+svg.no-vec .flow { display: none; }
+svg.has-sel .flow { opacity: .35; }
 .it .hit { fill: none; stroke: transparent; stroke-width: calc(18px * var(--k)); pointer-events: stroke; }
-.it.area .vis { fill: var(--c); fill-opacity: .2; fill-rule: evenodd; stroke-width: calc(1.6px * var(--k)); }
+.it.area .vis { fill: var(--c); fill-opacity: .24; fill-rule: evenodd; stroke-width: calc(1.6px * var(--k)); }
 .it.area .hit { pointer-events: all; fill: transparent; fill-rule: evenodd; stroke-width: 0; }
 .it.dash .vis { stroke-dasharray: calc(7px * var(--k)) calc(5px * var(--k)); }
-.it.heavy .vis { stroke-width: calc(3.4px * var(--k)); }
+.it.heavy .vis { stroke-width: calc(4.2px * var(--k)); }
 svg.has-sel .it:not(.sel) { opacity: .3; }
 svg.no-vec .it:not(.zone) { display: none; }
 .it.zone { display: none; pointer-events: none; }
 .it.zone.sel { display: inline; }
 .it.zone .hit { display: none; }
 .it.zone .vis { fill: none; stroke: var(--paper-ink); stroke-width: calc(2.6px * var(--k)); stroke-dasharray: calc(9px * var(--k)) calc(6px * var(--k)); }
-.it.sel .vis { stroke-width: calc(4.4px * var(--k)); }
+.it.sel .vis { stroke-width: calc(5px * var(--k)); }
 .it.sel.area .vis { fill-opacity: .38; stroke-width: calc(3px * var(--k)); }
 .cat-air { --c: var(--c-air); } .cat-bina { --c: var(--c-bina); } .cat-ubah { --c: var(--c-ubah); } .cat-rizab { --c: var(--c-rizab); } .cat-aras { --c: var(--c-aras); } .cat-zon { --c: var(--c-zon); }
 
 .pins { position: absolute; inset: 0; pointer-events: none; }
 .pin { position: absolute; left: 0; top: 0; min-width: 22px; height: 22px; margin: -11px 0 0 -11px; padding: 0 3px; border-radius: 11px; border: 2px solid var(--paper);
   background: var(--c); color: #fff; font: 600 11.5px/18px var(--font-mono); text-align: center; cursor: pointer; pointer-events: auto; box-shadow: 0 1px 3px rgba(0,0,0,.4); }
+.pin .nm { display: none; }
+.pin.named { display: inline-flex; align-items: center; gap: 5px; padding: 0 9px 0 6px; white-space: nowrap; }
+.pin.named .nm { display: inline; font: 600 12px/18px var(--font-body); letter-spacing: 0; }
+.pin.named.al { flex-direction: row-reverse; padding: 0 6px 0 9px; transform: translateX(calc(-100% + 22px)); }
 .pin.sel { background: var(--paper-ink); transform: scale(1.25); z-index: 2; }
+.pin.named.sel { transform: none; }
+.pin.named.al.sel { transform: translateX(calc(-100% + 22px)); }
+.lbl { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%) rotate(var(--r, 0deg)); font: 600 10.5px/1.1 var(--font-display); letter-spacing: .1em; text-transform: uppercase; color: #5a645f; white-space: nowrap; pointer-events: none;
+  text-shadow: 0 0 2px #fbfaf6, 0 0 3px #fbfaf6, 0 0 4px #fbfaf6; }
+.lbl.w { color: #2a6aa6; font-style: italic; text-shadow: 0 0 2px #fff, 0 0 3px #fff; }
+.mapkey { position: absolute; left: 10px; bottom: 44px; background: rgba(255,255,255,.93); border: 1px solid #c9cfcb; border-radius: 5px; padding: 7px 10px 8px; font: 12px/1.25 var(--font-body); color: var(--paper-ink); pointer-events: none; display: grid; grid-template-columns: 26px auto; gap: 4px 8px; align-items: center; }
+.mapkey b { grid-column: 1 / -1; font: 500 10.5px var(--font-mono); text-transform: uppercase; letter-spacing: .08em; color: #5b6662; }
+.mapkey i { display: block; height: 0; border-top: 3px solid var(--c); }
+.mapkey i.box { height: 11px; border: 1px solid #8f887a; background: #d9d3c5; }
+.mapkey i.thin { border-top: 2px solid #4f97cf; }
+.mapkey i.dsh { border-top-style: dashed; }
+.mapkey i.gr { height: 11px; border: 1.5px dashed var(--c); background: color-mix(in srgb, var(--c) 24%, transparent); }
+.mapkey i.arr { border-top: 2.5px solid #0b3f86; position: relative; }
+.mapkey i.arr::after { content: ""; position: absolute; right: -2px; top: -6.5px; border: 5px solid transparent; border-left: 8px solid #0b3f86; border-right: 0; }
+.stage.novec .mapkey .pv { display: none; }
+@media (max-width: 900px) { .mapkey { display: none; } }
 .pin.lvl { margin: -11px 0 0 -8px; border-radius: 3px; padding: 0 5px; font-weight: 500; }
 .pin.dim { opacity: .45; }
 .pin.zchip { border-color: var(--paper-ink); border-width: 1.5px; height: 21px; line-height: 17px; margin: -10px 0 0 -18px; }
@@ -225,7 +256,8 @@ footer { font-size: 12.5px; color: var(--muted); }
     <div class="stage-col">
       <div class="stage" id="stage" aria-label="Pelan pandangan atas plant">
         <div class="world" id="world">
-          <img id="L-base" src="base.webp" alt="Pelan ukur sedia ada" draggable="false">
+          <img id="L-base" src="base-clean.webp" alt="Pelan ringkas plant" draggable="false">
+          <img id="L-survey" alt="Pelan ukur asal dengan angka aras" draggable="false" hidden>
           <img id="L-aras" src="aras.png" alt="Peta warna aras tanah" draggable="false" hidden>
           <img id="L-prop" src="prop.webp" alt="Lukisan cadangan CNR" draggable="false" hidden>
           <svg id="L-vec" xmlns="http://www.w3.org/2000/svg"></svg>
@@ -238,6 +270,15 @@ footer { font-size: 12.5px; color: var(--muted); }
         <div class="zoom">
           <button class="zb" id="z-in" type="button" aria-label="Zum masuk">+</button>
           <button class="zb" id="z-out" type="button" aria-label="Zum keluar">−</button>
+        </div>
+        <div class="mapkey" aria-hidden="true"><b>Petunjuk</b>
+          <i class="box"></i><span>Bangunan sedia ada</span>
+          <i class="thin"></i><span>Longkang sedia ada</span>
+          <i class="cat-bina pv"></i><span class="pv">Binaan baharu</span>
+          <i class="cat-air pv"></i><span class="pv">Longkang baharu</span>
+          <i class="cat-ubah dsh pv"></i><span class="pv">Baiki yang lama</span>
+          <i class="cat-rizab gr pv"></i><span class="pv">Tapak stor arang</span>
+          <i class="arr pv"></i><span class="pv">Arah aliran air</span>
         </div>
         <div class="scalebar" id="scalebar"><span></span><i></i></div>
         <div class="north">U</div>
@@ -294,9 +335,12 @@ footer { font-size: 12.5px; color: var(--muted); }
             <button type="button" id="p-aras" aria-pressed="false">Aras tanah</button>
           </div>
           <div class="lay">
-            <label><input type="checkbox" id="lay-base" checked> Pelan ukur sedia ada (Julai 2026)</label>
+            <label><input type="checkbox" id="lay-base" checked> Pelan ringkas plant (dilukis semula daripada pelan ukur Julai 2026)</label>
+            <div class="key"><span>kelabu: bangunan</span><span>biru nipis: longkang sedia ada</span><span>biru muda: kolam dan sungai</span></div>
+            <label><input type="checkbox" id="lay-lbl" checked> Nama tempat</label>
+            <label><input type="checkbox" id="lay-survey"> Pelan ukur asal, dengan semua angka aras</label>
             <label><input type="checkbox" id="lay-vec" checked> Kerja cadangan, berwarna dan boleh dipilih</label>
-            <div class="key"><span class="cat-bina"><i></i>jingga: binaan baharu</span><span class="cat-air"><i></i>biru: longkang baharu</span><span class="cat-ubah"><i></i>ungu: baiki yang lama</span><span class="cat-rizab"><i></i>hijau: tapak stor</span></div>
+            <div class="key"><span class="cat-bina"><i></i>jingga: binaan baharu</span><span class="cat-air"><i></i>biru: longkang baharu</span><span class="cat-ubah"><i></i>ungu: baiki yang lama</span><span class="cat-rizab"><i></i>hijau: tapak stor</span><span>anak panah biru tua: arah aliran air</span></div>
             <label><input type="checkbox" id="lay-pin" checked> Nombor komponen</label>
             <label><input type="checkbox" id="lay-lvl" checked> Titik tertinggi dan terendah</label>
             <label><input type="checkbox" id="lay-aras"> Peta aras tanah (warna dan zon)</label>
@@ -578,9 +622,15 @@ function syncGroup(ck) {
 }
 
 /* ---------- layers ---------- */
-const lay = { base: $("lay-base"), vec: $("lay-vec"), pin: $("lay-pin"), lvl: $("lay-lvl"), prop: $("lay-prop"), aras: $("lay-aras") };
+["lay-lbl", "lay-survey"].forEach(i => $(i).addEventListener("change", () => { applyLayers(); placePins(); }));
+const lay = { survey: $("lay-survey"), lbl: $("lay-lbl"), base: $("lay-base"), vec: $("lay-vec"), pin: $("lay-pin"), lvl: $("lay-lvl"), prop: $("lay-prop"), aras: $("lay-aras") };
 function applyLayers() {
   $("L-base").hidden = !lay.base.checked;
+  const sv = $("L-survey");
+  if (lay.survey.checked && !sv.getAttribute("src")) sv.src = "base.webp";
+  sv.hidden = !lay.survey.checked;
+  stage.classList.toggle("plain", !lay.base.checked);
+  stage.classList.toggle("novec", !lay.vec.checked);
   $("L-prop").hidden = !lay.prop.checked;
   $("L-prop").style.opacity = $("op-prop").value / 100;
   $("op-out").textContent = $("op-prop").value + "%";
@@ -599,7 +649,7 @@ function applyLayers() {
 Object.values(lay).forEach(c => c.addEventListener("change", applyLayers));
 $("op-prop").addEventListener("input", () => { if (!lay.prop.checked) lay.prop.checked = true; applyLayers(); });
 $("op-aras").addEventListener("input", () => { if (!lay.aras.checked) lay.aras.checked = true; applyLayers(); });
-function preset(b, v, p, a) { lay.base.checked = b; lay.vec.checked = v; lay.prop.checked = p; lay.aras.checked = !!a; if (p) $("op-prop").value = 100; if (sel && byId[sel].cat !== "zon" && byId[sel].cat !== "aras" && !v) select(null); applyLayers(); }
+function preset(b, v, p, a) { lay.survey.checked = false; lay.base.checked = b; lay.vec.checked = v; lay.prop.checked = p; lay.aras.checked = !!a; if (p) $("op-prop").value = 100; if (sel && byId[sel].cat !== "zon" && byId[sel].cat !== "aras" && !v) select(null); applyLayers(); }
 $("p-ex").addEventListener("click", () => preset(true, false, false));
 $("p-ov").addEventListener("click", () => preset(true, true, false));
 $("p-cnr").addEventListener("click", () => preset(false, true, true));
@@ -651,20 +701,47 @@ function readAt(cx, cy, pinIt) {
   ro.textContent = isNaN(z) ? "Tiada titik ukur berdekatan" : "Aras di sini ≈ " + z.toFixed(1) + " m";
   if (pinIt) { probe = [wx, wy]; placePins(); }
 }
+const SHORT = { pond: "Kolam enapan", road: "Jalan konkrit", pcw: "Tembok konkrit", cutoff: "Longkang keliling", rail: "Longkang ke selatan", transfer: "Longkang workshop", store1: "Stor arang", store2: "Stor arang" };
+const LABELS = [
+  { t: "Stok arang terbuka", x: 1085, y: 318 }, { t: "Stor arang sedia ada", x: 975, y: 720 }, { t: "Padang bola", x: 1450, y: 690, z: 0.8 },
+  { t: "Pejabat dan kantin", x: 1900, y: 1040 }, { t: "Workshop", x: 1400, y: 1640 }, { t: "Kawasan kilang", x: 1300, y: 2150 },
+  { t: "Pintu lori", x: 2330, y: 1830, z: 0.8 }, { t: "Kolam sedia ada", x: 765, y: 3180, w: 1 },
+  { t: "Sungai Chuping", x: 1525, y: 3760, r: -40, w: 1 }, { t: "Landasan KTM", x: 262, y: 1800, r: -80 }, { t: "Jalan Mata Ayer", x: 2440, y: 1250, r: 61, z: 0.8 }
+];
+const FLOWS = ["M1171 798L1222 522", "M763 491L803 283", "M1035 90L885 90", "M664 444L622 686", "M549 1111L507 1354", "M437 1758L395 2000"];
+const hits = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
 function placePins() {
   if (!D) return;
-  const w = stage.clientWidth, h = stage.clientHeight, far = k * D.ppm < 1.15;
+  const w = stage.clientWidth, h = stage.clientHeight, zm = k * D.ppm, far = zm < 1.15;
   const pr = $("probe"); pr.hidden = !probe;
   if (probe) { pr.style.left = (probe[0] * k + tx) + "px"; pr.style.top = (probe[1] * k + ty) + "px"; }
+  const boxes = [], named = [];
   ITEMS.forEach(it => {
     const p = pins[it.id], a = D.anchors[it.id]; if (!p || !a) return;
     const x = a[0] * k + tx, y = a[1] * k + ty;
     const ok = shown(it) && x > -10 && y > -10 && x < w + 10 && y < h + 10 && (!far || it.major || sel === it.id || multi.has(it.id));
     p.hidden = !ok;
-    if (ok) { p.style.left = x + "px"; p.style.top = y + "px"; }
+    if (ok) { p.style.left = x + "px"; p.style.top = y + "px"; boxes.push([x - 12, y - 12, x + 12, y + 12, it.id]); if (SHORT[it.id]) named.push([it, p, x, y]); }
     const on = sel === it.id || multi.has(it.id);
     p.classList.toggle("sel", on);
     p.classList.toggle("dim", (!!sel || multi.size > 0) && !on);
+    if (!SHORT[it.id] || !ok) p.classList.remove("named", "al");
+  });
+  named.forEach(([it, p, x, y]) => {
+    const cw = 34 + SHORT[it.id].length * 6.5;
+    const R = [x - 12, y - 12, x - 11 + cw, y + 12, it.id], L = [x + 11 - cw, y - 12, x + 12, y + 12, it.id];
+    const free = B => zm >= 0.95 && B[0] > 4 && B[2] < w - 4 && !boxes.some(o => o[4] !== it.id && hits(B, o));
+    const pick = free(R) ? R : free(L) ? L : null;
+    p.classList.toggle("named", !!pick); p.classList.toggle("al", pick === L);
+    if (pick) boxes.push(pick);
+  });
+  const showL = lay.lbl.checked && lay.base.checked && !lay.survey.checked;
+  LABELS.forEach(l => {
+    const x = l.x * k + tx, y = l.y * k + ty;
+    let ok = showL && zm >= (l.z || 0) && x > -40 && y > -20 && x < w + 40 && y < h + 20;
+    if (ok && !l.r) { const B = [x - l.hw, y - 11, x + l.hw, y + 11]; ok = !boxes.some(o => hits(B, o)); }
+    l.el.hidden = !ok;
+    if (ok) { l.el.style.left = x + "px"; l.el.style.top = y + "px"; }
   });
 }
 function applyVis() {
@@ -799,6 +876,7 @@ $("v-all").addEventListener("click", () => fitAll());
 /* ---------- boot ---------- */
 fetch("plan-data.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(data => {
   D = data;
+  D.anchors.pond = [1305, 290];
   const zs = D.zones.slice().sort((a, b) => a.med - b.med).map(z => {
     const m = ZONES[z.id], col = bandColor(z.med);
     return Object.assign({ id: z.id, cat: "zon", kind: "zone", lvl: z.med.toFixed(1), col,
@@ -813,17 +891,25 @@ fetch("plan-data.json").then(r => { if (!r.ok) throw new Error(r.status); return
   gi.onload = () => { try { const c = document.createElement("canvas"); c.width = gi.naturalWidth; c.height = gi.naturalHeight; const x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(gi, 0, 0); gridData = x.getImageData(0, 0, c.width, c.height); } catch (err) { gridData = null; } };
   gi.src = "aras-grid.png";
   world.style.width = D.w + "px"; world.style.height = D.h + "px";
-  ["L-base", "L-prop", "L-aras"].forEach(i => { $(i).width = D.w; $(i).height = D.h; });
+  ["L-base", "L-survey", "L-prop", "L-aras"].forEach(i => { $(i).width = D.w; $(i).height = D.h; });
   svg.setAttribute("viewBox", `0 0 ${D.w} ${D.h}`); svg.setAttribute("width", D.w); svg.setAttribute("height", D.h);
   const order = ITEMS.filter(i => D.shapes[i.id]).sort((a, b) => (/area/.test(b.kind) ? 1 : 0) - (/area/.test(a.kind) ? 1 : 0));
-  svg.innerHTML = order.map(it => `<g class="it cat-${it.cat} ${it.kind || "line"}" data-id="${it.id}"><path class="vis" d="${D.shapes[it.id]}"/><path class="hit" d="${D.shapes[it.id]}"/></g>`).join("");
+  svg.innerHTML = order.map(it => `<g class="it cat-${it.cat} ${it.kind || "line"}" data-id="${it.id}"><path class="halo" d="${D.shapes[it.id]}"/><path class="vis" d="${D.shapes[it.id]}"/><path class="hit" d="${D.shapes[it.id]}"/></g>`).join("")
+    + `<defs><marker id="fa" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0b3f86"/></marker></defs><g class="flow">`
+    + FLOWS.map(f => `<path class="fh" d="${f}"/><path class="fv" d="${f}" marker-end="url(#fa)"/>`).join("") + `</g>`;
   svg.style.pointerEvents = "none";
+  LABELS.forEach(l => {
+    const e = document.createElement("div"); e.className = "lbl" + (l.w ? " w" : ""); e.textContent = l.t; e.hidden = true;
+    if (l.r) e.style.setProperty("--r", l.r + "deg");
+    pinsEl.appendChild(e); l.el = e; l.hw = l.t.length * 3.9 + 4;
+  });
   svg.querySelectorAll(".it:not(.zone)").forEach(g => g.style.pointerEvents = "auto");
   ITEMS.forEach(it => {
     if (!D.anchors[it.id]) return;
     const b = document.createElement("button"); b.type = "button"; b.className = `pin cat-${it.cat}` + (it.lvl ? " lvl" : "");
     if (it.cat === "zon") { b.className = "pin zchip"; b.style.background = it.col; b.style.color = inkOn(it.col); }
-    b.textContent = it.lvl || it.n; b.dataset.id = it.id; b.setAttribute("aria-label", it.t); b.hidden = true;
+    if (SHORT[it.id]) b.innerHTML = `<span>${it.n}</span><span class="nm">${SHORT[it.id]}</span>`; else b.textContent = it.lvl || it.n;
+    b.dataset.id = it.id; b.setAttribute("aria-label", it.t); b.hidden = true;
     pinsEl.appendChild(b); pins[it.id] = b;
   });
   kMin = Math.min(stage.clientWidth / D.w, stage.clientHeight / D.h) * 0.85;
