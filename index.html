@@ -58,7 +58,7 @@ h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.4rem
 /* ---- stage ---- */
 .stage-col { position: sticky; top: 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 @media (max-width: 900px) { .stage-col { position: static; } }
-.stage { position: relative; height: min(78vh, 900px); min-height: 380px; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+.stage { position: relative; height: min(calc(100vh - 300px), 860px); min-height: 380px; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
 @media (max-width: 900px) { .stage { height: 64vh; } }
 .stage.drag { cursor: grabbing; }
 .world { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; --k: 1; }
@@ -109,6 +109,36 @@ svg.no-vec .it:not(.zone) { display: none; }
 .caption .grow { flex: 1; min-width: 0; }
 .x { border: 1px solid var(--line); background: none; border-radius: 4px; width: 30px; height: 30px; cursor: pointer; flex: none; }
 
+.intro { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
+@media (max-width: 900px) { .intro { grid-template-columns: minmax(0, 1fr); } }
+.intro-card { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; }
+.intro-card p { margin: 4px 0 0; font-size: 14.5px; max-width: 65ch; }
+.intro-card .big { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; }
+.intro-card .small { font-size: 13px; color: var(--muted); }
+.tour { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 6px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; }
+.tour-head { display: flex; justify-content: space-between; align-items: center; gap: 8px 12px; flex-wrap: wrap; }
+.tour-head .eyebrow { margin: 0; }
+.tour .ct { font-family: var(--font-display); font-weight: 600; font-size: 1.08rem; }
+.tour .cs { font-size: 14px; min-height: 4.5em; max-width: 75ch; }
+@media (max-width: 900px) { .tour .cs { min-height: 9em; } }
+.tour-nav { display: flex; gap: 6px; }
+.tb { border: 1px solid var(--line); background: none; border-radius: 4px; padding: 6px 12px; cursor: pointer; font-size: 13.5px; }
+.tb.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+.tb:disabled { opacity: .4; cursor: default; }
+.key { display: flex; flex-wrap: wrap; gap: 3px 12px; padding-left: 26px; font-size: 12.5px; color: var(--muted); }
+.key span { white-space: nowrap; }
+.key i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; background: var(--c); }
+.fig { margin: 0; }
+.fig-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); padding: 8px; }
+.fig svg { display: block; width: 100%; min-width: 430px; height: auto; color: var(--ink); font-family: var(--font-body); font-size: 12.5px; }
+.dg-water { fill: #2f8fe0; fill-opacity: .22; }
+.fig figcaption { font-size: 13.5px; color: var(--muted); margin-top: 6px; }
+.gloss { display: flex; flex-direction: column; gap: 9px; margin: 0; font-size: 14px; }
+.gloss dt { font-weight: 600; }
+.gloss dd { margin: 0; color: var(--muted); }
+.why { display: block; color: var(--muted); font-size: 13.5px; margin-top: 2px; }
+.dl-h { font: 11px var(--font-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 8px 0 3px; }
+
 /* ---- panel ---- */
 .panel { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
 .eyebrow { font-family: var(--font-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 3px; }
@@ -146,10 +176,10 @@ h2 { font-family: var(--font-display); font-weight: 600; font-size: 1.12rem; mar
 .rs { color: var(--muted); font-size: 13px; }
 .detail { grid-column: 2; padding: 2px 4px 10px 8px; font-size: 13.5px; }
 .num.z { border-radius: 3px; padding: 0 5px; border: 1.5px solid var(--ink); line-height: 19px; }
-.detail dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 2px 12px; margin: 0 0 6px; }
+.detail dl { display: grid; grid-template-columns: minmax(0, max-content) minmax(0, 1fr); gap: 2px 12px; margin: 0 0 6px; }
 .detail dt { color: var(--muted); }
 .detail dd { margin: 0; font-family: var(--font-mono); font-size: 12.5px; font-variant-numeric: tabular-nums; }
-.detail p { margin: 6px 0 0; }
+.detail p { margin: 0 0 6px; }
 .detail .flag { background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 4px; padding: 6px 8px; }
 .detail .src { color: var(--muted); font-family: var(--font-mono); font-size: 11.5px; }
 .qs { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 7px; font-size: 14px; }
@@ -165,8 +195,32 @@ footer { margin-top: 26px; font-size: 12.5px; color: var(--muted); }
     <div class="ref">Lukisan CNR/CIMA/3392/03–07/15 · 20.09.2026</div>
   </header>
 
+  <section class="intro" aria-label="Ringkasan dalam bahasa mudah">
+    <div class="intro-card">
+      <div class="eyebrow">Masalahnya</div>
+      <p>Arang batu dan black carbon disimpan di tempat terbuka. Bila hujan lebat, air membawa habuk hitam itu ke dalam longkang plant dan seterusnya ke Sungai Chuping. Habuk itu mendap dalam longkang sampai longkang jadi cetek. Workshop pula selalu banjir kilat kerana tanahnya rendah dan tiada longkang yang membawa air keluar.</p>
+    </div>
+    <div class="intro-card">
+      <div class="eyebrow">Apa yang CNR cadangkan</div>
+      <p>Kumpulkan semua arang di satu kawasan di utara plant. Kepung kawasan itu dengan longkang supaya air kotor tak boleh lari. Alirkan air kotor itu ke satu kolam panjang; di situ habuk jatuh ke dasar dan hanya air yang sudah jernih keluar. Bina jalan konkrit dan pencuci tayar untuk lori, serta satu longkang baharu untuk workshop.</p>
+    </div>
+    <div class="intro-card">
+      <div class="eyebrow">Kos dan tempoh</div>
+      <p><span class="big">RM2.09 juta</span>, kira-kira 6 bulan kerja.</p>
+      <p class="small">Paling besar: kerja konkrit RM842 ribu (jalan dan kolam) dan saliran RM727 ribu (longkang dan sump). Selebihnya: tembok RM189 ribu, kerja tanah RM95 ribu, kos am RM90 ribu, tandas RM68 ribu, peruntukan sementara RM50 ribu, kerja roboh RM25 ribu.</p>
+    </div>
+  </section>
+
   <div class="grid">
     <div class="stage-col">
+      <div class="tour" id="tour">
+        <div class="tour-head">
+          <span class="eyebrow" id="tour-step">Lawatan berpandu</span>
+          <div class="tour-nav"><button class="tb" id="tour-prev" type="button" disabled>Sebelum</button><button class="tb primary" id="tour-next" type="button">Mula</button></div>
+        </div>
+        <div class="ct" id="tour-t">Ikut perjalanan air hujan dalam 8 langkah</div>
+        <div class="cs" id="tour-s">Tekan Mula. Setiap langkah menyerlahkan satu bahagian cadangan pada pelan dan menerangkannya dalam bahasa mudah.</div>
+      </div>
       <div class="stage" id="stage" aria-label="Pelan pandangan atas plant">
         <div class="world" id="world">
           <img id="L-base" src="base.webp" alt="Pelan ukur sedia ada" draggable="false">
@@ -208,6 +262,7 @@ footer { margin-top: 26px; font-size: 12.5px; color: var(--muted); }
           <div class="lay">
             <label><input type="checkbox" id="lay-base" checked> Pelan ukur sedia ada (Julai 2026)</label>
             <label><input type="checkbox" id="lay-vec" checked> Kerja cadangan, berwarna dan boleh dipilih</label>
+            <div class="key"><span class="cat-bina"><i></i>jingga: binaan baharu</span><span class="cat-air"><i></i>biru: longkang baharu</span><span class="cat-ubah"><i></i>ungu: baiki yang lama</span><span class="cat-rizab"><i></i>hijau: tapak stor</span></div>
             <label><input type="checkbox" id="lay-pin" checked> Nombor komponen</label>
             <label><input type="checkbox" id="lay-lvl" checked> Titik tertinggi dan terendah</label>
             <label><input type="checkbox" id="lay-aras"> Peta aras tanah (warna dan zon)</label>
@@ -220,9 +275,48 @@ footer { margin-top: 26px; font-size: 12.5px; color: var(--muted); }
       </section>
 
       <section>
+        <div class="eyebrow">Bahagian paling penting dalam cadangan</div>
+        <h2>Macam mana kolam enapan berfungsi</h2>
+        <figure class="fig">
+          <div class="fig-scroll">
+            <svg viewBox="0 0 480 196" role="img" aria-label="Kolam enapan dilihat dari atas. Air kotor masuk di dua hujung, berliku melalui baffle, bergerak perlahan sehingga habuk jatuh ke dasar, dan air jernih keluar di tengah.">
+              <defs><marker id="dg-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+              <rect x="30" y="80" width="420" height="50" class="dg-water"/>
+              <path d="M225 80H30V130H450V80H255" fill="none" stroke="currentColor" stroke-width="2.5"/>
+              <g stroke="currentColor" stroke-width="4">
+                <line x1="56" y1="80" x2="56" y2="112"/><line x1="76" y1="130" x2="76" y2="98"/><line x1="96" y1="80" x2="96" y2="112"/><line x1="116" y1="130" x2="116" y2="98"/>
+                <line x1="424" y1="80" x2="424" y2="112"/><line x1="404" y1="130" x2="404" y2="98"/><line x1="384" y1="80" x2="384" y2="112"/><line x1="364" y1="130" x2="364" y2="98"/>
+              </g>
+              <g fill="none" stroke="currentColor" stroke-width="1.5">
+                <line x1="2" y1="121" x2="28" y2="121" marker-end="url(#dg-ar)"/>
+                <line x1="478" y1="121" x2="452" y2="121" marker-end="url(#dg-ar)"/>
+                <path d="M36 121H66V89H86V121H106V89H126V105H132"/>
+                <path d="M444 121H414V89H394V121H374V89H354V105H348"/>
+                <line x1="160" y1="105" x2="212" y2="105" stroke-dasharray="5 4" marker-end="url(#dg-ar)"/>
+                <line x1="320" y1="105" x2="268" y2="105" stroke-dasharray="5 4" marker-end="url(#dg-ar)"/>
+                <line x1="240" y1="98" x2="240" y2="46" marker-end="url(#dg-ar)"/>
+              </g>
+              <g fill="currentColor"><circle cx="136" cy="92" r="2.2"/><circle cx="142" cy="120" r="2.2"/><circle cx="152" cy="88" r="2.2"/><circle cx="158" cy="116" r="2.2"/><circle cx="166" cy="97" r="2.2"/><circle cx="174" cy="122" r="2.2"/><circle cx="182" cy="90" r="2.2"/><circle cx="192" cy="118" r="2.2"/><circle cx="204" cy="95" r="2.2"/><circle cx="216" cy="120" r="2.2"/><circle cx="344" cy="92" r="2.2"/><circle cx="338" cy="120" r="2.2"/><circle cx="328" cy="88" r="2.2"/><circle cx="322" cy="116" r="2.2"/><circle cx="314" cy="97" r="2.2"/><circle cx="306" cy="122" r="2.2"/><circle cx="298" cy="90" r="2.2"/><circle cx="288" cy="118" r="2.2"/><circle cx="276" cy="95" r="2.2"/><circle cx="264" cy="120" r="2.2"/></g>
+              <g fill="currentColor">
+                <text x="2" y="70">Air kotor masuk</text>
+                <text x="478" y="70" text-anchor="end">Air kotor masuk</text>
+                <text x="240" y="36" text-anchor="middle">Air jernih melimpah keluar</text>
+                <text x="86" y="150" text-anchor="middle">Baffle</text>
+                <text x="394" y="150" text-anchor="middle">Baffle</text>
+                <text x="240" y="150" text-anchor="middle">Arus perlahan, habuk jatuh</text>
+                <text x="240" y="182" text-anchor="middle">185 m panjang, 3.5 m lebar, purata 3.75 m dalam</text>
+              </g>
+            </svg>
+          </div>
+          <figcaption>Kolam enapan dilihat dari atas, diluruskan dan bukan ikut skala. Air kotor masuk di dua hujung dan dipaksa berliku melalui dinding baffle. Selepas itu air bergerak perlahan, jadi habuk (titik hitam) jatuh ke dasar. Air di tengah sudah jernih, dan ia hanya keluar bila paras kolam melebihi aras limpahan. Enapan di dasar dikorek dengan jentera yang turun ikut ramp.</figcaption>
+        </figure>
+      </section>
+
+      <section>
         <div class="eyebrow">Dari 1,469 aras tanah pada pelan ukur</div>
         <h2>Kawasan mana yang rendah</h2>
         <ul class="sum">
+          <li>Angka aras ialah ketinggian tanah dari paras laut, dalam meter. Air sentiasa mengalir dari angka besar ke angka kecil, walaupun bezanya cuma 10–20 cm.</li>
           <li>Tanah jatuh dari timur laut (17–19 m) ke selatan (14–15 m). Air hujan ikut arah itu, ke Sungai Chuping.</li>
           <li>Paling rendah: kolam dan lot 828–830 (median 14.6 m), lot 2700 tepi Sungai Chuping (14.9 m), dan hujung selatan Pokok Jati (13.9–14.4 m).</li>
           <li>Dalam kawasan kerja harian, workshop dan Ketapang (median 15.96 m) duduk 0.7–0.9 m di bawah tapak stor arang dan pejabat. Air dari utara turun ke situ.</li>
@@ -240,15 +334,47 @@ footer { margin-top: 26px; font-size: 12.5px; color: var(--muted); }
         <div class="eyebrow">Dijumpai semasa menindih lukisan</div>
         <h2>Soalan untuk CNR</h2>
         <ol class="qs">
-          <li><b>Grid Utara lari 50 m antara helaian.</b> Label N pada helaian utara (03, 05/15) dan selatan (04, 06/15) tak bersambung: bangunan bersambung di sempadan helaian, tapi labelnya melompat 50 m. Koordinat dalam report mungkin lari sebanyak itu.</li>
-          <li><b>Longkang limpahan: paip atau longkang?</b> Helaian 05/15 tulis “300 HDPE overflow pipe”, helaian 07/15 tulis “600 mm concrete drain 1:300” untuk laluan yang sama.</li>
-          <li><b>Longkang RC tepi landasan sangat landai.</b> IL 15.22 di utara ke IL 14.57 di selatan, jatuh 0.65 m dalam ±510 m (sekitar 1:800). Dua titik terakhir sama-sama IL 14.57, jadi hujungnya rata. Report tetapkan minimum 1:300 untuk cut-off drain supaya serbuk arang tak mendap.</li>
-          <li><b>Aras dasar kolam.</b> Report tulis invert 4.15 m. Lukisan tunjuk IL 14.50–15.00 di hujung barat dan limpahan pada IL 15.60.</li>
-          <li><b>Transfer drain masuk longkang mana?</b> Report sebut longkang RC 1.5 m; lukisan label longkang itu 1.2 m.</li>
-          <li><b>Bumbung stor dan coal feeder “by others”.</b> Kedua-duanya ditanda kerja pihak lain, jadi nampaknya di luar anggaran RM2.09 juta. Sahkan.</li>
-          <li><b>Wheel wash belum direka dan tak nampak dalam BQ.</b> Lukisan tulis “contractor to submit design for approval”. Dalam BQ saya hanya jumpa “temporary wash through” RM5,000 (item 1.5.5); tiada item wheel washer automatik.</li>
-          <li><b>Titik tertinggi dan terendah.</b> Report tulis 19.429 m dan 14.091 m. Pada pelan ukur, label di stok arang utara ialah 19.469 m, dan ada titik 13.82–13.95 m betul-betul di garisan sempadan selatan. Minta CNR sahkan.</li>
+          <li><b>Koordinat Utara lari 50 m antara helaian.</b> Bangunan bersambung elok di sempadan dua helaian lukisan, tetapi label koordinatnya melompat 50 m. <span class="why">Kenapa penting: kontraktor menanda tapak ikut koordinat. Kalau koordinat lari, binaan boleh tersasar.</span></li>
+          <li><b>Laluan limpahan kolam: paip atau longkang?</b> Helaian 05/15 tulis paip HDPE 300 mm. Helaian 07/15 tulis longkang konkrit 600 mm untuk laluan yang sama. <span class="why">Kenapa penting: saiz laluan menentukan berapa banyak air boleh keluar dari kolam, dan harganya berbeza.</span></li>
+          <li><b>Longkang tepi landasan terlalu landai.</b> Dasarnya jatuh 0.65 m sahaja dalam ±510 m (sekitar 1:800), dan 50 m terakhir rata. Report sendiri tetapkan minimum 1:300. <span class="why">Kenapa penting: air mengalir perlahan dalam longkang yang landai, jadi habuk mendap di dalamnya dan longkang cepat cetek.</span></li>
+          <li><b>Aras dasar kolam.</b> Report tulis 4.15 m. Lukisan tunjuk 14.50–15.00 m. <span class="why">Kenapa penting: tanah di situ 17–19 m. Dasar pada 4.15 m bermaksud korek lebih 12 m, yang tak masuk akal. Kemungkinan salah taip untuk 14.15 m.</span></li>
+          <li><b>Kolam 3.6 kali lebih besar daripada keperluan.</b> Kiraan report perlukan 675 m³; kolam yang dicadang ±2,428 m³. <span class="why">Kenapa penting: kolam besar lebih selamat, tapi kosnya naik. Tanya sebab saiz ini dipilih.</span></li>
+          <li><b>Kiraan hujan guna angka berlainan.</b> Badan report guna kawasan tadahan 2.6 hektar dan hujan 50 tahun sekali. Lampiran kiraan guna 2.16 hektar dan hujan 20 tahun sekali. <span class="why">Kenapa penting: saiz kolam dan longkang dikira daripada dua angka ini.</span></li>
+          <li><b>Longkang workshop masuk ke longkang mana?</b> Report sebut longkang 1.5 m; lukisan label longkang itu 1.2 m. <span class="why">Kenapa penting: longkang penerima mesti cukup besar. Kalau tidak, banjir hanya berpindah tempat.</span></li>
+          <li><b>Bumbung stor dan coal feeder ditanda “by others”.</b> Maksudnya kerja pihak lain, jadi nampaknya di luar RM2.09 juta. <span class="why">Kenapa penting: tanpa bumbung, hujan masih jatuh atas arang. Kos sebenar keseluruhan mungkin lebih tinggi.</span></li>
+          <li><b>Pencuci tayar belum direka dan tak nampak dalam senarai harga.</b> Lukisan tulis “contractor to submit design for approval”. Dalam BQ saya hanya jumpa “temporary wash through” RM5,000 (item 1.5.5). <span class="why">Kenapa penting: report sebut ia komponen utama, tapi belum ada reka bentuk atau harganya.</span></li>
+          <li><b>Titik tertinggi dan terendah.</b> Report tulis 19.429 m dan 14.091 m. Pada pelan ukur, label di stok arang utara ialah 19.469 m, dan ada titik 13.82–13.95 m betul-betul di garisan sempadan selatan. <span class="why">Kenapa penting: perkara kecil, tapi tanda report perlu disemak sebelum dijadikan dokumen tender.</span></li>
         </ol>
+      </section>
+
+      <section>
+        <div class="eyebrow">Kalau jumpa perkataan yang tak biasa</div>
+        <h2>Istilah</h2>
+        <dl class="gloss">
+          <div><dt>Aras (m)</dt><dd>Ketinggian tanah dari paras laut. 16.0 m bermaksud 16 meter di atas paras laut.</dd></div>
+          <div><dt>IL (invert level)</dt><dd>Aras dasar di dalam longkang atau paip, iaitu tempat air sebenarnya mengalir. IL mesti makin kecil ke arah hilir, kalau tidak air tak bergerak.</dd></div>
+          <div><dt>Cerun 1:300</dt><dd>Jatuh 1 m bagi setiap 300 m panjang. Makin kecil nombor kedua, makin curam dan makin laju air. 1:800 lebih landai daripada 1:300.</dd></div>
+          <div><dt>Cut-off drain</dt><dd>Longkang yang mengelilingi satu kawasan untuk memintas air dari kawasan itu sebelum sampai ke tempat lain.</dd></div>
+          <div><dt>Kolam enapan (sedimentation pond)</dt><dd>Kolam tempat air dibiar bergerak perlahan supaya habuk dan kelodak jatuh ke dasar.</dd></div>
+          <div><dt>Baffle</dt><dd>Dinding penghalang dalam laluan air. Ia memaksa air berliku dan bercampur. Black carbon ringan dan cenderung terapung, jadi ia perlu dicampur dahulu supaya boleh mendap.</dd></div>
+          <div><dt>Limpahan (overflow)</dt><dd>Laluan keluar di paras atas kolam. Air hanya keluar bila paras kolam melebihi aras itu.</dd></div>
+          <div><dt>Sump</dt><dd>Kotak konkrit di persimpangan longkang. Ia mengumpul air dan memerangkap kelodak, dan penutup jerijinya boleh dibuka untuk dicuci.</dd></div>
+          <div><dt>Box culvert</dt><dd>Terowong konkrit berbentuk kotak yang membawa air melintas di bawah jalan.</dd></div>
+          <div><dt>Transfer drain</dt><dd>Longkang yang memindahkan air dari tempat yang bertakung ke longkang yang lebih besar.</dd></div>
+          <div><dt>Scupper drain, V-drain</dt><dd>Longkang cetek berbentuk V di tepi jalan konkrit.</dd></div>
+          <div><dt>Precast, PCW</dt><dd>Konkrit yang dituang siap di kilang, kemudian dihantar dan dipasang di tapak. PCW ialah tembok jenis ini.</dd></div>
+          <div><dt>RC (reinforced concrete)</dt><dd>Konkrit bertetulang besi.</dd></div>
+          <div><dt>G30, G40</dt><dd>Gred kekuatan konkrit. Nombor lebih besar bermaksud lebih kuat.</dd></div>
+          <div><dt>Check dam</dt><dd>Empangan kecil dalam longkang yang menahan kelodak dan memperlahankan air.</dd></div>
+          <div><dt>Kuras (desludging)</dt><dd>Mengorek keluar enapan yang sudah terkumpul dalam longkang atau sump.</dd></div>
+          <div><dt>Penapis kerikil (gravel filter)</dt><dd>Lapisan batu kecil yang menapis kelodak daripada air.</dd></div>
+          <div><dt>Hujan 50 tahun sekali (ARI 50)</dt><dd>Hujan lebat yang dijangka berlaku purata sekali dalam 50 tahun. Kolam direka untuk menampung hujan sebesar itu.</dd></div>
+          <div><dt>BQ (bill of quantities)</dt><dd>Senarai kuantiti dan harga setiap item kerja. Anggaran kos projek dijumlahkan daripadanya.</dd></div>
+          <div><dt>Black carbon</dt><dd>Serbuk karbon hitam yang sangat halus dan ringan.</dd></div>
+          <div><dt>PRL</dt><dd>Aras permukaan jalan yang dicadangkan.</dd></div>
+          <div><dt>Cul-de-sac</dt><dd>Hujung jalan mati yang dilebarkan supaya lori boleh berpusing.</dd></div>
+          <div><dt>Median</dt><dd>Nilai tengah. Separuh titik ukur dalam zon lebih rendah daripadanya, separuh lagi lebih tinggi.</dd></div>
+        </dl>
       </section>
 
       <div class="note"><b>Had halaman ini.</b> Garisan longkang, kolam dan jalan diambil terus daripada vektor lukisan CNR, jadi kedudukannya tepat pada skala lukisan. Petak stor, tembok dan titik bernombor saya tanda dengan tangan, jadi boleh lari beberapa meter.<br><br><b>Peta aras.</b> Dibina daripada 1,469 aras tanah yang dibaca dari pelan ukur (03, 04/15); 1,324 daripadanya dalam lot. 56 aras invert longkang (IL) diasingkan, dan 9 titik yang lebih 1 m di bawah jiran (dasar sump atau longkang) dikeluarkan. Antara dua titik, aras dianggar secara garis lurus, jadi lekuk kecil di antara titik tak kelihatan. Dalam bangunan tiada titik ukur. Petak zon ialah anggaran saya; nombor zon dikira daripada titik ukur di dalamnya. Peta ini tunjuk bentuk tanah sahaja, bukan kapasiti longkang.</div>
@@ -377,7 +503,7 @@ CATS.forEach(c => {
     const dl = (it.d || []).map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("");
     r.innerHTML = `<input type="checkbox" id="c-${it.id}" checked aria-label="Papar ${it.t}">
       <button type="button" id="b-${it.id}" aria-expanded="false"><span class="num${it.cat === "zon" ? " z" : ""}"${it.cat === "zon" ? ` style="background:${it.col};color:${inkOn(it.col)}"` : ""}>${it.n || (it.cat === "zon" ? it.lvl : "◆")}</span><span><span class="rt">${it.t}</span><br><span class="rs">${it.s}</span></span></button>
-      <div class="detail" hidden><dl>${dl}</dl>${it.p ? `<p>${it.p}</p>` : ""}${it.flag ? `<p class="flag">${it.flag}</p>` : ""}<p class="src">Rujukan: ${it.src}</p></div>`;
+      <div class="detail" hidden>${it.p ? `<p>${it.p}</p>` : ""}${it.flag ? `<p class="flag">${it.flag}</p>` : ""}${dl ? `<div class="dl-h">Butiran teknikal</div><dl>${dl}</dl>` : ""}<p class="src">Rujukan: ${it.src}</p></div>`;
     r.querySelector("button").addEventListener("click", () => select(sel === it.id ? null : it.id, true));
     r.querySelector("input").addEventListener("change", e => { vis[it.id] = e.target.checked; if (!vis[it.id] && sel === it.id) select(null); syncGroup(c.k); applyVis(); });
     g.appendChild(r); rows[it.id] = r;
@@ -453,7 +579,7 @@ function shown(it) {
   if (it.cat === "zon") return lay.aras.checked || sel === it.id;
   return it.cat === "aras" ? lay.lvl.checked : (lay.pin.checked && lay.vec.checked);
 }
-let probe = null, gridData = null;
+let probe = null, gridData = null, multi = new Set();
 function levelAt(wx, wy) {
   if (!gridData || !D) return null;
   const gx = Math.floor(wx / D.ppm), gy = Math.floor(wy / D.ppm);
@@ -477,11 +603,12 @@ function placePins() {
   ITEMS.forEach(it => {
     const p = pins[it.id], a = D.anchors[it.id]; if (!p || !a) return;
     const x = a[0] * k + tx, y = a[1] * k + ty;
-    const ok = shown(it) && x > -10 && y > -10 && x < w + 10 && y < h + 10 && (!far || it.major || sel === it.id);
+    const ok = shown(it) && x > -10 && y > -10 && x < w + 10 && y < h + 10 && (!far || it.major || sel === it.id || multi.has(it.id));
     p.hidden = !ok;
     if (ok) { p.style.left = x + "px"; p.style.top = y + "px"; }
-    p.classList.toggle("sel", sel === it.id);
-    p.classList.toggle("dim", !!sel && sel !== it.id);
+    const on = sel === it.id || multi.has(it.id);
+    p.classList.toggle("sel", on);
+    p.classList.toggle("dim", (!!sel || multi.size > 0) && !on);
   });
 }
 function applyVis() {
@@ -491,7 +618,7 @@ function applyVis() {
 
 /* ---------- selection ---------- */
 function select(id, focus) {
-  sel = id;
+  sel = id; multi = new Set();
   ITEMS.forEach(it => {
     const on = it.id === id, r = rows[it.id];
     r.classList.toggle("sel", on); r.querySelector(".detail").hidden = !on; r.querySelector("button").setAttribute("aria-expanded", on);
@@ -513,6 +640,47 @@ function focusOn(it) {
   else if (a) { const nk = Math.max(k, 1.8); tx = stage.clientWidth / 2 - a[0] * nk; ty = stage.clientHeight / 2 - a[1] * nk; k = nk; apply(); }
 }
 $("cap-x").addEventListener("click", () => select(null));
+
+/* ---------- guided tour ---------- */
+const TOUR = [
+  { t: "Masalah hari ini", ids: ["stock"], work: 1, s: "Stok arang di utara terdedah kepada hujan. Air hujan membawa habuk arang ke dalam longkang dan ke selatan plant. Di workshop, air bertakung kerana tanahnya rendah dan tiada longkang keluar." },
+  { t: "Kumpul arang di satu tempat", ids: ["store1", "store2", "pcw", "exwall"], s: "Dua petak hijau ialah tapak stor arang yang baharu. Tembok konkrit setinggi sekurang-kurangnya 2.4 m dipasang di sisinya supaya arang boleh ditimbun tinggi tanpa melimpah keluar. Bumbung stor ditanda sebagai kerja pihak lain." },
+  { t: "Kepung dengan longkang keliling", ids: ["cutoff", "exdrainW", "exdrainE", "sumpup"], s: "Garisan biru ialah cut-off drain, longkang konkrit selebar 600 mm yang mengelilingi stor. Semua air hujan yang jatuh atas kawasan arang masuk ke sini, jadi air kotor tak bercampur dengan longkang lain." },
+  { t: "Mendapkan habuk dalam kolam", ids: ["pond", "baffleA", "baffleB", "culvert"], s: "Air kotor masuk ke kolam enapan, satu saluran konkrit sepanjang 185 m yang mengelilingi tapak stok arang lama. Air bergerak perlahan di dalamnya, jadi habuk jatuh ke dasar. Rajah kolam di bahagian senarai menunjukkan caranya." },
+  { t: "Air jernih dibawa keluar", ids: ["outlet", "rail", "join"], s: "Bila kolam penuh, air di bahagian atas yang sudah jernih melimpah keluar. Longkang konkrit baharu membawanya ±560 m ke selatan di tepi landasan KTM, dan bersambung dengan longkang sedia ada." },
+  { t: "Lori keluar tanpa bawa habuk", ids: ["road", "wash", "turn", "toilet"], s: "Jalan konkrit selebar 8 m dibina untuk lori ke stor. Sebelum keluar, lori lalu di pencuci tayar automatik supaya habuk tak dibawa ke jalan lain. Di hujung jalan ada tempat lori berpusing dan tandas." },
+  { t: "Selesaikan banjir workshop", ids: ["transfer"], s: "Longkang baharu selebar 600 mm dipasang di tiga sisi workshop. Ia mengumpul air yang selama ini bertakung dan menghantarnya ke longkang konkrit besar di utara workshop." },
+  { t: "Sementara menunggu siap", ids: ["checkdam", "deslA", "gravA", "deslB", "deslC", "gravB"], s: "Kerja dijangka 6 bulan. Sementara itu, empangan kecil (check dam) dipasang dalam longkang untuk menahan habuk, enapan tebal dalam longkang dan sump dikorek keluar, dan penapis kerikil yang sedia ada diservis atau diganti." }
+];
+let ti = -1;
+function highlight(ids, work) {
+  select(null); multi = new Set(ids);
+  svg.classList.add("has-sel");
+  svg.querySelectorAll(".it").forEach(g => g.classList.toggle("sel", multi.has(g.dataset.id)));
+  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  const grow = (ax, ay, bx, by) => { x0 = Math.min(x0, ax); y0 = Math.min(y0, ay); x1 = Math.max(x1, bx); y1 = Math.max(y1, by); };
+  ids.forEach(id => {
+    const g = svg.querySelector(`[data-id="${id}"]`), a = D.anchors[id];
+    if (g) { const b = g.getBBox(); grow(b.x, b.y, b.x + b.width, b.y + b.height); }
+    if (a) grow(a[0], a[1], a[0], a[1]);
+  });
+  if (work || x1 - x0 < 40) fitWork(); else fit(x0, y0, x1, y1, 70, 2.2);
+}
+function tourGo(i) {
+  if (!D) return;
+  ti = Math.max(0, Math.min(TOUR.length - 1, i));
+  const st = TOUR[ti];
+  $("tour-prev").disabled = ti === 0;
+  $("tour-next").textContent = ti === TOUR.length - 1 ? "Ulang dari mula" : "Seterusnya";
+  $("tour-step").textContent = `Langkah ${ti + 1} daripada ${TOUR.length}`;
+  $("tour-t").textContent = st.t; $("tour-s").textContent = st.s;
+  preset(true, true, false, false);
+  ITEMS.forEach(it => { if (st.ids.includes(it.id) && !vis[it.id]) { vis[it.id] = true; $("c-" + it.id).checked = true; } });
+  applyVis();
+  highlight(st.ids, st.work);
+}
+$("tour-next").addEventListener("click", () => tourGo(ti === TOUR.length - 1 ? 0 : ti + 1));
+$("tour-prev").addEventListener("click", () => tourGo(ti - 1));
 
 /* ---------- pointer: pan, pinch, wheel ---------- */
 const pts = new Map(); let moved = 0, last = null, pinch = null;

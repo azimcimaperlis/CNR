@@ -6,6 +6,8 @@ Buka `index.html` melalui pelayan web (GitHub Pages atau `python3 -m http.server
 
 ## Apa yang ada
 
+- Ringkasan bahasa mudah (masalah, cadangan, kos) dan lawatan berpandu 8 langkah yang menyerlahkan setiap bahagian cadangan pada pelan.
+- Rajah cara kolam enapan berfungsi dan senarai istilah.
 - Pelan ukur sedia ada (helaian 03 dan 04/15) sebagai dasar.
 - Peta warna aras tanah, dibina daripada 1,469 aras tanah yang dibaca dari pelan ukur. Tekan mana-mana tempat untuk baca aras.
 - 14 zon bernama, disusun dari rendah ke tinggi.
