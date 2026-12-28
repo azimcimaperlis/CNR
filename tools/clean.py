@@ -19,7 +19,7 @@ def ang(g,minlen=3.2):
 HANG={}
 def modes(dr,cols):
     c=collections.Counter(ang(g,8) for g in dr if g['type']=='s' and C(g) in cols); c.pop(None,None); tot=sum(c.values()) or 1
-    mc=c.most_common(4); m=[mc[0][0]]+[a for a,n in mc[1:] if n/tot>0.2 and abs(a-mc[0][0])>3]; print('hatch angles',cols[0],mc,tot,m); return m
+    mc=c.most_common(4); m=([mc[0][0]]+[a for a,n in mc[1:] if n/tot>0.2 and abs(a-mc[0][0])>3]) if mc and mc[0][1]>=30 else []; print('hatch angles',cols[0],mc,tot,m); return m
 def is_hatch(g,key):
     a=ang(g); return a is not None and any(min(abs(a-m),180-abs(a-m))<=2 for m in HANG[key])
 def layer_of(g):

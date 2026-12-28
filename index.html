@@ -78,7 +78,10 @@ h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.15re
 .flow path { fill: none; stroke-linecap: round; }
 .flow .fh { stroke: #fff; stroke-opacity: .9; stroke-width: calc(6.5px * var(--k)); }
 .flow .fv { stroke: #0b3f86; stroke-width: calc(2.6px * var(--k)); }
-svg.no-vec .flow { display: none; }
+.flow .xh { stroke: #fff; stroke-opacity: .9; stroke-width: calc(5px * var(--k)); }
+.flow .xv { stroke: #165caa; stroke-width: calc(2px * var(--k)); }
+svg.no-vec .flow .fh, svg.no-vec .flow .fv { display: none; }
+svg.no-base .flow .xh, svg.no-base .flow .xv { display: none; }
 svg.has-sel .flow { opacity: .35; }
 .it .hit { fill: none; stroke: transparent; stroke-width: calc(18px * var(--k)); pointer-events: stroke; }
 .it.area .vis { fill: var(--c); fill-opacity: .24; fill-rule: evenodd; stroke-width: calc(1.6px * var(--k)); }
@@ -112,7 +115,8 @@ svg.no-vec .it:not(.zone) { display: none; }
 .mapkey b { grid-column: 1 / -1; font: 500 10.5px var(--font-mono); text-transform: uppercase; letter-spacing: .08em; color: #5b6662; }
 .mapkey i { display: block; height: 0; border-top: 3px solid var(--c); }
 .mapkey i.box { height: 11px; border: 1px solid #8f887a; background: #d9d3c5; }
-.mapkey i.thin { border-top: 2px solid #4f97cf; }
+.mapkey i.thin { border-top: 3px solid #4a9fe6; position: relative; }
+.mapkey i.thin::after { content: ""; position: absolute; right: -2px; top: -6px; border: 4.5px solid transparent; border-left: 7px solid #165caa; border-right: 0; }
 .mapkey i.dsh { border-top-style: dashed; }
 .mapkey i.gr { height: 11px; border: 1.5px dashed var(--c); background: color-mix(in srgb, var(--c) 24%, transparent); }
 .mapkey i.arr { border-top: 2.5px solid #0b3f86; position: relative; }
@@ -273,12 +277,12 @@ footer { font-size: 12.5px; color: var(--muted); }
         </div>
         <div class="mapkey" aria-hidden="true"><b>Petunjuk</b>
           <i class="box"></i><span>Bangunan sedia ada</span>
-          <i class="thin"></i><span>Longkang sedia ada</span>
+          <i class="thin"></i><span>Longkang sedia ada dan arah aliran</span>
           <i class="cat-bina pv"></i><span class="pv">Binaan baharu</span>
           <i class="cat-air pv"></i><span class="pv">Longkang baharu</span>
           <i class="cat-ubah dsh pv"></i><span class="pv">Baiki yang lama</span>
           <i class="cat-rizab gr pv"></i><span class="pv">Tapak stor arang</span>
-          <i class="arr pv"></i><span class="pv">Arah aliran air</span>
+          <i class="arr pv"></i><span class="pv">Aliran longkang baharu</span>
         </div>
         <div class="scalebar" id="scalebar"><span></span><i></i></div>
         <div class="north">U</div>
@@ -336,11 +340,11 @@ footer { font-size: 12.5px; color: var(--muted); }
           </div>
           <div class="lay">
             <label><input type="checkbox" id="lay-base" checked> Pelan ringkas plant (dilukis semula daripada pelan ukur Julai 2026)</label>
-            <div class="key"><span>kelabu: bangunan</span><span>biru nipis: longkang sedia ada</span><span>biru muda: kolam dan sungai</span></div>
+            <div class="key"><span>kelabu: bangunan</span><span>biru muda: longkang sedia ada, dengan anak panah arah aliran</span><span>biru muda: kolam dan sungai</span></div>
             <label><input type="checkbox" id="lay-lbl" checked> Nama tempat</label>
             <label><input type="checkbox" id="lay-survey"> Pelan ukur asal, dengan semua angka aras</label>
             <label><input type="checkbox" id="lay-vec" checked> Kerja cadangan, berwarna dan boleh dipilih</label>
-            <div class="key"><span class="cat-bina"><i></i>jingga: binaan baharu</span><span class="cat-air"><i></i>biru: longkang baharu</span><span class="cat-ubah"><i></i>ungu: baiki yang lama</span><span class="cat-rizab"><i></i>hijau: tapak stor</span><span>anak panah biru tua: arah aliran air</span></div>
+            <div class="key"><span class="cat-bina"><i></i>jingga: binaan baharu</span><span class="cat-air"><i></i>biru: longkang baharu</span><span class="cat-ubah"><i></i>ungu: baiki yang lama</span><span class="cat-rizab"><i></i>hijau: tapak stor</span><span>anak panah biru tua: arah aliran longkang baharu</span></div>
             <label><input type="checkbox" id="lay-pin" checked> Nombor komponen</label>
             <label><input type="checkbox" id="lay-lvl" checked> Titik tertinggi dan terendah</label>
             <label><input type="checkbox" id="lay-aras"> Peta aras tanah (warna dan zon)</label>
@@ -631,6 +635,7 @@ function applyLayers() {
   sv.hidden = !lay.survey.checked;
   stage.classList.toggle("plain", !lay.base.checked);
   stage.classList.toggle("novec", !lay.vec.checked);
+  svg.classList.toggle("no-base", !lay.base.checked || lay.survey.checked);
   $("L-prop").hidden = !lay.prop.checked;
   $("L-prop").style.opacity = $("op-prop").value / 100;
   $("op-out").textContent = $("op-prop").value + "%";
@@ -895,7 +900,8 @@ fetch("plan-data.json").then(r => { if (!r.ok) throw new Error(r.status); return
   svg.setAttribute("viewBox", `0 0 ${D.w} ${D.h}`); svg.setAttribute("width", D.w); svg.setAttribute("height", D.h);
   const order = ITEMS.filter(i => D.shapes[i.id]).sort((a, b) => (/area/.test(b.kind) ? 1 : 0) - (/area/.test(a.kind) ? 1 : 0));
   svg.innerHTML = order.map(it => `<g class="it cat-${it.cat} ${it.kind || "line"}" data-id="${it.id}"><path class="halo" d="${D.shapes[it.id]}"/><path class="vis" d="${D.shapes[it.id]}"/><path class="hit" d="${D.shapes[it.id]}"/></g>`).join("")
-    + `<defs><marker id="fa" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0b3f86"/></marker></defs><g class="flow">`
+    + `<defs><marker id="fa" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0b3f86"/></marker><marker id="fb" viewBox="0 0 10 10" refX="4" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#165caa"/></marker></defs><g class="flow">`
+    + (D.exflow || []).map(([x, y, dx, dy]) => { const d = `M${(x - dx * 34).toFixed(0)} ${(y - dy * 34).toFixed(0)}L${(x + dx * 28).toFixed(0)} ${(y + dy * 28).toFixed(0)}`; return `<path class="xh" d="${d}"/><path class="xv" d="${d}" marker-end="url(#fb)"/>`; }).join("")
     + FLOWS.map(f => `<path class="fh" d="${f}"/><path class="fv" d="${f}" marker-end="url(#fa)"/>`).join("") + `</g>`;
   svg.style.pointerEvents = "none";
   LABELS.forEach(l => {
