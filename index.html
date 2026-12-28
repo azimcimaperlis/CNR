@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pelan Atas Cadangan CNR</title>
+<meta name="claude:search" content="Pelan pandangan atas interaktif sebuah kilang simen: pelan ukur sedia ada, peta warna aras tanah yang menunjukkan kawasan rendah, dan lapisan kerja cadangan saliran serta stor arang batu yang boleh ditindih. Tekan zon, garisan atau nombor pada pelan untuk baca aras dan butiran setiap komponen. Peta boleh diseret dan dizum, dengan senarai kawasan ikut aras, senarai komponen dan soalan untuk perunding di sisi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: the plan is the sheet; the side panel is its title block (layers, schedule of works, queries). Stacks on phones. */
+:root {
+  --bg: #eef0ee;
+  --surface: #ffffff;
+  --ink: #1d2422;
+  --muted: #5b6662;
+  --line: #cfd5d2;
+  --accent: #d9631e;
+  --accent-ink: #ffffff;
+  --warn-bg: #fff3e6;
+  --warn-line: #f0b27f;
+  /* the drawing is always on white paper, so these stay the same in both themes */
+  --paper: #ffffff;
+  --paper-ink: #1d2422;
+  --c-air: #0a66c2;
+  --c-bina: #d4570f;
+  --c-ubah: #8b2fb3;
+  --c-rizab: #2f7d4f;
+  --c-aras: #b3261e;
+  --c-zon: #1d2422;
+  --font-display: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #151a19; --surface: #1d2422; --ink: #e6ebe8; --muted: #9aa6a1; --line: #33403c;
+    --accent: #f08a4b; --accent-ink: #1a1310; --warn-bg: #2b2118; --warn-line: #8a5a33; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #151a19; --surface: #1d2422; --ink: #e6ebe8; --muted: #9aa6a1; --line: #33403c;
+  --accent: #f08a4b; --accent-ink: #1a1310; --warn-bg: #2b2118; --warn-line: #8a5a33; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { color-scheme: light; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.5; }
+button, input { font: inherit; color: inherit; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1500px; margin: 0 auto; padding: 18px 16px 40px; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; padding-bottom: 12px; border-bottom: 2px solid var(--ink); margin-bottom: 16px; }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.4rem, 3vw, 2rem); line-height: 1.1; margin: 0; text-wrap: balance; }
+.ref { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+.grid { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(300px, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 900px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---- stage ---- */
+.stage-col { position: sticky; top: 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+@media (max-width: 900px) { .stage-col { position: static; } }
+.stage { position: relative; height: min(78vh, 900px); min-height: 380px; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+@media (max-width: 900px) { .stage { height: 64vh; } }
+.stage.drag { cursor: grabbing; }
+.world { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; --k: 1; }
+.world img, .world svg { position: absolute; left: 0; top: 0; display: block; max-width: none; pointer-events: none; -webkit-user-drag: none; }
+#L-prop, #L-aras { mix-blend-mode: multiply; }
+.world svg { overflow: visible; }
+.it { cursor: pointer; }
+.it .vis { fill: none; stroke: var(--c); stroke-width: calc(2.2px * var(--k)); stroke-linecap: round; stroke-linejoin: round; }
+.it .hit { fill: none; stroke: transparent; stroke-width: calc(18px * var(--k)); pointer-events: stroke; }
+.it.area .vis { fill: var(--c); fill-opacity: .2; fill-rule: evenodd; stroke-width: calc(1.6px * var(--k)); }
+.it.area .hit { pointer-events: all; fill: transparent; fill-rule: evenodd; stroke-width: 0; }
+.it.dash .vis { stroke-dasharray: calc(7px * var(--k)) calc(5px * var(--k)); }
+.it.heavy .vis { stroke-width: calc(3.4px * var(--k)); }
+svg.has-sel .it:not(.sel) { opacity: .3; }
+svg.no-vec .it:not(.zone) { display: none; }
+.it.zone { display: none; pointer-events: none; }
+.it.zone.sel { display: inline; }
+.it.zone .hit { display: none; }
+.it.zone .vis { fill: none; stroke: var(--paper-ink); stroke-width: calc(2.6px * var(--k)); stroke-dasharray: calc(9px * var(--k)) calc(6px * var(--k)); }
+.it.sel .vis { stroke-width: calc(4.4px * var(--k)); }
+.it.sel.area .vis { fill-opacity: .38; stroke-width: calc(3px * var(--k)); }
+.cat-air { --c: var(--c-air); } .cat-bina { --c: var(--c-bina); } .cat-ubah { --c: var(--c-ubah); } .cat-rizab { --c: var(--c-rizab); } .cat-aras { --c: var(--c-aras); } .cat-zon { --c: var(--c-zon); }
+
+.pins { position: absolute; inset: 0; pointer-events: none; }
+.pin { position: absolute; left: 0; top: 0; min-width: 22px; height: 22px; margin: -11px 0 0 -11px; padding: 0 3px; border-radius: 11px; border: 2px solid var(--paper);
+  background: var(--c); color: #fff; font: 600 11.5px/18px var(--font-mono); text-align: center; cursor: pointer; pointer-events: auto; box-shadow: 0 1px 3px rgba(0,0,0,.4); }
+.pin.sel { background: var(--paper-ink); transform: scale(1.25); z-index: 2; }
+.pin.lvl { margin: -11px 0 0 -8px; border-radius: 3px; padding: 0 5px; font-weight: 500; }
+.pin.dim { opacity: .45; }
+.pin.zchip { border-color: var(--paper-ink); border-width: 1.5px; height: 21px; line-height: 17px; margin: -10px 0 0 -18px; }
+.pin.zchip.sel { background: var(--paper-ink) !important; color: #fff !important; }
+.probe { position: absolute; left: 0; top: 0; width: 16px; height: 16px; margin: -8px 0 0 -8px; border: 2px solid var(--paper-ink); border-radius: 50%; box-shadow: 0 0 0 2px rgba(255,255,255,.9); pointer-events: none; }
+.readout { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); background: rgba(29,36,34,.92); color: #fff; font: 500 12.5px var(--font-mono); padding: 5px 10px; border-radius: 4px; pointer-events: none; white-space: nowrap; }
+
+.zoom { position: absolute; right: 10px; top: 10px; display: flex; flex-direction: column; gap: 6px; }
+.zb { width: 38px; height: 38px; border-radius: 4px; border: 1px solid #b9c1bd; background: rgba(255,255,255,.94); color: var(--paper-ink); font: 600 18px/1 var(--font-mono); cursor: pointer; }
+.zb.txt { width: auto; padding: 0 10px; font: 500 12.5px var(--font-body); }
+.views { position: absolute; left: 10px; top: 10px; display: flex; gap: 6px; flex-wrap: wrap; max-width: calc(100% - 70px); }
+.scalebar { position: absolute; left: 12px; bottom: 12px; font: 500 11px var(--font-mono); color: var(--paper-ink); pointer-events: none; }
+.scalebar i { display: block; height: 6px; border: 2px solid var(--paper-ink); border-top: 0; margin-top: 2px; background: rgba(255,255,255,.7); }
+.north { position: absolute; right: 14px; bottom: 12px; font: 600 12px var(--font-mono); color: var(--paper-ink); text-align: center; pointer-events: none; line-height: 1; }
+.north::before { content: ""; display: block; margin: 0 auto 3px; border: 6px solid transparent; border-bottom: 14px solid var(--paper-ink); border-top: 0; width: 0; }
+.loading { position: absolute; inset: 0; display: grid; place-items: center; font: 13px var(--font-mono); color: #5b6662; background: var(--paper); text-align: center; padding: 16px; }
+
+.caption { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--cap, var(--line)); border-radius: 6px; padding: 9px 12px; display: flex; gap: 10px; align-items: flex-start; min-height: 46px; }
+.caption .ct { font-weight: 600; }
+.caption .cs { color: var(--muted); font-size: 13.5px; }
+.caption .grow { flex: 1; min-width: 0; }
+.x { border: 1px solid var(--line); background: none; border-radius: 4px; width: 30px; height: 30px; cursor: pointer; flex: none; }
+
+/* ---- panel ---- */
+.panel { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.eyebrow { font-family: var(--font-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 3px; }
+h2 { font-family: var(--font-display); font-weight: 600; font-size: 1.12rem; margin: 0 0 8px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 12px; }
+.seg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 5px; overflow: hidden; margin-bottom: 10px; }
+.seg button { border: 0; background: none; padding: 8px 6px; cursor: pointer; font-size: 13.5px; border-right: 1px solid var(--line); }
+.seg button:last-child { border-right: 0; }
+@media (max-width: 480px) { .seg { grid-template-columns: repeat(2, minmax(0, 1fr)); } .seg button:nth-child(2) { border-right: 0; } .seg button:nth-child(-n+2) { border-bottom: 1px solid var(--line); } }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
+.lay { display: flex; flex-direction: column; gap: 7px; }
+.lay label { display: flex; gap: 9px; align-items: center; cursor: pointer; }
+.lay input[type=checkbox], .row input[type=checkbox], .gh input[type=checkbox] { width: 17px; height: 17px; accent-color: var(--accent); flex: none; margin: 0; }
+.op { display: flex; align-items: center; gap: 10px; padding-left: 26px; font-size: 13px; color: var(--muted); }
+.op input { flex: 1; min-width: 0; accent-color: var(--accent); }
+.op output { font-family: var(--font-mono); font-variant-numeric: tabular-nums; width: 4ch; text-align: right; }
+.legend { padding: 2px 0 4px 26px; }
+.lg-bar { height: 14px; border-radius: 3px; border: 1px solid var(--line); }
+.lg-ticks { position: relative; height: 16px; font: 11px var(--font-mono); color: var(--muted); }
+.lg-ticks span { position: absolute; top: 2px; transform: translateX(-50%); }
+.lg-cap { font-size: 12.5px; color: var(--muted); }
+.sum { margin: 0 0 10px; padding-left: 18px; display: flex; flex-direction: column; gap: 5px; font-size: 14px; }
+.group { border-top: 1px solid var(--line); }
+.group:last-child { border-bottom: 1px solid var(--line); }
+.gh { display: flex; align-items: center; gap: 9px; padding: 9px 2px 5px; font-family: var(--font-display); font-weight: 600; }
+.gh .dot { width: 11px; height: 11px; border-radius: 50%; background: var(--c); flex: none; }
+.gh small { font: 400 12.5px var(--font-body); color: var(--muted); }
+.row { display: grid; grid-template-columns: 17px minmax(0, 1fr); gap: 9px; align-items: start; padding: 2px 2px; }
+.row > input { margin-top: 9px; }
+.row > button { display: grid; grid-template-columns: minmax(26px, auto) minmax(0, 1fr); gap: 8px; text-align: left; background: none; border: 0; padding: 6px 4px; cursor: pointer; border-radius: 4px; }
+.row > button:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); }
+.num { min-width: 22px; height: 22px; border-radius: 11px; background: var(--c); color: #fff; font: 600 11.5px/22px var(--font-mono); text-align: center; padding: 0 3px; }
+.row.sel .num { background: var(--ink); color: var(--surface); }
+.rt { font-weight: 600; font-size: 14.5px; }
+.rs { color: var(--muted); font-size: 13px; }
+.detail { grid-column: 2; padding: 2px 4px 10px 8px; font-size: 13.5px; }
+.num.z { border-radius: 3px; padding: 0 5px; border: 1.5px solid var(--ink); line-height: 19px; }
+.detail dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 2px 12px; margin: 0 0 6px; }
+.detail dt { color: var(--muted); }
+.detail dd { margin: 0; font-family: var(--font-mono); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.detail p { margin: 6px 0 0; }
+.detail .flag { background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 4px; padding: 6px 8px; }
+.detail .src { color: var(--muted); font-family: var(--font-mono); font-size: 11.5px; }
+.qs { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 7px; font-size: 14px; }
+.qs b { font-weight: 600; }
+.note { background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 6px; padding: 10px 12px; font-size: 13.5px; }
+footer { margin-top: 26px; font-size: 12.5px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Pelan atas: aras tanah dan kerja cadangan CNR, plant CIMA Bukit Keteri</h1>
+    <div class="ref">Lukisan CNR/CIMA/3392/03–07/15 · 20.09.2026</div>
+  </header>
+
+  <div class="grid">
+    <div class="stage-col">
+      <div class="stage" id="stage" aria-label="Pelan pandangan atas plant">
+        <div class="world" id="world">
+          <img id="L-base" src="base.webp" alt="Pelan ukur sedia ada" draggable="false">
+          <img id="L-aras" src="aras.png" alt="Peta warna aras tanah" draggable="false" hidden>
+          <img id="L-prop" src="prop.webp" alt="Lukisan cadangan CNR" draggable="false" hidden>
+          <svg id="L-vec" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+        <div class="pins" id="pins"><div class="probe" id="probe" hidden></div></div>
+        <div class="views">
+          <button class="zb txt" id="v-work" type="button">Kawasan kerja</button>
+          <button class="zb txt" id="v-all" type="button">Seluruh plant</button>
+        </div>
+        <div class="zoom">
+          <button class="zb" id="z-in" type="button" aria-label="Zum masuk">+</button>
+          <button class="zb" id="z-out" type="button" aria-label="Zum keluar">−</button>
+        </div>
+        <div class="scalebar" id="scalebar"><span></span><i></i></div>
+        <div class="north">U</div>
+        <div class="readout" id="readout" hidden></div>
+        <div class="loading" id="loading">Memuatkan pelan (3 MB)…</div>
+      </div>
+      <div class="caption" id="caption">
+        <div class="grow"><div class="ct" id="cap-t">Tiada pilihan</div><div class="cs" id="cap-s">Seret untuk gerak, cubit atau scroll untuk zum. Tekan garisan berwarna atau nombor untuk butiran.</div></div>
+        <button class="x" id="cap-x" type="button" aria-label="Kosongkan pilihan" hidden>×</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <section>
+        <div class="eyebrow">Tampal lapisan</div>
+        <h2>Apa yang dipaparkan</h2>
+        <div class="card">
+          <div class="seg" role="group" aria-label="Pratetap paparan">
+            <button type="button" id="p-ex" aria-pressed="false">Sedia ada</button>
+            <button type="button" id="p-ov" aria-pressed="true">Bertindih</button>
+            <button type="button" id="p-cnr" aria-pressed="false">Lukisan CNR</button>
+            <button type="button" id="p-aras" aria-pressed="false">Aras tanah</button>
+          </div>
+          <div class="lay">
+            <label><input type="checkbox" id="lay-base" checked> Pelan ukur sedia ada (Julai 2026)</label>
+            <label><input type="checkbox" id="lay-vec" checked> Kerja cadangan, berwarna dan boleh dipilih</label>
+            <label><input type="checkbox" id="lay-pin" checked> Nombor komponen</label>
+            <label><input type="checkbox" id="lay-lvl" checked> Titik tertinggi dan terendah</label>
+            <label><input type="checkbox" id="lay-aras"> Peta aras tanah (warna dan zon)</label>
+            <div class="op"><span>Legap</span><input type="range" id="op-aras" min="20" max="100" value="70" step="5" aria-label="Kelegapan peta aras tanah"><output id="op-aras-out">70%</output></div>
+            <div class="legend"><div class="lg-bar" id="lg-bar"></div><div class="lg-ticks" id="lg-ticks"></div><div class="lg-cap">Biru rendah, perang tinggi. Garisan setiap 0.5 m. Kosong: tiada titik ukur dalam 30 m. Tekan mana-mana tempat pada peta untuk baca aras.</div></div>
+            <label><input type="checkbox" id="lay-prop"> Lukisan cadangan asal CNR</label>
+            <div class="op"><span>Legap</span><input type="range" id="op-prop" min="10" max="100" value="100" step="5" aria-label="Kelegapan lukisan cadangan CNR"><output id="op-out">100%</output></div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="eyebrow">Dari 1,469 aras tanah pada pelan ukur</div>
+        <h2>Kawasan mana yang rendah</h2>
+        <ul class="sum">
+          <li>Tanah jatuh dari timur laut (17–19 m) ke selatan (14–15 m). Air hujan ikut arah itu, ke Sungai Chuping.</li>
+          <li>Paling rendah: kolam dan lot 828–830 (median 14.6 m), lot 2700 tepi Sungai Chuping (14.9 m), dan hujung selatan Pokok Jati (13.9–14.4 m).</li>
+          <li>Dalam kawasan kerja harian, workshop dan Ketapang (median 15.96 m) duduk 0.7–0.9 m di bawah tapak stor arang dan pejabat. Air dari utara turun ke situ.</li>
+        </ul>
+        <div id="list-zon"></div>
+      </section>
+
+      <section>
+        <div class="eyebrow">Pilih komponen</div>
+        <h2>Senarai kerja dalam cadangan</h2>
+        <div id="list"></div>
+      </section>
+
+      <section>
+        <div class="eyebrow">Dijumpai semasa menindih lukisan</div>
+        <h2>Soalan untuk CNR</h2>
+        <ol class="qs">
+          <li><b>Grid Utara lari 50 m antara helaian.</b> Label N pada helaian utara (03, 05/15) dan selatan (04, 06/15) tak bersambung: bangunan bersambung di sempadan helaian, tapi labelnya melompat 50 m. Koordinat dalam report mungkin lari sebanyak itu.</li>
+          <li><b>Longkang limpahan: paip atau longkang?</b> Helaian 05/15 tulis “300 HDPE overflow pipe”, helaian 07/15 tulis “600 mm concrete drain 1:300” untuk laluan yang sama.</li>
+          <li><b>Longkang RC tepi landasan sangat landai.</b> IL 15.22 di utara ke IL 14.57 di selatan, jatuh 0.65 m dalam ±510 m (sekitar 1:800). Dua titik terakhir sama-sama IL 14.57, jadi hujungnya rata. Report tetapkan minimum 1:300 untuk cut-off drain supaya serbuk arang tak mendap.</li>
+          <li><b>Aras dasar kolam.</b> Report tulis invert 4.15 m. Lukisan tunjuk IL 14.50–15.00 di hujung barat dan limpahan pada IL 15.60.</li>
+          <li><b>Transfer drain masuk longkang mana?</b> Report sebut longkang RC 1.5 m; lukisan label longkang itu 1.2 m.</li>
+          <li><b>Bumbung stor dan coal feeder “by others”.</b> Kedua-duanya ditanda kerja pihak lain, jadi nampaknya di luar anggaran RM2.09 juta. Sahkan.</li>
+          <li><b>Wheel wash belum direka dan tak nampak dalam BQ.</b> Lukisan tulis “contractor to submit design for approval”. Dalam BQ saya hanya jumpa “temporary wash through” RM5,000 (item 1.5.5); tiada item wheel washer automatik.</li>
+          <li><b>Titik tertinggi dan terendah.</b> Report tulis 19.429 m dan 14.091 m. Pada pelan ukur, label di stok arang utara ialah 19.469 m, dan ada titik 13.82–13.95 m betul-betul di garisan sempadan selatan. Minta CNR sahkan.</li>
+        </ol>
+      </section>
+
+      <div class="note"><b>Had halaman ini.</b> Garisan longkang, kolam dan jalan diambil terus daripada vektor lukisan CNR, jadi kedudukannya tepat pada skala lukisan. Petak stor, tembok dan titik bernombor saya tanda dengan tangan, jadi boleh lari beberapa meter.<br><br><b>Peta aras.</b> Dibina daripada 1,469 aras tanah yang dibaca dari pelan ukur (03, 04/15); 1,324 daripadanya dalam lot. 56 aras invert longkang (IL) diasingkan, dan 9 titik yang lebih 1 m di bawah jiran (dasar sump atau longkang) dikeluarkan. Antara dua titik, aras dianggar secara garis lurus, jadi lekuk kecil di antara titik tak kelihatan. Dalam bangunan tiada titik ukur. Petak zon ialah anggaran saya; nombor zon dikira daripada titik ukur di dalamnya. Peta ini tunjuk bentuk tanah sahaja, bukan kapasiti longkang.</div>
+    </div>
+  </div>
+  <footer>Sumber: laporan akhir CNR/NCSI/3392/2026/001 (14.10.2026), Appendix B: Survey Plan 1–2 (03, 04/15; aras berdasarkan BM R5031, RL 14.757 m), Proposed Road and Drainage Site Plan 1–2 (05, 06/15), Proposed Road and Drainage Layout at Coal Storage (07/15). Ukur oleh Prismatic Survey. Halaman ini ringkasan untuk rujukan, bukan lukisan pembinaan.</footer>
+</div>
+
+<script>
+const CATS = [
+  { k: "zon", t: "Zon, dari rendah ke tinggi", s: "angka pada pelan = median" },
+  { k: "aras", t: "Titik tertinggi dan terendah", s: "report lawan pelan ukur" },
+  { k: "bina", t: "Binaan baharu", s: "struktur konkrit" },
+  { k: "air", t: "Longkang baharu", s: "laluan air" },
+  { k: "ubah", t: "Kerja pada yang sedia ada", s: "baiki, kuras, buang" },
+  { k: "rizab", t: "Rizab stor akan datang", s: "bukan dalam kontrak ini" }
+];
+const ZONES = {
+  z_kolam: { major: 1, t: "Kolam dan lot 828–830 (barat daya)", s: "Kolam tanah dan rumah pam, di selatan landasan dalam plant.", p: "Zon paling rendah mengikut median. Titik 13.8 m ada di tepi sempadan lot." },
+  z_chuping: { major: 1, t: "Lot 2700, tepi Sungai Chuping", s: "Tanah di selatan, bersempadan sungai." },
+  z_pj: { major: 1, t: "Jalur Pokok Jati (hujung barat daya)", s: "Jalur sempit tepi landasan KTM. Hujung selatannya paling rendah dalam lot.", p: "Median nampak tinggi sebab bahagian utara jalur ini 15–16 m. Hujung selatan 13.9–14.4 m." },
+  z_siding: { t: "Jalur landasan dalam plant (selatan)", s: "Landasan dan earth road, dari barat ke timur." },
+  z_ws: { major: 1, t: "Workshop dan Ketapang", s: "Lokasi banjir kilat dalam report.", p: "Tapak stor arang di utara bermedian 16.68 m dan kawasan pejabat 16.84 m, iaitu 0.7–0.9 m lebih tinggi. Air hujan dari sana turun ke sini. Titik serendah 15.33–15.67 m ada di Ketapang; sekeliling bangunan workshop 15.82–15.96 m." },
+  z_pt124: { t: "Sump PT124 dan coal feeding area", s: "Di utara workshop; longkang 0.6 m dan 1.2 m bertemu di sini." },
+  z_gyp: { t: "Gypsum dan sand storage (barat daya)", s: "Antara landasan KTM dan gypsum storage hall." },
+  z_silo_s: { t: "Silo, pond dan water cooling (selatan tengah)", s: "Di utara landasan dalam plant." },
+  z_pack: { t: "Silo dan packing plant (barat)", s: "Titik ukur sedikit di sini, jadi bacaan kasar." },
+  z_westrail: { t: "Jalur barat tepi landasan KTM", s: "Laluan longkang RC 600 mm baharu." },
+  z_gate: { major: 1, t: "Pintu lori dan weighbridge (timur)", s: "Sisi Jalan Mata Ayer." },
+  z_coalW: { major: 1, t: "Tapak stor arang akan datang", s: "Coal storage sedia ada di barat laut." },
+  z_office: { major: 1, t: "Pejabat, kantin dan parkir", s: "Timur laut plant." },
+  z_stock: { major: 1, t: "Stok arang utara (tapak kolam enapan)", s: "Kawasan paling tinggi dalam plant." }
+};
+const BANDS = [[14,"#2b3d94"],[14.25,"#2a51a5"],[14.5,"#2864b5"],[14.75,"#2b78bf"],[15,"#338cc1"],[15.25,"#3aa0c3"],[15.5,"#51b3bb"],[15.75,"#78c6a9"],[16,"#a3d59b"],[16.25,"#d1e091"],[16.5,"#ebdc81"],[16.75,"#f1c86b"],[17,"#f1b15a"],[17.25,"#e9994e"],[17.5,"#e18042"],[17.75,"#d36938"],[18,"#bf5432"],[18.25,"#aa3e2b"],[18.5,"#983126"],[18.75,"#882b24"],[19,"#782521"],[19.25,"#681f1f"]];
+function bandColor(z) { let c = BANDS[0][1]; for (const [a, col] of BANDS) if (z >= a) c = col; return c; }
+function inkOn(hex) { const n = parseInt(hex.slice(1), 16), l = 0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255); return l > 150 ? "#1d2422" : "#ffffff"; }
+const ITEMS = [
+  { id: "pond", cat: "bina", major: 1, kind: "line heavy", t: "Kolam enapan baharu", s: "Saluran konkrit keliling stok arang; arang dan black carbon mendap di sini.",
+    d: [["Saiz (report)", "185 m × 3.5 m × 3.75 m purata"], ["Isipadu", "±2,428 m³ (diperlukan 675 m³)"], ["Binaan", "2 × precast L-shape 1.75 m"], ["Aras dasar (lukisan)", "IL 14.50–15.00 hujung barat"], ["Limpah keluar", "sump S5, IL 15.60"], ["Jalan selenggara", "konkrit 4 m di sisi dalam"]],
+    p: "Air kotor dari cut-off drain masuk melalui baffle di hujung barat dan tenggara. Ia bergerak perlahan dalam saluran ini supaya habuk mendap, dan hanya melimpah keluar di sump S5 (utara) bila paras melebihi IL 15.60.", src: "07/15; report m/s 16" },
+  { id: "baffleA", cat: "bina", t: "Baffle barat (Det A)", s: "Dinding tegak yang memecahkan arus sebelum air masuk kolam.",
+    d: [["Label lukisan", "1.2 m RCD c/w vertical baffle RC wall"], ["IL", "15.11 → 15.00"], ["Report", "4 dinding, 1 m × 10 m, 2 kiri + 2 kanan"]],
+    p: "Black carbon terapung. Baffle memaksa air berpusing supaya ia bercampur dan boleh mendap.", src: "07/15 Det A" },
+  { id: "baffleB", cat: "bina", t: "Baffle tenggara (Det B)", s: "Pasangan baffle kedua, di sump S4.",
+    d: [["Label lukisan", "1.2 m RCD c/w vertical baffle RC wall"], ["IL", "15.80 → 15.09"], ["Sump S4", "1.8 m × 1.8 m"]], src: "07/15 Det B" },
+  { id: "culvert", cat: "bina", t: "Box culvert konkrit 900 mm", s: "Bawa air cut-off drain melintas bawah jalan ke baffle.",
+    d: [["Cerun", "1:300"], ["Lokasi", "bawah jalan barat (S1 → Det A) dan di tenggara"]], src: "07/15" },
+  { id: "road", cat: "bina", major: 1, kind: "area", t: "Jalan konkrit 8 m dan jalan selenggara 4 m", s: "Jalan lori ke stor, dan laluan jentera keliling kolam.",
+    d: [["Luas pada lukisan", "±4,100 m² (diukur dari hatch)"], ["BQ, konkrit G30", "870 m³, iaitu ±4,350 m² pada 200 mm"], ["Aras jalan (PRL)", "17.00–17.50; 18.10 di timur"], ["Cerun melintang", "1:100 ke cut-off drain"], ["Struktur (report)", "slab RC 200 mm / 50 mm pasir / 450 mm batu hancur"]],
+    p: "Kawasan berbintik jingga pada lukisan CNR. Jalan dicerunkan ke longkang supaya air tercemar tak bertakung.", src: "05/15, 07/15; report m/s 19" },
+  { id: "turn", cat: "bina", t: "Cul-de-sac (tempat lori pusing)", s: "Hujung jalan di barat laut.",
+    d: [["Panjang pada lukisan", "24.175 m"]], src: "07/15" },
+  { id: "wash", cat: "bina", t: "Wheel wash automatik", s: "Cuci tayar lori sebelum keluar dari kawasan stor.",
+    d: [["Label lukisan", "automatic wash through"], ["Air buangan", "ke cut-off drain 0.6 m"], ["Paip buangan", "300 mm Ø dengan sokongan"], ["Reka bentuk", "kontraktor hantar untuk kelulusan"]],
+    flag: "Reka bentuk belum ada dalam lukisan.", src: "05/15, 07/15" },
+  { id: "toilet", cat: "bina", t: "Tandas, tangki septik (IST) dan tangki air", s: "Bangunan kecil di barat laut, tepi pagar landasan.",
+    d: [["Kos (BQ Bill 7)", "RM 68,390.00"]], src: "07/15; BQ" },
+  { id: "pcw", cat: "bina", major: 1, kind: "line heavy", t: "Tembok konkrit pratuang (PCW)", s: "Kepung sisi barat dan timur stor supaya stok boleh ditimbun tinggi.",
+    d: [["Tinggi", "minimum 2.4 m, “to approval”"], ["Tapak", "200 mm hardcore + 100 mm pasir"], ["Konkrit (report)", "Gred 40, cover 50 mm"]],
+    p: "Kedudukan tembok saya tanda dengan tangan mengikut garisan putus-putus pada lukisan.", src: "05/15, 07/15" },
+
+  { id: "cutoff", cat: "air", major: 1, kind: "line", t: "Cut-off drain 600 mm dan scupper V-drain 750 mm", s: "Longkang keliling stor yang menghalang air tercemar terlepas ke longkang utama.",
+    d: [["Cerun", "1:300"], ["Sump RC", "24 unit, penutup MS grating"], ["S1 1.2×1.2 m", "15 unit"], ["S2–S5", "1 unit setiap satu, hingga 3.3×1.5 m"], ["IC 0.6×0.6 m", "5 unit"]],
+    p: "Semua air hujan yang jatuh atas kawasan stor dikumpul ke sini, kemudian dibawa ke kolam enapan.", src: "05/15, 07/15" },
+  { id: "outlet", cat: "air", kind: "line", t: "Longkang limpahan dari kolam", s: "Bawa air yang sudah mendap dari sump S5 ke penjuru barat laut.",
+    d: [["Helaian 07/15", "600 mm concrete drain, 1:300"], ["Helaian 05/15", "300 HDPE overflow pipe"], ["IL", "15.50 → 15.27 → 15.22"]],
+    flag: "Dua helaian beri saiz dan jenis yang berbeza untuk laluan ini.", src: "05/15, 07/15" },
+  { id: "rail", cat: "air", major: 1, kind: "line", t: "Longkang RC 600 mm tepi landasan KTM", s: "Bawa air dari kolam ke selatan sepanjang sempadan barat.",
+    d: [["Panjang", "±560 m (diukur dari lukisan)"], ["IL utara", "15.22"], ["IL selatan", "14.57, dicapai pada ±510 m"], ["Cerun purata", "sekitar 1:800"], ["BQ", "precast U-drain 600 mm: 1,412 m untuk semua longkang"]],
+    flag: "Jauh lebih landai daripada 1:300, dan laluannya rapat dengan sempadan lot. Report sendiri catat pagar CIMA melepasi sempadan di rizab landasan. Sahkan longkang ini sepenuhnya dalam lot CIMA.", src: "05/15, 06/15; report m/s 3" },
+  { id: "join", cat: "air", t: "Sambungan ke longkang sedia ada", s: "Hujung selatan longkang RC baharu.",
+    d: [["Label lukisan", "600 mm RC drain joint to ex drain"], ["Sump", "upgrading of sump to joint to ex / new drain"], ["IL", "14.57"]], src: "06/15" },
+  { id: "transfer", cat: "air", major: 1, kind: "line heavy", t: "Transfer drain 600 mm di workshop", s: "Kumpul air keliling workshop dan hantar ke longkang konkrit besar.",
+    d: [["Laluan", "barat, selatan dan timur workshop"], ["Panjang", "±170 m (diukur dari lukisan)"], ["Masuk ke", "longkang konkrit 1.2 m sedia ada"]],
+    p: "Workshop banjir kilat sebab tanahnya rendah dan tiada longkang yang membawa air keluar. Sekeliling bangunan workshop 15.82–15.96 m; jalan di selatannya 16.02–16.09 m.", src: "05/15; report m/s 16" },
+
+  { id: "stock", cat: "ubah", t: "Stok arang sedia ada dialih", s: "Arang, pasir dan batu di tapak kolam dibawa keluar.",
+    d: [["Label lukisan", "ex coal/sand/rocks to be cart away to client’s instruction"]], src: "07/15" },
+  { id: "exdrainW", cat: "ubah", kind: "line dash", t: "Longkang tanah lama (barat) ditimbus", s: "Dikeringkan, dipotong dan ditimbus dengan bahan yang diluluskan.",
+    d: [["Label lukisan", "existing drain to be drained out, trimmed and backfilled"]], p: "Laluan ditanda dengan tangan, anggaran sahaja.", src: "05/15, 07/15" },
+  { id: "exdrainE", cat: "ubah", kind: "line dash", t: "Longkang konkrit 0.9 m (timur) dibaiki", s: "Dibaiki supaya sepadan dengan cut-off drain baharu.",
+    d: [["Label lukisan", "ex drain to be made good to match new cut-off drain"]], p: "Laluan ditanda dengan tangan, anggaran sahaja.", src: "05/15, 07/15" },
+  { id: "sumpup", cat: "ubah", t: "Sump konkrit lama dinaik taraf", s: "Diubah supaya sepadan dengan aras baharu dan cut-off drain.",
+    d: [["Label lukisan", "upgrade of ex concrete sump to match new levels"]], src: "07/15" },
+  { id: "exwall", cat: "ubah", kind: "line dash", t: "Tembok konkrit lama (selatan) dibaiki", s: "Tembok pratuang sedia ada di sempadan selatan stor.",
+    d: [["Label lukisan", "ex precast concrete wall to be made good"]], p: "Laluan ditanda dengan tangan, anggaran sahaja.", src: "07/15" },
+  { id: "checkdam", cat: "ubah", t: "Check dam", s: "Empangan kecil dalam longkang untuk tahan serbuk arang.",
+    d: [["Report", "sementara, sehingga stor baharu siap"]], src: "05/15; report m/s 16" },
+  { id: "deslA", cat: "ubah", t: "Kuras enapan: sump dekat workshop", s: "Enapan tebal dalam longkang dan sump dikorek dan dibuang.", d: [["Label lukisan", "desludging of existing sediment"]], src: "05/15" },
+  { id: "gravA", cat: "ubah", t: "Penapis kerikil diservis atau diganti", s: "Gravel filter sedia ada dekat workshop.", d: [["Label lukisan", "ex gravel filter to be serviced / replaced"]], src: "05/15" },
+  { id: "deslB", cat: "ubah", t: "Kuras enapan: longkang dekat Ketapang", s: "Longkang konkrit 1:50 di timur workshop.", d: [["Label lukisan", "desludging of existing sediment"]], src: "05/15" },
+  { id: "deslC", cat: "ubah", t: "Kuras enapan: kawasan silo selatan", s: "Lokasi anggaran, mengikut kedudukan label.", d: [["Label lukisan", "desludging of existing sediment"]], src: "06/15" },
+  { id: "gravB", cat: "ubah", t: "Penapis kerikil (timur) diservis atau diganti", s: "Dekat pintu lori, sisi Jalan Mata Ayer.", d: [["Label lukisan", "ex gravel filter to be serviced / replaced"]], src: "06/15" },
+
+  { id: "store1", cat: "rizab", major: 1, kind: "area dash", t: "Tapak stor arang 83 m × 85 m", s: "Ruang yang diperuntukkan untuk stor berbumbung.",
+    d: [["Label lukisan", "future coal storage (allocated 83 m × 85 m)"], ["Bumbung", "“prop new roof eave by others”"]],
+    flag: "Bumbung ditanda kerja pihak lain. Sahkan sama ada ia dalam RM2.09 juta.", src: "05/15, 07/15" },
+  { id: "store2", cat: "rizab", major: 1, kind: "area dash", t: "Tapak stor arang 30 m × 85 m", s: "Petak kedua di selatan, dengan coal feeder akan datang.",
+    d: [["Label lukisan", "future coal storage (allocated 30 m × 85 m)"], ["Feeder", "“future coal feeder by others”"]], src: "05/15, 07/15" },
+
+  { id: "lvHi", cat: "aras", lvl: "19.47 m", major: 1, t: "Tertinggi dalam lot: 19.469 m", s: "Atas stok arang batu di utara.",
+    d: [["Label pelan ukur", "19.469 m"], ["Report", "19.429 m, sekitar N60950 E-41950"]],
+    flag: "Report dan pelan ukur berbeza 4 cm. Kemungkinan salah taip dalam report.",
+    p: "Platform stor dicadangkan 16.5 m di selatan hingga 19.5 m di utara, mengikut aras sedia ada.", src: "03/15; report m/s 14, 17" },
+  { id: "lvLo", cat: "aras", lvl: "14.09 m", major: 1, t: "Terendah dalam report: 14.091 m", s: "Kawasan Pokok Jati, hujung selatan.",
+    d: [["Report", "14.091 m, sekitar N60100 E-42180"], ["Label pelan ukur", "14.091 m, sama"], ["Di garisan sempadan, 10 m dari situ", "13.933 m dan 13.948 m"]],
+    p: "Beberapa titik betul-betul di atas garisan sempadan selatan lebih rendah daripada 14.091 m, iaitu 13.82–13.95 m. Kemungkinan itu dasar parit sempadan.", src: "04/15; report m/s 14" }
+];
+
+const $ = id => document.getElementById(id);
+const stage = $("stage"), world = $("world"), svg = $("L-vec"), pinsEl = $("pins");
+let D = null, k = 1, tx = 0, ty = 0, sel = null, kMin = 0.05;
+const KMAX = 5, byId = {}, vis = {}, pins = {}, rows = {}, groups = {};
+let n = 0;
+ITEMS.forEach(it => { if (it.cat !== "aras") it.n = ++n; });
+
+/* ---------- list ---------- */
+function buildList() {
+ITEMS.forEach(it => { byId[it.id] = it; vis[it.id] = true; });
+CATS.forEach(c => {
+  const listEl = $(c.k === "zon" || c.k === "aras" ? "list-zon" : "list");
+  const g = document.createElement("div"); g.className = "group cat-" + c.k;
+  g.innerHTML = `<div class="gh"><input type="checkbox" id="g-${c.k}" checked aria-label="Papar ${c.t}"><span class="dot"></span><span>${c.t} <small>${c.s}</small></span></div>`;
+  ITEMS.filter(i => i.cat === c.k).forEach(it => {
+    const r = document.createElement("div"); r.className = "row"; r.id = "row-" + it.id;
+    const dl = (it.d || []).map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("");
+    r.innerHTML = `<input type="checkbox" id="c-${it.id}" checked aria-label="Papar ${it.t}">
+      <button type="button" id="b-${it.id}" aria-expanded="false"><span class="num${it.cat === "zon" ? " z" : ""}"${it.cat === "zon" ? ` style="background:${it.col};color:${inkOn(it.col)}"` : ""}>${it.n || (it.cat === "zon" ? it.lvl : "◆")}</span><span><span class="rt">${it.t}</span><br><span class="rs">${it.s}</span></span></button>
+      <div class="detail" hidden><dl>${dl}</dl>${it.p ? `<p>${it.p}</p>` : ""}${it.flag ? `<p class="flag">${it.flag}</p>` : ""}<p class="src">Rujukan: ${it.src}</p></div>`;
+    r.querySelector("button").addEventListener("click", () => select(sel === it.id ? null : it.id, true));
+    r.querySelector("input").addEventListener("change", e => { vis[it.id] = e.target.checked; if (!vis[it.id] && sel === it.id) select(null); syncGroup(c.k); applyVis(); });
+    g.appendChild(r); rows[it.id] = r;
+  });
+  listEl.appendChild(g); groups[c.k] = g;
+  g.querySelector(".gh input").addEventListener("change", e => {
+    ITEMS.filter(i => i.cat === c.k).forEach(i => { vis[i.id] = e.target.checked; $("c-" + i.id).checked = e.target.checked; });
+    if (sel && !vis[sel]) select(null);
+    applyVis();
+  });
+});
+}
+function syncGroup(ck) {
+  const its = ITEMS.filter(i => i.cat === ck), on = its.filter(i => vis[i.id]).length, cb = $("g-" + ck);
+  cb.checked = on > 0; cb.indeterminate = on > 0 && on < its.length;
+}
+
+/* ---------- layers ---------- */
+const lay = { base: $("lay-base"), vec: $("lay-vec"), pin: $("lay-pin"), lvl: $("lay-lvl"), prop: $("lay-prop"), aras: $("lay-aras") };
+function applyLayers() {
+  $("L-base").hidden = !lay.base.checked;
+  $("L-prop").hidden = !lay.prop.checked;
+  $("L-prop").style.opacity = $("op-prop").value / 100;
+  $("op-out").textContent = $("op-prop").value + "%";
+  $("L-aras").hidden = !lay.aras.checked;
+  $("L-aras").style.opacity = $("op-aras").value / 100;
+  $("op-aras-out").textContent = $("op-aras").value + "%";
+  svg.classList.toggle("no-vec", !lay.vec.checked);
+  if (!lay.aras.checked) { probe = null; $("readout").hidden = true; }
+  const st = [lay.base.checked, lay.vec.checked, lay.prop.checked, lay.aras.checked].join();
+  $("p-ex").setAttribute("aria-pressed", st === "true,false,false,false");
+  $("p-ov").setAttribute("aria-pressed", st === "true,true,false,false");
+  $("p-cnr").setAttribute("aria-pressed", st === "false,true,true,false");
+  $("p-aras").setAttribute("aria-pressed", st === "true,false,false,true");
+  placePins();
+}
+Object.values(lay).forEach(c => c.addEventListener("change", applyLayers));
+$("op-prop").addEventListener("input", () => { if (!lay.prop.checked) lay.prop.checked = true; applyLayers(); });
+$("op-aras").addEventListener("input", () => { if (!lay.aras.checked) lay.aras.checked = true; applyLayers(); });
+function preset(b, v, p, a) { lay.base.checked = b; lay.vec.checked = v; lay.prop.checked = p; lay.aras.checked = !!a; if (p) $("op-prop").value = 100; if (sel && byId[sel].cat !== "zon" && byId[sel].cat !== "aras" && !v) select(null); applyLayers(); }
+$("p-ex").addEventListener("click", () => preset(true, false, false));
+$("p-ov").addEventListener("click", () => preset(true, true, false));
+$("p-cnr").addEventListener("click", () => preset(false, true, true));
+$("p-aras").addEventListener("click", () => { preset(true, false, false, true); fitAll(); });
+
+/* ---------- view transform ---------- */
+function apply() {
+  world.style.transform = `translate(${tx}px,${ty}px) scale(${k})`;
+  world.style.setProperty("--k", 1 / k);
+  placePins(); scaleBar();
+}
+function zoomAt(f, cx, cy) {
+  const nk = Math.min(KMAX, Math.max(kMin, k * f)); f = nk / k;
+  tx = cx - (cx - tx) * f; ty = cy - (cy - ty) * f; k = nk; apply();
+}
+function fit(x0, y0, x1, y1, pad = 24, maxK = KMAX) {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  k = Math.min(maxK, Math.max(kMin, Math.min((w - 2 * pad) / (x1 - x0), (h - 2 * pad) / (y1 - y0))));
+  tx = w / 2 - (x0 + x1) / 2 * k; ty = h / 2 - (y0 + y1) / 2 * k; apply();
+}
+const fitAll = () => fit(0, 0, D.w, D.h, 8);
+const fitWork = () => fit(360, 20, 1780, 1980, 16);
+function scaleBar() {
+  if (!D) return;
+  const pxm = k * D.ppm, raw = 110 / pxm, p10 = Math.pow(10, Math.floor(Math.log10(raw)));
+  const m = [1, 2, 5, 10].map(v => v * p10).filter(v => v <= raw).pop() || p10;
+  const sb = $("scalebar"); sb.querySelector("span").textContent = m + " m"; sb.querySelector("i").style.width = (m * pxm) + "px";
+}
+
+/* ---------- pins ---------- */
+function shown(it) {
+  if (!vis[it.id]) return false;
+  if (it.cat === "zon") return lay.aras.checked || sel === it.id;
+  return it.cat === "aras" ? lay.lvl.checked : (lay.pin.checked && lay.vec.checked);
+}
+let probe = null, gridData = null;
+function levelAt(wx, wy) {
+  if (!gridData || !D) return null;
+  const gx = Math.floor(wx / D.ppm), gy = Math.floor(wy / D.ppm);
+  if (gx < 0 || gy < 0 || gx >= gridData.width || gy >= gridData.height) return NaN;
+  const i = (gy * gridData.width + gx) * 4;
+  return gridData.data[i + 1] < 128 ? NaN : D.grid.z0 + gridData.data[i] * D.grid.dz;
+}
+function readAt(cx, cy, pinIt) {
+  if (!lay.aras.checked) return;
+  const wx = (cx - tx) / k, wy = (cy - ty) / k, z = levelAt(wx, wy);
+  if (z === null) return;
+  const ro = $("readout"); ro.hidden = false;
+  ro.textContent = isNaN(z) ? "Tiada titik ukur berdekatan" : "Aras di sini ≈ " + z.toFixed(1) + " m";
+  if (pinIt) { probe = [wx, wy]; placePins(); }
+}
+function placePins() {
+  if (!D) return;
+  const w = stage.clientWidth, h = stage.clientHeight, far = k * D.ppm < 1.15;
+  const pr = $("probe"); pr.hidden = !probe;
+  if (probe) { pr.style.left = (probe[0] * k + tx) + "px"; pr.style.top = (probe[1] * k + ty) + "px"; }
+  ITEMS.forEach(it => {
+    const p = pins[it.id], a = D.anchors[it.id]; if (!p || !a) return;
+    const x = a[0] * k + tx, y = a[1] * k + ty;
+    const ok = shown(it) && x > -10 && y > -10 && x < w + 10 && y < h + 10 && (!far || it.major || sel === it.id);
+    p.hidden = !ok;
+    if (ok) { p.style.left = x + "px"; p.style.top = y + "px"; }
+    p.classList.toggle("sel", sel === it.id);
+    p.classList.toggle("dim", !!sel && sel !== it.id);
+  });
+}
+function applyVis() {
+  ITEMS.forEach(it => { const g = svg.querySelector(`[data-id="${it.id}"]`); if (g) g.style.display = vis[it.id] ? "" : "none"; });
+  placePins();
+}
+
+/* ---------- selection ---------- */
+function select(id, focus) {
+  sel = id;
+  ITEMS.forEach(it => {
+    const on = it.id === id, r = rows[it.id];
+    r.classList.toggle("sel", on); r.querySelector(".detail").hidden = !on; r.querySelector("button").setAttribute("aria-expanded", on);
+    const g = svg.querySelector(`[data-id="${it.id}"]`); if (g) g.classList.toggle("sel", on);
+  });
+  svg.classList.toggle("has-sel", !!id);
+  const it = id && byId[id], cap = $("caption");
+  $("cap-t").textContent = it ? (it.n ? it.n + ". " : "") + it.t : "Tiada pilihan";
+  $("cap-s").textContent = it ? it.s : "Seret untuk gerak, cubit atau scroll untuk zum. Tekan garisan berwarna atau nombor untuk butiran.";
+  $("cap-x").hidden = !it;
+  cap.style.setProperty("--cap", it ? `var(--c-${it.cat})` : "var(--line)");
+  if (it && it.cat === "zon" && !lay.aras.checked) { lay.aras.checked = true; applyLayers(); }
+  if (it && focus) focusOn(it);
+  placePins();
+}
+function focusOn(it) {
+  const g = svg.querySelector(`[data-id="${it.id}"]`), a = D.anchors[it.id];
+  if (g && (lay.vec.checked || it.cat === "zon")) { const b = g.getBBox(); fit(b.x, b.y, b.x + b.width, b.y + b.height, 70, 2.4); }
+  else if (a) { const nk = Math.max(k, 1.8); tx = stage.clientWidth / 2 - a[0] * nk; ty = stage.clientHeight / 2 - a[1] * nk; k = nk; apply(); }
+}
+$("cap-x").addEventListener("click", () => select(null));
+
+/* ---------- pointer: pan, pinch, wheel ---------- */
+const pts = new Map(); let moved = 0, last = null, pinch = null;
+stage.addEventListener("pointerdown", e => {
+  if (e.target.closest(".zb")) return;
+  pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); moved = 0; stage.classList.add("drag");
+  if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y) }; }
+});
+window.addEventListener("pointermove", e => {
+  const p = pts.get(e.pointerId); if (!p) return;
+  const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY; moved += Math.abs(dx) + Math.abs(dy);
+  const r = stage.getBoundingClientRect();
+  if (pts.size === 1) { tx += dx; ty += dy; apply(); }
+  else if (pts.size === 2 && pinch) {
+    const [a, b] = [...pts.values()], d = Math.hypot(a.x - b.x, a.y - b.y);
+    tx += dx / 2; ty += dy / 2;
+    zoomAt(d / pinch.d, (a.x + b.x) / 2 - r.left, (a.y + b.y) / 2 - r.top); pinch.d = d;
+  }
+});
+function up(e) { if (pts.delete(e.pointerId)) { if (pts.size < 2) pinch = null; if (!pts.size) stage.classList.remove("drag"); } }
+window.addEventListener("pointerup", up); window.addEventListener("pointercancel", up);
+stage.addEventListener("wheel", e => { e.preventDefault(); const r = stage.getBoundingClientRect(); zoomAt(Math.exp(-e.deltaY * 0.0016), e.clientX - r.left, e.clientY - r.top); }, { passive: false });
+stage.addEventListener("click", e => {
+  if (moved > 8 || e.target.closest(".zb")) return;
+  const t = e.target.closest("[data-id]");
+  if (t) { select(sel === t.dataset.id ? null : t.dataset.id); return; }
+  const r = stage.getBoundingClientRect(); readAt(e.clientX - r.left, e.clientY - r.top, true);
+});
+stage.addEventListener("pointermove", e => {
+  if (e.pointerType !== "mouse" || pts.size || probe) return;
+  const r = stage.getBoundingClientRect(); readAt(e.clientX - r.left, e.clientY - r.top, false);
+});
+const mid = () => [stage.clientWidth / 2, stage.clientHeight / 2];
+$("z-in").addEventListener("click", () => zoomAt(1.5, ...mid()));
+$("z-out").addEventListener("click", () => zoomAt(1 / 1.5, ...mid()));
+$("v-work").addEventListener("click", () => fitWork());
+$("v-all").addEventListener("click", () => fitAll());
+
+/* ---------- boot ---------- */
+fetch("plan-data.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(data => {
+  D = data;
+  const zs = D.zones.slice().sort((a, b) => a.med - b.med).map(z => {
+    const m = ZONES[z.id], col = bandColor(z.med);
+    return Object.assign({ id: z.id, cat: "zon", kind: "zone", lvl: z.med.toFixed(1), col,
+      d: [["Median", z.med.toFixed(2) + " m"], ["Kebanyakan titik", z.p10.toFixed(1) + "–" + z.p90.toFixed(1) + " m"], ["Terendah / tertinggi", z.min.toFixed(2) + " / " + z.max.toFixed(2) + " m"], ["Titik ukur dalam zon", String(z.n)]],
+      src: "pelan ukur 03, 04/15" }, m);
+  });
+  ITEMS.unshift(...zs);
+  buildList();
+  $("lg-bar").style.background = "linear-gradient(90deg," + BANDS.map(([a, c], i) => `${c} ${(i / BANDS.length * 100).toFixed(2)}%,${c} ${((i + 1) / BANDS.length * 100).toFixed(2)}%`).join(",") + ")";
+  $("lg-ticks").innerHTML = [14, 15, 16, 17, 18, 19].map(v => `<span style="left:${((v - 14) / 5.5 * 100).toFixed(1)}%">${v}${v === 19 ? " m" : ""}</span>`).join("");
+  const gi = new Image();
+  gi.onload = () => { try { const c = document.createElement("canvas"); c.width = gi.naturalWidth; c.height = gi.naturalHeight; const x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(gi, 0, 0); gridData = x.getImageData(0, 0, c.width, c.height); } catch (err) { gridData = null; } };
+  gi.src = "aras-grid.png";
+  world.style.width = D.w + "px"; world.style.height = D.h + "px";
+  ["L-base", "L-prop", "L-aras"].forEach(i => { $(i).width = D.w; $(i).height = D.h; });
+  svg.setAttribute("viewBox", `0 0 ${D.w} ${D.h}`); svg.setAttribute("width", D.w); svg.setAttribute("height", D.h);
+  const order = ITEMS.filter(i => D.shapes[i.id]).sort((a, b) => (/area/.test(b.kind) ? 1 : 0) - (/area/.test(a.kind) ? 1 : 0));
+  svg.innerHTML = order.map(it => `<g class="it cat-${it.cat} ${it.kind || "line"}" data-id="${it.id}"><path class="vis" d="${D.shapes[it.id]}"/><path class="hit" d="${D.shapes[it.id]}"/></g>`).join("");
+  svg.style.pointerEvents = "none";
+  svg.querySelectorAll(".it:not(.zone)").forEach(g => g.style.pointerEvents = "auto");
+  ITEMS.forEach(it => {
+    if (!D.anchors[it.id]) return;
+    const b = document.createElement("button"); b.type = "button"; b.className = `pin cat-${it.cat}` + (it.lvl ? " lvl" : "");
+    if (it.cat === "zon") { b.className = "pin zchip"; b.style.background = it.col; b.style.color = inkOn(it.col); }
+    b.textContent = it.lvl || it.n; b.dataset.id = it.id; b.setAttribute("aria-label", it.t); b.hidden = true;
+    pinsEl.appendChild(b); pins[it.id] = b;
+  });
+  kMin = Math.min(stage.clientWidth / D.w, stage.clientHeight / D.h) * 0.85;
+  applyLayers(); fitWork();
+  const base = $("L-base");
+  const done = () => { $("loading").hidden = true; };
+  if (base.complete && base.naturalWidth) done(); else { base.addEventListener("load", done); base.addEventListener("error", () => { $("loading").textContent = "Imej pelan gagal dimuatkan. Cuba muat semula halaman."; }); }
+  new ResizeObserver(() => { kMin = Math.min(stage.clientWidth / D.w, stage.clientHeight / D.h) * 0.85; placePins(); }).observe(stage);
+}).catch(() => { $("loading").textContent = "Data pelan gagal dimuatkan. Cuba muat semula halaman."; });
+</script>
+</body>
+</html>
