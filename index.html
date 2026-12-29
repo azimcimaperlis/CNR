@@ -282,7 +282,7 @@ footer { font-size: 12.5px; color: var(--muted); }
         <div class="views">
           <button class="zb txt" id="v-work" type="button">Kawasan kerja</button>
           <button class="zb txt" id="v-all" type="button">Seluruh plant</button>
-          <button class="zb txt" id="v-sat" type="button" aria-pressed="false">Satelit</button>
+          <button class="zb txt" id="v-sat" type="button" aria-pressed="false" style="border:2px solid #0b62bd">Gambar satelit</button>
         </div>
         <div class="zoom">
           <button class="zb" id="z-in" type="button" aria-label="Zum masuk">+</button>
@@ -608,8 +608,8 @@ await Promise.all(J.map(([i,j])=>new Promise(r=>{const g=new Image();g.crossOrig
 if(bad>J.length/2)throw Error("sat");return bad}
 let satOk = false;
 $("v-sat").addEventListener("click", async e => { const b = e.currentTarget, c = $("L-sat");
-  if (!satOk) { b.disabled = true; b.textContent = "Memuatkan…"; try { await sat(c, 1, SZ); satOk = true; } catch (x) {} b.disabled = false; b.textContent = satOk ? "Satelit" : "Satelit gagal dimuatkan"; if (!satOk) return; }
-  c.hidden = !c.hidden; b.setAttribute("aria-pressed", !c.hidden); b.style.cssText = c.hidden ? "" : "background:var(--ink);color:var(--surface)"; $("sat-cr").hidden = c.hidden; });
+  if (!satOk) { b.disabled = true; b.textContent = "Memuatkan…"; try { await sat(c, 1, SZ); satOk = true; } catch (x) {} b.disabled = false; b.textContent = satOk ? "Gambar satelit" : "Satelit gagal dimuatkan"; if (!satOk) return; }
+  c.hidden = !c.hidden; b.setAttribute("aria-pressed", !c.hidden); b.style.cssText = "border:2px solid #0b62bd;" + (c.hidden ? "" : "background:var(--ink);color:var(--surface)"); $("sat-cr").hidden = c.hidden; });
 const stage = $("stage"), world = $("world"), svg = $("L-vec"), pinsEl = $("pins");
 let D = null, k = 1, tx = 0, ty = 0, sel = null, kMin = 0.05;
 const KMAX = 5, byId = {}, vis = {}, pins = {}, rows = {}, groups = {};
