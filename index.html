@@ -271,6 +271,7 @@ footer { font-size: 12.5px; color: var(--muted); }
       <div class="stage" id="stage" aria-label="Pelan pandangan atas plant">
         <div class="world" id="world">
           <img id="L-base" src="base-clean.webp" alt="Pelan ringkas plant" draggable="false">
+          <canvas id="L-sat" width="2948" height="4224" hidden style="position:absolute;left:0;top:0"></canvas>
           <img id="L-survey" alt="Pelan ukur asal dengan angka aras" draggable="false" hidden>
           <img id="L-aras" src="aras.png" alt="Peta warna aras tanah" draggable="false" hidden>
           <img id="L-prop" src="prop.webp" alt="Lukisan cadangan CNR" draggable="false" hidden>
@@ -281,6 +282,7 @@ footer { font-size: 12.5px; color: var(--muted); }
         <div class="views">
           <button class="zb txt" id="v-work" type="button">Kawasan kerja</button>
           <button class="zb txt" id="v-all" type="button">Seluruh plant</button>
+          <button class="zb txt" id="v-sat" type="button" aria-pressed="false">Satelit</button>
         </div>
         <div class="zoom">
           <button class="zb" id="z-in" type="button" aria-label="Zum masuk">+</button>
@@ -297,6 +299,7 @@ footer { font-size: 12.5px; color: var(--muted); }
         </div>
         <div class="scalebar" id="scalebar"><span></span><i></i></div>
         <div class="north">U</div>
+        <div id="sat-cr" hidden style="position:absolute;right:60px;bottom:6px;font-size:11px;background:rgba(255,255,255,.88);color:#1d2422;padding:1px 6px;border-radius:3px;pointer-events:none">Imej satelit: Esri, Maxar, Earthstar Geographics</div>
         <div class="readout" id="readout" hidden></div>
         <div class="loading" id="loading">Memuatkan pelan (3 MB)…</div>
       </div>
@@ -596,6 +599,17 @@ const ITEMS = [
 ];
 
 const $ = id => document.getElementById(id);
+/* satellite tiles, placed with an affine fit of the Kedah/Perlis grid (GDM2000) to web tiles at zoom 19 */
+const SZ=19,SATM=[0.0029925124884195384,-2.258936122819088e-06,2.2439583996086707e-06,0.0030123556616994977,408150.22264730046,252633.08079576315];
+async function sat(cv,sc,z){const f=2**(z-19),[a,b,c,d,e0,f0]=SATM.map(v=>v*f),W=cv.width/sc,H=cv.height/sc,U=[0,W].flatMap(x=>[0,H].map(y=>[a*x+c*y+e0,b*x+d*y+f0])),lo=i=>Math.floor(Math.min(...U.map(u=>u[i]))),hi=i=>Math.floor(Math.max(...U.map(u=>u[i])));
+const x=cv.getContext("2d"),X=lo(0),Y=lo(1),k=a*d-b*c,m=[d/k,-b/k,-c/k,a/k],ox=X-e0,oy=Y-f0;x.setTransform(sc*m[0],sc*m[1],sc*m[2],sc*m[3],sc*(m[0]*ox+m[2]*oy),sc*(m[1]*ox+m[3]*oy));
+const J=[];for(let i=X;i<=hi(0);i++)for(let j=Y;j<=hi(1);j++)J.push([i,j]);let bad=0;
+await Promise.all(J.map(([i,j])=>new Promise(r=>{const g=new Image();g.crossOrigin="anonymous";g.onload=()=>{x.drawImage(g,i-X,j-Y,1.004,1.004);r()};g.onerror=()=>{bad++;r()};g.src=`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${j}/${i}`})));
+if(bad>J.length/2)throw Error("sat");return bad}
+let satOk = false;
+$("v-sat").addEventListener("click", async e => { const b = e.currentTarget, c = $("L-sat");
+  if (!satOk) { b.disabled = true; b.textContent = "Memuatkan…"; try { await sat(c, 1, SZ); satOk = true; } catch (x) {} b.disabled = false; b.textContent = satOk ? "Satelit" : "Satelit gagal dimuatkan"; if (!satOk) return; }
+  c.hidden = !c.hidden; b.setAttribute("aria-pressed", !c.hidden); b.style.cssText = c.hidden ? "" : "background:var(--ink);color:var(--surface)"; $("sat-cr").hidden = c.hidden; });
 const stage = $("stage"), world = $("world"), svg = $("L-vec"), pinsEl = $("pins");
 let D = null, k = 1, tx = 0, ty = 0, sel = null, kMin = 0.05;
 const KMAX = 5, byId = {}, vis = {}, pins = {}, rows = {}, groups = {};

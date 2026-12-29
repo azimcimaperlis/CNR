@@ -24,5 +24,9 @@ T=subprocess.run(['node','-e',js],capture_output=True,text=True,check=True).stdo
 P=N+'v3/package/'
 t=open(N+'v3/page.html',encoding='utf-8').read()
 t=t.replace('/*THREE*/',open(P+'build/three.min.js').read().replace('</script','<\\/script')).replace('/*ORBIT*/',open(P+'examples/js/controls/OrbitControls.js').read()).replace('/*TEXT*/','const TX='+T.replace('</','<\\/')+';')
+import base64,os
+u=lambda f,m:'data:image/%s;base64,'%m+base64.b64encode(open(S+f,'rb').read()).decode()
+t=t.replace('/*MODEL*/',open(S+'model.json').read()).replace('/*BASE*/',u('base.webp','webp')).replace('/*ARAS*/',u('aras.png','png'))
+for f in ('model.json','base.webp','aras.png'): os.remove(S+f)
 open(S+'index.html','w',encoding='utf-8').write(t)
 import os; print(h.shape,len(c),{x:os.path.getsize(S+x) for x in os.listdir(S)}, [i['n'] for i in json.loads(T)['ITEMS']])
