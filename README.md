@@ -10,10 +10,11 @@ Buka `index.html` melalui pelayan web (GitHub Pages atau `python3 -m http.server
 - Nama tempat, anak panah arah aliran air dan petunjuk warna pada pelan.
 - Ringkasan bahasa mudah (masalah, cadangan, kos) dan lawatan berpandu 8 langkah yang menyerlahkan setiap bahagian cadangan pada pelan.
 - Rajah cara kolam enapan berfungsi dan senarai istilah.
-- Pelan ukur sedia ada (helaian 03 dan 04/15) sebagai dasar.
+- Pelan ukur sedia ada (helaian 03 dan 04/17) sebagai dasar.
 - Peta warna aras tanah, dibina daripada 1,469 aras tanah yang dibaca dari pelan ukur. Tekan mana-mana tempat untuk baca aras.
 - 14 zon bernama, disusun dari rendah ke tinggi.
-- Kerja cadangan CNR (helaian 05, 06 dan 07/15) sebagai lapisan yang boleh ditindih dan dipilih: kolam enapan, cut-off drain, jalan konkrit, transfer drain dan lain-lain.
+- Kerja cadangan CNR versi 09.12.2026 (helaian 05 hingga 10/17) sebagai lapisan yang boleh ditindih dan dipilih: dua kolam enapan, cut-off drain, longkang keluar, jalan konkrit, transfer drain dan lain-lain.
+- Senarai perubahan berbanding versi 14.10.2026.
 - Senarai soalan untuk CNR yang timbul semasa lukisan ditindih.
 
 ## Fail
@@ -24,13 +25,15 @@ Buka `index.html` melalui pelayan web (GitHub Pages atau `python3 -m http.server
 - `aras.png`: peta warna aras. `aras-grid.png`: grid aras 1 m untuk bacaan di bawah kursor.
 - `data/aras-titik-ukur.json`: semua aras yang dibaca (z, E, N; `il` = invert longkang).
 - `data/sempadan-lot.json`, `data/zon.json`: sempadan lot dan zon.
+- `tools/*-v2.py`: skrip untuk versi 09.12.2026 (geometri daripada DWG).
 - `tools/`: skrip kerja yang menghasilkan fail di atas daripada PDF laporan. Skrip ini tidak dikemas dan bergantung pada fail perantaraan yang tidak disimpan di sini.
 
 ## Had
 
 - Label grid Utara pada helaian utara dan selatan CNR berbeza 50 m. Halaman ini menyambung helaian mengikut bangunan yang bersambung, dan menggunakan label helaian selatan.
 - Antara dua titik ukur, aras dianggar secara garis lurus. Dalam bangunan tiada titik ukur.
-- Petak stor, tembok dan zon ditanda dengan tangan dan boleh lari beberapa meter.
+- Zon dan titik bernombor ditanda dengan tangan. Kedudukan orifice mengikut teks report, kerana ia tidak ditanda pada lukisan.
+- Cut-off drain dan longkang keluar yang selari dilukis renggang sedikit supaya kedua-duanya nampak.
 - Ini ringkasan untuk rujukan, bukan lukisan pembinaan.
 
-Sumber: laporan akhir CNR/NCSI/3392/2026/001 (14.10.2026). Ukur oleh Prismatic Survey.
+Sumber: laporan akhir CNR/NCSI/3392/2026/001 dan lukisan CNR/CIMA/3392/01–17/17 (09.12.2026). Ukur oleh Prismatic Survey.
