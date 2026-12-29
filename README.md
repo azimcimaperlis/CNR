@@ -37,3 +37,7 @@ Buka `index.html` melalui pelayan web (GitHub Pages atau `python3 -m http.server
 - Ini ringkasan untuk rujukan, bukan lukisan pembinaan.
 
 Sumber: laporan akhir CNR/NCSI/3392/2026/001 dan lukisan CNR/CIMA/3392/01–17/17 (09.12.2026). Ukur oleh Prismatic Survey.
+
+## Model 3D
+
+`3d/` ialah model 3D ikut kedudukan lukisan 09.12.2026 dan aras tanah ukur. Tinggi bangunan sedia ada, tangki dan tandas anggaran sahaja. Dibina dengan `tools/viewer3d-data.py` dan `tools/viewer3d-page.html`.
