@@ -16,7 +16,7 @@ D=json.load(open(N+'page/plan-data.json'))
 json.dump(dict(cols=h.shape[1],rows=h.shape[0],dz=d.ravel().tolist(),ok=''.join(map(str,o.ravel())),bld=c,shapes={k:v for k,v in D['shapes'].items() if k[:2]!='z_'},anchors=D['anchors']),open(S+'model.json','w'),separators=(',',':'))
 Image.open(N+'page/base-clean.webp').save(S+'base.webp',quality=80)
 im=Image.open(N+'page/aras.png').resize((670,960)); im.save(S+'aras.png')
-H=open(N+'page/index.html',encoding='utf-8').read()
+H=open(N+'v3/2d.html',encoding='utf-8').read()
 pick=lambda a,b:H[H.index(a):H.index(b,H.index(a))+len(b)]
 js=pick('const ITEMS = [','\n];')+pick('const SHORT = {','};')+pick('const TOUR = [','\n];')
 js+='console.log(JSON.stringify({ITEMS:ITEMS.map(({id,cat,major,t,s,d,p,flag,src},i)=>({id,cat,major,t,s,d,p,flag,src,n:i+1})).filter(i=>SHORT[i.id]),SHORT,TOUR}))'

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ms">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pelan Atas Cadangan CNR</title>
-<meta name="claude:search" content="Pelan pandangan atas interaktif sebuah kilang simen: pelan ukur sedia ada, peta warna aras tanah yang menunjukkan kawasan rendah, dan lapisan kerja cadangan saliran serta stor arang batu yang boleh ditindih. Tekan zon, garisan atau nombor pada pelan untuk baca aras dan butiran setiap komponen. Peta boleh diseret dan dizum, dengan senarai kawasan ikut aras, senarai komponen dan soalan untuk perunding di sisi.">
+<title>CNR Proposal: Site Plan</title>
+<meta name="claude:search" content="Interactive top-view plan of a cement plant: the existing survey, a ground level colour map showing the low areas, and a layer of proposed drainage and coal storage works that can be overlaid. Select a zone, line or number on the plan to read levels and details of each component. The map can be dragged and zoomed, with a list of areas by level, a list of components and questions for the consultant at the side.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
@@ -23,6 +23,7 @@
   --paper: #ffffff;
   --paper-ink: #1d2422;
   --c-air: #0a66c2;
+  --c-coal: #2b3035;
   --c-bina: #d4570f;
   --c-ubah: #8b2fb3;
   --c-rizab: #2f7d4f;
@@ -77,9 +78,9 @@ h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.15re
 .flow { pointer-events: none; }
 .flow path { fill: none; stroke-linecap: round; }
 .flow .fh { stroke: #fff; stroke-opacity: .9; stroke-width: calc(6.5px * var(--k)); }
-.flow .fv { stroke: #0b3f86; stroke-width: calc(2.6px * var(--k)); }
+.flow .fv { stroke: #0b3f86; } .flow .fv.coal { stroke: #000; } .flow .fv { stroke-width: calc(2.6px * var(--k)); }
 .flow .xh { stroke: #fff; stroke-opacity: .9; stroke-width: calc(5px * var(--k)); }
-.flow .xv { stroke: #165caa; stroke-width: calc(2px * var(--k)); }
+.flow .xv { stroke: #596066; stroke-width: calc(2px * var(--k)); }
 svg.no-vec .flow .fh, svg.no-vec .flow .fv { display: none; }
 svg.no-base .flow .xh, svg.no-base .flow .xv { display: none; }
 svg.has-sel .flow { opacity: .35; }
@@ -97,7 +98,7 @@ svg.no-vec .it:not(.zone) { display: none; }
 .it.zone .vis { fill: none; stroke: var(--paper-ink); stroke-width: calc(2.6px * var(--k)); stroke-dasharray: calc(9px * var(--k)) calc(6px * var(--k)); }
 .it.sel .vis { stroke-width: calc(5px * var(--k)); }
 .it.sel.area .vis { fill-opacity: .38; stroke-width: calc(3px * var(--k)); }
-.cat-air { --c: var(--c-air); } .cat-bina { --c: var(--c-bina); } .cat-ubah { --c: var(--c-ubah); } .cat-rizab { --c: var(--c-rizab); } .cat-aras { --c: var(--c-aras); } .cat-zon { --c: var(--c-zon); }
+.cat-air { --c: var(--c-air); } .cat-air.coal { --c: var(--c-coal); } .cat-bina { --c: var(--c-bina); } .cat-ubah { --c: var(--c-ubah); } .cat-rizab { --c: var(--c-rizab); } .cat-aras { --c: var(--c-aras); } .cat-zon { --c: var(--c-zon); }
 
 .pins { position: absolute; inset: 0; pointer-events: none; }
 .pin { position: absolute; left: 0; top: 0; min-width: 22px; height: 22px; margin: -11px 0 0 -11px; padding: 0 3px; border-radius: 11px; border: 2px solid var(--paper);
@@ -125,12 +126,12 @@ svg.no-vec .it:not(.zone) { display: none; }
 .mapkey b { grid-column: 1 / -1; font: 500 10.5px var(--font-mono); text-transform: uppercase; letter-spacing: .08em; color: #5b6662; }
 .mapkey i { display: block; height: 0; border-top: 3px solid var(--c); }
 .mapkey i.box { height: 11px; border: 1px solid #8f887a; background: #d9d3c5; }
-.mapkey i.thin { border-top: 3px solid #4a9fe6; position: relative; }
-.mapkey i.thin::after { content: ""; position: absolute; right: -2px; top: -6px; border: 4.5px solid transparent; border-left: 7px solid #165caa; border-right: 0; }
+.mapkey i.thin { border-top: 3px solid #70787c; position: relative; }
+.mapkey i.thin::after { content: ""; position: absolute; right: -2px; top: -6px; border: 4.5px solid transparent; border-left: 7px solid #596066; border-right: 0; }
 .mapkey i.dsh { border-top-style: dashed; }
 .mapkey i.gr { height: 11px; border: 1.5px dashed var(--c); background: color-mix(in srgb, var(--c) 24%, transparent); }
-.mapkey i.arr { border-top: 2.5px solid #0b3f86; position: relative; }
-.mapkey i.arr::after { content: ""; position: absolute; right: -2px; top: -6.5px; border: 5px solid transparent; border-left: 8px solid #0b3f86; border-right: 0; }
+.mapkey i.arr { border-top: 2.5px solid #3a4044; position: relative; }
+.mapkey i.arr::after { content: ""; position: absolute; right: -2px; top: -6.5px; border: 5px solid transparent; border-left: 8px solid #3a4044; border-right: 0; }
 .stage.novec .mapkey .pv { display: none; }
 @media (max-width: 900px) { .mapkey { display: none; } }
 .pin.lvl { margin: -11px 0 0 -8px; border-radius: 3px; padding: 0 5px; font-weight: 500; }
@@ -261,134 +262,135 @@ footer { font-size: 12.5px; color: var(--muted); }
 <body>
 <div class="wrap">
   <header>
-    <h1>Pelan atas: aras tanah dan kerja cadangan CNR, plant CIMA Bukit Keteri</h1>
-    <div class="ref">Lukisan CNR/CIMA/3392/01–17/17 · 09.12.2026<a href="https://azimcimaperlis.github.io/CNR/3d/" style='display:inline-block;margin-left:10px;padding:7px 14px;border-radius:5px;background:#c9510c;color:#fff;font:600 14px/1.2 "IBM Plex Sans",system-ui,sans-serif;text-decoration:none;white-space:nowrap'>Lihat model 3D</a></div>
+    <h1>Site plan: ground levels and CNR's proposed works, CIMA Bukit Keteri plant</h1>
+    <div class="ref">Drawings CNR/CIMA/3392/01–17/17 · 09.12.2026<a href="https://azimcimaperlis.github.io/CNR/3d/" style='display:inline-block;margin-left:10px;padding:7px 14px;border-radius:5px;background:#c9510c;color:#fff;font:600 14px/1.2 "IBM Plex Sans",system-ui,sans-serif;text-decoration:none;white-space:nowrap'>View 3D model</a></div>
   </header>
 
 
   <div class="grid">
     <div class="stage-col">
-      <div class="stage" id="stage" aria-label="Pelan pandangan atas plant">
+      <div class="stage" id="stage" aria-label="Top view plan of the plant">
         <div class="world" id="world">
-          <img id="L-base" src="base-clean.webp" alt="Pelan ringkas plant" draggable="false">
+          <img id="L-base" src="base-clean.webp" alt="Simplified plant plan" draggable="false">
           <canvas id="L-sat" width="2948" height="4224" hidden style="position:absolute;left:0;top:0"></canvas>
-          <img id="L-survey" alt="Pelan ukur asal dengan angka aras" draggable="false" hidden>
-          <img id="L-aras" src="aras.png" alt="Peta warna aras tanah" draggable="false" hidden>
-          <img id="L-prop" src="prop.webp" alt="Lukisan cadangan CNR" draggable="false" hidden>
+          <img id="L-survey" alt="Original survey plan with level figures" draggable="false" hidden>
+          <img id="L-aras" src="aras.png" alt="Ground level colour map" draggable="false" hidden>
+          <img id="L-prop" src="prop.webp" alt="CNR proposal drawing" draggable="false" hidden>
           <svg id="L-vec" xmlns="http://www.w3.org/2000/svg"></svg>
         </div>
         <svg class="leads" id="leads" aria-hidden="true"></svg>
         <div class="pins" id="pins"><div class="probe" id="probe" hidden></div></div>
         <div class="views">
-          <button class="zb txt" id="v-work" type="button">Kawasan kerja</button>
-          <button class="zb txt" id="v-all" type="button">Seluruh plant</button>
-          <button class="zb txt" id="v-sat" type="button" aria-pressed="false" style="border:2px solid #0b62bd">Gambar satelit</button>
+          <button class="zb txt" id="v-work" type="button">Work area</button>
+          <button class="zb txt" id="v-all" type="button">Whole plant</button>
+          <button class="zb txt" id="v-sat" type="button" aria-pressed="false" style="border:2px solid #0b62bd">Satellite image</button>
         </div>
         <div class="zoom">
-          <button class="zb" id="z-in" type="button" aria-label="Zum masuk">+</button>
-          <button class="zb" id="z-out" type="button" aria-label="Zum keluar">−</button>
+          <button class="zb" id="z-in" type="button" aria-label="Zoom in">+</button>
+          <button class="zb" id="z-out" type="button" aria-label="Zoom out">−</button>
         </div>
-        <div class="mapkey" aria-hidden="true"><b>Petunjuk</b>
-          <i class="box"></i><span>Bangunan sedia ada</span>
-          <i class="thin"></i><span>Longkang sedia ada dan arah aliran</span>
-          <i class="cat-bina pv"></i><span class="pv">Binaan baharu</span>
-          <i class="cat-air pv"></i><span class="pv">Longkang baharu</span>
-          <i class="cat-ubah dsh pv"></i><span class="pv">Baiki yang lama</span>
-          <i class="cat-rizab gr pv"></i><span class="pv">Tapak stor arang</span>
-          <i class="arr pv"></i><span class="pv">Aliran longkang baharu</span>
+        <div class="mapkey" aria-hidden="true"><b>Key</b>
+          <i class="box"></i><span>Existing building</span>
+          <i class="thin"></i><span>Existing drain and flow direction</span>
+          <i class="cat-bina pv"></i><span class="pv">New structure</span>
+          <i class="cat-air coal pv"></i><span class="pv">New drain: coal water</span>
+          <i class="cat-air pv"></i><span class="pv">New drain: rain or settled water</span>
+          <i class="cat-ubah dsh pv"></i><span class="pv">Repair of existing</span>
+          <i class="cat-rizab gr pv"></i><span class="pv">Coal storage site</span>
+          <i class="arr pv"></i><span class="pv">Arrow: flow direction</span>
         </div>
         <div class="scalebar" id="scalebar"><span></span><i></i></div>
-        <div class="north">U</div>
-        <div id="sat-cr" hidden style="position:absolute;right:60px;bottom:6px;font-size:11px;background:rgba(255,255,255,.88);color:#1d2422;padding:1px 6px;border-radius:3px;pointer-events:none">Imej satelit: Esri, Maxar, Earthstar Geographics</div>
+        <div class="north">N</div>
+        <div id="sat-cr" hidden style="position:absolute;right:60px;bottom:6px;font-size:11px;background:rgba(255,255,255,.88);color:#1d2422;padding:1px 6px;border-radius:3px;pointer-events:none">Satellite imagery: Esri, Maxar, Earthstar Geographics</div>
         <div class="readout" id="readout" hidden></div>
-        <div class="loading" id="loading">Memuatkan pelan (3 MB)…</div>
+        <div class="loading" id="loading">Loading plan (3 MB)…</div>
       </div>
       <div class="caption" id="caption">
-        <div class="grow"><div class="ct" id="cap-t">Tiada pilihan</div><div class="cs" id="cap-s">Seret untuk gerak, cubit atau scroll untuk zum. Tekan garisan berwarna atau nombor untuk butiran.</div></div>
-        <button class="x" id="cap-x" type="button" aria-label="Kosongkan pilihan" hidden>×</button>
+        <div class="grow"><div class="ct" id="cap-t">Nothing selected</div><div class="cs" id="cap-s">Drag to move, pinch or scroll to zoom. Select a coloured line or a number for details.</div></div>
+        <button class="x" id="cap-x" type="button" aria-label="Clear selection" hidden>×</button>
       </div>
     </div>
 
-    <button class="handle" id="handle" type="button" aria-label="Sorok panel kanan" aria-expanded="true" title="Sorok atau buka panel">›</button>
+    <button class="handle" id="handle" type="button" aria-label="Hide right panel" aria-expanded="true" title="Hide or open the panel">›</button>
 
     <div class="panel" id="panel">
       <div class="tour" id="tour">
         <div class="tour-head">
-          <span class="eyebrow" id="tour-step">Lawatan berpandu</span>
-          <div class="tour-nav"><button class="tb" id="tour-prev" type="button" disabled>Sebelum</button><button class="tb primary" id="tour-next" type="button">Mula</button></div>
+          <span class="eyebrow" id="tour-step">Guided tour</span>
+          <div class="tour-nav"><button class="tb" id="tour-prev" type="button" disabled>Back</button><button class="tb primary" id="tour-next" type="button">Start</button></div>
         </div>
-        <div class="steps" id="tour-steps" role="group" aria-label="Pilih langkah"></div>
-        <div class="ct" id="tour-t">Ikut perjalanan air hujan dalam 8 langkah</div>
-        <div class="cs" id="tour-s">Tekan Mula. Setiap langkah menyerlahkan satu bahagian cadangan pada pelan dan menerangkannya dalam bahasa mudah.</div>
+        <div class="steps" id="tour-steps" role="group" aria-label="Choose a step"></div>
+        <div class="ct" id="tour-t">Follow the rainwater in 8 steps</div>
+        <div class="cs" id="tour-s">Press Start. Each step highlights one part of the proposal on the plan and explains it in plain language.</div>
       </div>
 
       <section>
-        <div class="eyebrow">Ringkasan dalam bahasa mudah</div>
-        <h2>Apa cerita cadangan ini</h2>
+        <div class="eyebrow">Summary in plain language</div>
+        <h2>What this proposal is about</h2>
         <div class="card intro">
           <div class="intro-card">
-            <div class="eyebrow">Masalahnya</div>
-            <p>Arang batu dan black carbon disimpan di tempat terbuka. Bila hujan lebat, air membawa habuk hitam itu ke dalam longkang plant dan seterusnya ke Sungai Chuping. Habuk itu mendap dalam longkang sampai longkang jadi cetek. Workshop pula selalu banjir kilat kerana tanahnya rendah dan tiada longkang yang membawa air keluar.</p>
+            <div class="eyebrow">The problem</div>
+            <p>Coal and black carbon are stored in the open. In heavy rain, water carries the black dust into the plant drains and on to Sungai Chuping. The dust settles in the drains until they become shallow. The workshop also gets frequent flash floods, because its ground is low and no drain takes the water away.</p>
           </div>
           <div class="intro-card">
-            <div class="eyebrow">Apa yang CNR cadangkan</div>
-            <p>Kumpulkan semua arang di satu kawasan bertembok di utara plant dan kepung dengan longkang. Alirkan air kotor ke satu kolam panjang supaya habuk mendap, kemudian bawa air itu ke longkang utama di safety office. Buka culvert yang tersekat di situ, bina longkang workshop, pencuci tayar lori, dan satu lagi kolam kecil di Gate A.</p>
+            <div class="eyebrow">What CNR proposes</div>
+            <p>Gather all the coal in one walled area in the north of the plant and surround it with drains. Send the dirty water to one long pond so the dust settles, then carry the water to the main drain at the safety office. Open up the blocked culvert there, and build workshop drains, a lorry wheel wash and a second, smaller pond at Gate A.</p>
           </div>
           <div class="intro-card">
-            <div class="eyebrow">Kos dan tempoh</div>
-            <p><span class="big">RM2.28 juta</span>, kira-kira 6 bulan kerja.</p>
-            <p class="small">Paling besar: saliran RM996 ribu (longkang, tembok L, box culvert) dan kerja konkrit RM803 ribu (jalan, sump, baffle). Selebihnya: kerja tanah RM176 ribu (termasuk pencuci tayar RM80 ribu), kos am RM100 ribu, tandas RM61 ribu, cerucuk RM56 ribu, peruntukan sementara RM50 ribu, kerja roboh RM25 ribu, geoteknik RM13 ribu.</p>
+            <div class="eyebrow">Cost and duration</div>
+            <p><span class="big">RM2.28 million</span>, about 6 months of work.</p>
+            <p class="small">Largest items: drainage RM996k (drains, L-shape walls, box culverts) and concrete works RM803k (roads, sumps, baffles). The rest: earthworks RM176k (including the RM80k wheel wash), general items RM100k, toilet RM61k, piling RM56k, provisional sums RM50k, demolition RM25k, geotechnical RM13k.</p>
           </div>
         </div>
       </section>
 
       <section>
-        <div class="eyebrow">Versi 09.12.2026 lawan versi 14.10.2026</div>
-        <h2>Apa yang berubah</h2>
+        <div class="eyebrow">Version 09.12.2026 against version 14.10.2026</div>
+        <h2>What has changed</h2>
         <ul class="sum">
-          <li><b>Longkang tepi landasan KTM digugurkan.</b> Air dari kolam kini dibawa ke timur, ikut jalan konkrit, ke longkang di belakang safety office.</li>
-          <li><b>Orifice dekat safety office dibuka.</b> Dinding yang menyekat dipecahkan supaya box culvert mengalir penuh.</li>
-          <li><b>Kolam enapan kedua di Gate A</b>, untuk air dari coal mill dan weighbridge.</li>
-          <li><b>Longkang baharu di stor arang sedia ada dan coal feeding area.</b> Airnya dihantar ke kolam di utara. Laluan lama ke Ketapang ditutup.</li>
-          <li><b>Tambahan lain:</b> tapak pengering enapan, cerucuk, tangki air dan rumah pam. Pencuci tayar kini ada harga dalam BQ (RM80 ribu).</li>
-          <li><b>Kos naik RM193 ribu</b>, dari RM2.09 juta ke RM2.28 juta.</li>
+          <li><b>The drain beside the KTM railway is dropped.</b> Water from the pond now goes east, along the concrete road, to the drain behind the safety office.</li>
+          <li><b>The orifice near the safety office is opened up.</b> The wall blocking it is broken out so the box culvert can flow full.</li>
+          <li><b>A second sedimentation pond at Gate A</b>, for water from the coal mill and weighbridge.</li>
+          <li><b>New drains at the existing coal storage and coal feeding area.</b> Their water is sent to the pond in the north. The old route to Ketapang is closed.</li>
+          <li><b>Other additions:</b> drying beds for the sediment, piling, a water tank and a pump house. The wheel wash is now priced in the BQ (RM80k).</li>
+          <li><b>The cost rises by RM193k</b>, from RM2.09 million to RM2.28 million.</li>
         </ul>
       </section>
 
       <section>
-        <div class="eyebrow">Tampal lapisan</div>
-        <h2>Apa yang dipaparkan</h2>
+        <div class="eyebrow">Overlay layers</div>
+        <h2>What is shown</h2>
         <div class="card">
-          <div class="seg" role="group" aria-label="Pratetap paparan">
-            <button type="button" id="p-ex" aria-pressed="false">Sedia ada</button>
-            <button type="button" id="p-ov" aria-pressed="true">Bertindih</button>
-            <button type="button" id="p-cnr" aria-pressed="false">Lukisan CNR</button>
-            <button type="button" id="p-aras" aria-pressed="false">Aras tanah</button>
+          <div class="seg" role="group" aria-label="View presets">
+            <button type="button" id="p-ex" aria-pressed="false">Existing</button>
+            <button type="button" id="p-ov" aria-pressed="true">Overlay</button>
+            <button type="button" id="p-cnr" aria-pressed="false">CNR drawing</button>
+            <button type="button" id="p-aras" aria-pressed="false">Ground level</button>
           </div>
           <div class="lay">
-            <label><input type="checkbox" id="lay-base" checked> Pelan ringkas plant (dilukis semula daripada pelan ukur Julai 2026)</label>
-            <div class="key"><span>kelabu: bangunan</span><span>biru muda: longkang sedia ada, dengan anak panah arah aliran</span><span>biru muda: kolam dan sungai</span></div>
-            <label><input type="checkbox" id="lay-lbl" checked> Nama tempat</label>
-            <label><input type="checkbox" id="lay-survey"> Pelan ukur asal, dengan semua angka aras</label>
-            <label><input type="checkbox" id="lay-vec" checked> Kerja cadangan, berwarna dan boleh dipilih</label>
-            <div class="key"><span class="cat-bina"><i></i>jingga: binaan baharu</span><span class="cat-air"><i></i>biru: longkang baharu</span><span class="cat-ubah"><i></i>ungu: baiki yang lama</span><span class="cat-rizab"><i></i>hijau: tapak stor</span><span>anak panah biru tua: arah aliran longkang baharu</span></div>
-            <label><input type="checkbox" id="lay-pin" checked> Nombor komponen</label>
-            <label><input type="checkbox" id="lay-lvl" checked> Titik tertinggi dan terendah</label>
-            <label><input type="checkbox" id="lay-aras"> Peta aras tanah (warna dan zon)</label>
-            <div class="op"><span>Legap</span><input type="range" id="op-aras" min="20" max="100" value="70" step="5" aria-label="Kelegapan peta aras tanah"><output id="op-aras-out">70%</output></div>
-            <div class="legend"><div class="lg-bar" id="lg-bar"></div><div class="lg-ticks" id="lg-ticks"></div><div class="lg-cap">Biru rendah, perang tinggi. Garisan setiap 0.5 m. Kosong: tiada titik ukur dalam 30 m. Tekan mana-mana tempat pada peta untuk baca aras.</div></div>
-            <label><input type="checkbox" id="lay-prop"> Lukisan cadangan asal CNR</label>
-            <div class="op"><span>Legap</span><input type="range" id="op-prop" min="10" max="100" value="100" step="5" aria-label="Kelegapan lukisan cadangan CNR"><output id="op-out">100%</output></div>
+            <label><input type="checkbox" id="lay-base" checked> Simplified plant plan (redrawn from the July 2026 survey)</label>
+            <div class="key"><span>grey: buildings</span><span>grey lines: existing drains, with flow arrows</span><span>light blue areas: ponds and river</span></div>
+            <label><input type="checkbox" id="lay-lbl" checked> Place names</label>
+            <label><input type="checkbox" id="lay-survey"> Original survey plan, with all level figures</label>
+            <label><input type="checkbox" id="lay-vec" checked> Proposed works, coloured and selectable</label>
+            <div class="key"><span class="cat-bina"><i></i>orange: new structure</span><span class="cat-air coal"><i></i>black: new drain with coal water</span><span class="cat-air"><i></i>blue: new drain with rain or settled water</span><span class="cat-ubah"><i></i>purple: repair of existing</span><span class="cat-rizab"><i></i>green: storage site</span><span>arrows: flow direction</span></div>
+            <label><input type="checkbox" id="lay-pin" checked> Component numbers</label>
+            <label><input type="checkbox" id="lay-lvl" checked> Highest and lowest points</label>
+            <label><input type="checkbox" id="lay-aras"> Ground level map (colours and zones)</label>
+            <div class="op"><span>Opacity</span><input type="range" id="op-aras" min="20" max="100" value="70" step="5" aria-label="Ground level map opacity"><output id="op-aras-out">70%</output></div>
+            <div class="legend"><div class="lg-bar" id="lg-bar"></div><div class="lg-ticks" id="lg-ticks"></div><div class="lg-cap">Blue is low, brown is high. Contour lines every 0.5 m. Blank: no survey point within 30 m. Select any spot on the map to read its level.</div></div>
+            <label><input type="checkbox" id="lay-prop"> CNR's original proposal drawing</label>
+            <div class="op"><span>Opacity</span><input type="range" id="op-prop" min="10" max="100" value="100" step="5" aria-label="CNR proposal drawing opacity"><output id="op-out">100%</output></div>
           </div>
         </div>
       </section>
 
       <section>
-        <div class="eyebrow">Bahagian paling penting dalam cadangan</div>
-        <h2>Macam mana kolam enapan berfungsi</h2>
+        <div class="eyebrow">The most important part of the proposal</div>
+        <h2>How the sedimentation pond works</h2>
         <figure class="fig">
           <div class="fig-scroll">
-            <svg viewBox="0 0 340 190" role="img" aria-label="Kolam enapan dilihat dari atas. Air kotor masuk di dua hujung, berliku melalui baffle, bergerak perlahan sehingga habuk jatuh ke dasar, dan air jernih keluar di tengah.">
+            <svg viewBox="0 0 340 190" role="img" aria-label="Sedimentation pond seen from above. Dirty water enters at both ends, zigzags through the baffles and moves slowly so the dust falls to the bottom, and clear water leaves in the middle.">
               <defs><marker id="dg-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
               <rect x="20" y="80" width="300" height="50" class="dg-water"/>
               <path d="M158 80H20V130H320V80H182" fill="none" stroke="currentColor" stroke-width="2.5"/>
@@ -407,197 +409,200 @@ footer { font-size: 12.5px; color: var(--muted); }
               </g>
               <g fill="currentColor"><circle cx="106" cy="92" r="2"/><circle cx="110" cy="120" r="2"/><circle cx="118" cy="88" r="2"/><circle cx="122" cy="114" r="2"/><circle cx="130" cy="98" r="2"/><circle cx="136" cy="122" r="2"/><circle cx="142" cy="90" r="2"/><circle cx="150" cy="116" r="2"/><circle cx="234" cy="92" r="2"/><circle cx="230" cy="120" r="2"/><circle cx="222" cy="88" r="2"/><circle cx="218" cy="114" r="2"/><circle cx="210" cy="98" r="2"/><circle cx="204" cy="122" r="2"/><circle cx="198" cy="90" r="2"/><circle cx="190" cy="116" r="2"/></g>
               <g fill="currentColor">
-                <text x="1" y="70">Air kotor masuk</text>
-                <text x="339" y="70" text-anchor="end">Air kotor masuk</text>
-                <text x="170" y="36" text-anchor="middle">Air jernih melimpah keluar</text>
+                <text x="1" y="70">Dirty water in</text>
+                <text x="339" y="70" text-anchor="end">Dirty water in</text>
+                <text x="170" y="36" text-anchor="middle">Clear water overflows out</text>
                 <text x="64" y="150" text-anchor="middle">Baffle</text>
                 <text x="276" y="150" text-anchor="middle">Baffle</text>
-                <text x="170" y="150" text-anchor="middle">Habuk jatuh</text>
-                <text x="170" y="178" text-anchor="middle">185 m panjang, 3.5 m lebar, purata 3.75 m dalam</text>
+                <text x="170" y="150" text-anchor="middle">Dust settles</text>
+                <text x="170" y="178" text-anchor="middle">185 m long, 3.5 m wide, average 3.75 m deep</text>
               </g>
             </svg>
           </div>
-          <figcaption>Kolam enapan 1 dilihat dari atas, diluruskan dan bukan ikut skala. Air kotor masuk di dua hujung dan dipaksa berliku melalui dinding baffle. Selepas itu air bergerak perlahan, jadi habuk (titik hitam) jatuh ke dasar. Air keluar di tengah melalui paip pada aras 15.22 m dan 15.60 m. Weir pada 16.40 m ialah laluan limpahan ketika hujan ekstrem. Enapan dikorek dengan jentera yang turun ikut ramp, kemudian dikeringkan di tapak pengering.</figcaption>
+          <figcaption>Sedimentation pond 1 seen from above, straightened and not to scale. Dirty water enters at both ends and is forced to zigzag through the baffle walls. After that the water moves slowly, so the dust (black dots) falls to the bottom. Water leaves in the middle through pipes at levels 15.22 m and 15.60 m. The weir at 16.40 m is the overflow route in extreme rain. The sediment is dug out by a machine that drives down the ramp, then dried on the drying beds.</figcaption>
         </figure>
       </section>
 
       <section>
-        <div class="eyebrow">Dari 1,469 aras tanah pada pelan ukur</div>
-        <h2>Kawasan mana yang rendah</h2>
+        <div class="eyebrow">From 1,469 ground levels on the survey plan</div>
+        <h2>Which areas are low</h2>
         <ul class="sum">
-          <li>Angka aras ialah ketinggian tanah dari paras laut, dalam meter. Air sentiasa mengalir dari angka besar ke angka kecil, walaupun bezanya cuma 10–20 cm.</li>
-          <li>Tanah jatuh dari timur laut (17–19 m) ke selatan (14–15 m). Air hujan ikut arah itu, ke Sungai Chuping.</li>
-          <li>Paling rendah: kolam dan lot 828–830 (median 14.6 m), lot 2700 tepi Sungai Chuping (14.9 m), dan hujung selatan Pokok Jati (13.9–14.4 m).</li>
-          <li>Dalam kawasan kerja harian, workshop dan Ketapang (median 15.96 m) duduk 0.7–0.9 m di bawah tapak stor arang dan pejabat. Air dari utara turun ke situ.</li>
+          <li>A level is the height of the ground above sea level, in metres. Water always flows from a higher figure to a lower one, even when the difference is only 10–20 cm.</li>
+          <li>The ground falls from the north-east (17–19 m) to the south (14–15 m). Rainwater follows that direction, to Sungai Chuping.</li>
+          <li>Lowest: the ponds and lots 828–830 (median 14.6 m), lot 2700 beside Sungai Chuping (14.9 m), and the southern end of Pokok Jati (13.9–14.4 m).</li>
+          <li>Within the daily working area, the workshop and Ketapang (median 15.96 m) sit 0.7–0.9 m below the coal storage site and the offices. Water from the north runs down to them.</li>
         </ul>
         <div id="list-zon"></div>
       </section>
 
       <section>
-        <div class="eyebrow">Pilih komponen</div>
-        <h2>Senarai kerja dalam cadangan</h2>
+        <div class="eyebrow">Select a component</div>
+        <h2>List of works in the proposal</h2>
         <div id="list"></div>
       </section>
 
       <section>
-        <div class="eyebrow">Dijumpai semasa menindih lukisan</div>
-        <h2>Soalan untuk CNR</h2>
+        <div class="eyebrow">Found while overlaying the drawings</div>
+        <h2>Questions for CNR</h2>
         <ol class="qs">
-          <li><b>Air boleh melimpah di coal feeding area sebelum sampai ke weir kolam.</b> Weir kolam 1 pada aras 16.40 m. Tanah di tepi longkang baharu coal feeding area sekitar 15.6–16.2 m, dan longkang itu bersambung terus dengan kolam. <span class="why">Kenapa penting: kalau paras kolam naik ketika hujan ekstrem, air mungkin berundur dan bertakung di kawasan rendah dahulu. Minta CNR semak kesan air balik (backwater).</span></li>
-          <li><b>Kolam 2 di Gate A: tiga saiz berlainan.</b> Report dan label lukisan tulis 10 m × 6 m (90 m³). Lampiran kiraan guna 30 m × 8 m (600 m³), dan bentuk yang dilukis pun ±30 m × 8 m. Kiraan perlukan 229 m³. <span class="why">Kenapa penting: kalau dibina 90 m³, ia lebih kecil daripada keperluan kiraan CNR sendiri.</span></li>
-          <li><b>Kolam 1: berapa dalam sebenarnya?</b> Report tulis purata 3.75 m (2,428 m³). Lampiran kiraan guna 2.5 m (1,619 m³). Pada lukisan, dari dasar 14.50 m ke weir 16.40 m cuma 1.9 m (±1,230 m³, kiraan saya). Keperluan: 1,377 m³. <span class="why">Kenapa penting: isipadu di bawah weir menentukan berapa banyak air hujan boleh ditahan.</span></li>
-          <li><b>Aras dasar kolam.</b> Report tulis 4.15 m; lukisan tunjuk 14.50 m. <span class="why">Kenapa penting: tanah di situ 17–19 m, jadi 4.15 m tak masuk akal. Kemungkinan salah taip.</span></li>
-          <li><b>Kerja tanah kolam nampak kecil dalam BQ.</b> BQ ada 180 m³ korekan untuk kolam, sedangkan isipadu kolam 1 dalam report 2,428 m³. Sebahagian tapak memang parit tanah sedia ada. <span class="why">Kenapa penting: kuantiti yang kurang boleh jadi tuntutan tambahan semasa kerja.</span></li>
-          <li><b>Kuras enapan tak nampak dalam senarai harga.</b> Lukisan dan report minta longkang sedia ada dikuras, tetapi saya tak jumpa itemnya dalam BQ. <span class="why">Kenapa penting: ia mungkin kos tambahan.</span></li>
-          <li><b>Cerun cut-off drain.</b> Report tulis 1:500 hingga 1:800; lukisan tulis 1:300. <span class="why">Kenapa penting: longkang yang landai mengalir perlahan dan cepat mendap.</span></li>
-          <li><b>Sump coal feeding: dua helaian bercanggah.</b> Helaian 05 dan 08/17 menutup laluan sump ke arah workshop dan menghantar air ke utara. Helaian 10/17 masih tunjuk laluan lama terbuka, dengan check dam. <span class="why">Kenapa penting: kontraktor perlu tahu helaian mana yang betul.</span></li>
-          <li><b>Lokasi orifice tak ditanda pada lukisan.</b> Report minta dinding dekat safety office dipecahkan, tetapi saya tak jumpa labelnya pada lukisan. <span class="why">Kenapa penting: kontraktor perlu tahu tempat yang tepat.</span></li>
-          <li><b>Bilangan baffle.</b> Report tulis lima unit, tetapi susunannya dua di kiri dan dua di kanan, iaitu empat. <span class="why">Kenapa penting: kuantiti dan harga ikut bilangan ini.</span></li>
-          <li><b>Bumbung stor dan coal feeder ditanda “by others”.</b> Maksudnya kerja pihak lain, jadi nampaknya di luar RM2.28 juta. <span class="why">Kenapa penting: tanpa bumbung, hujan masih jatuh atas arang. Kos keseluruhan mungkin lebih tinggi.</span></li>
-          <li><b>Gred konkrit jalan.</b> Report tulis G35 dan G40; BQ tulis G30. <span class="why">Kenapa penting: gred lebih tinggi, harga lebih tinggi.</span></li>
-          <li><b>Tanah yang melepasi sempadan (encroachment).</b> Ringkasan report sebut tiga lokasi, jadual ada empat. Dua lokasi di Jalan Mata Ayer masing-masing ditulis 5,520 m², tetapi lukisan 17/17 tunjuk 1,330 m² dan 4,190 m², yang jumlahnya 5,520 m². <span class="why">Kenapa penting: luas ini mungkin dikira dua kali.</span></li>
-          <li><b>Koordinat.</b> Label Utara melompat 50 m di sempadan dua helaian pelan. Koordinat kolam 2 dalam report juga lari ±75 m dari kedudukan pada lukisan. <span class="why">Kenapa penting: kontraktor menanda tapak ikut koordinat.</span></li>
+          <li><b>Water may spill at the coal feeding area before it reaches the pond weir.</b> The weir of pond 1 is at 16.40 m. The ground beside the new coal feeding drain is about 15.6–16.2 m, and that drain connects directly to the pond. <span class="why">Why it matters: if the pond level rises in extreme rain, water may back up and collect in the low area first. Ask CNR to check the backwater effect.</span></li>
+          <li><b>Pond 2 at Gate A: different sizes.</b> The report and the drawing label say 10 m × 6 m (90 m³). The calculation appendix uses 30 m × 8 m (600 m³), and the shape on the drawing is also about 30 m × 8 m. The calculation needs 229 m³. <span class="why">Why it matters: if it is built at 90 m³, it is smaller than CNR's own calculated requirement.</span></li>
+          <li><b>Pond 1: how deep is it really?</b> The report says 3.75 m on average (2,428 m³). The calculation appendix uses 2.5 m (1,619 m³). On the drawing, from the floor at 14.50 m to the weir at 16.40 m is only 1.9 m (about 1,230 m³, worked out for this page). Requirement: 1,377 m³. <span class="why">Why it matters: the volume below the weir decides how much rainwater can be held.</span></li>
+          <li><b>Pond floor level.</b> The report says 4.15 m; the drawing shows 14.50 m. <span class="why">Why it matters: the ground there is 17–19 m, so 4.15 m does not make sense. It is probably a typing error.</span></li>
+          <li><b>Pond earthworks look small in the BQ.</b> The BQ has 180 m³ of excavation for the pond, while the volume of pond 1 in the report is 2,428 m³. Part of the site is already an earth drain. <span class="why">Why it matters: missing quantities can become extra claims during the works.</span></li>
+          <li><b>Desludging was not found in the price list.</b> The drawings and report ask for the existing drains to be desludged, but no such item was found in the BQ. <span class="why">Why it matters: it may be an extra cost.</span></li>
+          <li><b>Cut-off drain gradient.</b> The report says 1:500 to 1:800; the drawings say 1:300. <span class="why">Why it matters: a flatter drain flows slowly and silts up faster.</span></li>
+          <li><b>Coal feeding sump: the sheets conflict.</b> Sheets 05 and 08/17 close the sump outlet towards the workshop and send the water north. Sheet 10/17 still shows the old route open, with check dams. <span class="why">Why it matters: the contractor needs to know which sheet is right.</span></li>
+          <li><b>The orifice location is not marked on the drawings.</b> The report asks for the wall near the safety office to be broken out, but no label for it was found on the drawings. <span class="why">Why it matters: the contractor needs the exact spot.</span></li>
+          <li><b>Number of baffles.</b> The report says five units, but arranged as two on the left and two on the right, which makes four. <span class="why">Why it matters: quantity and price follow this number.</span></li>
+          <li><b>What happens to the two roofed coal stores in the north?</b> Both stand on the 83 m × 85 m “future coal storage” site and are clearly visible on the satellite image. The report and BQ do not say whether they are kept, extended or demolished. <span class="why">Why it matters: if they must be demolished, that cost is not in the BQ.</span></li>
+          <li><b>The storage roof and coal feeder are marked “by others”.</b> That means work by another party, so they appear to be outside the RM2.28 million. <span class="why">Why it matters: without a roof, rain still falls on the coal. The total cost may be higher.</span></li>
+          <li><b>Road concrete grade.</b> The report says G35 and G40; the BQ says G30. <span class="why">Why it matters: a higher grade costs more.</span></li>
+          <li><b>Land beyond the boundary (encroachment).</b> The report summary mentions three locations; the table has four. Two locations at Jalan Mata Ayer are each given as 5,520 m², but drawing 17/17 shows 1,330 m² and 4,190 m², which add up to 5,520 m². <span class="why">Why it matters: this area may have been counted twice.</span></li>
+          <li><b>Coordinates.</b> The Northing labels jump by 50 m where the two plan sheets meet. The pond 2 coordinates in the report are also about 75 m away from its position on the drawing. <span class="why">Why it matters: the contractor sets out the site from the coordinates.</span></li>
         </ol>
       </section>
 
       <section>
-        <div class="eyebrow">Kalau jumpa perkataan yang tak biasa</div>
-        <h2>Istilah</h2>
+        <div class="eyebrow">If you meet an unfamiliar word</div>
+        <h2>Glossary</h2>
         <dl class="gloss">
-          <div><dt>Aras (m)</dt><dd>Ketinggian tanah dari paras laut. 16.0 m bermaksud 16 meter di atas paras laut.</dd></div>
-          <div><dt>IL (invert level)</dt><dd>Aras dasar di dalam longkang atau paip, iaitu tempat air sebenarnya mengalir. IL mesti makin kecil ke arah hilir, kalau tidak air tak bergerak.</dd></div>
-          <div><dt>Cerun 1:300</dt><dd>Jatuh 1 m bagi setiap 300 m panjang. Makin kecil nombor kedua, makin curam dan makin laju air. 1:800 lebih landai daripada 1:300.</dd></div>
-          <div><dt>Cut-off drain</dt><dd>Longkang yang mengelilingi satu kawasan untuk memintas air dari kawasan itu sebelum sampai ke tempat lain.</dd></div>
-          <div><dt>Kolam enapan (sedimentation pond)</dt><dd>Kolam tempat air dibiar bergerak perlahan supaya habuk dan kelodak jatuh ke dasar.</dd></div>
-          <div><dt>Baffle</dt><dd>Dinding penghalang dalam laluan air. Ia memaksa air berliku dan bercampur. Black carbon ringan dan cenderung terapung, jadi ia perlu dicampur dahulu supaya boleh mendap.</dd></div>
-          <div><dt>Limpahan (overflow)</dt><dd>Laluan keluar di paras atas kolam. Air hanya keluar bila paras kolam melebihi aras itu.</dd></div>
-          <div><dt>Sump</dt><dd>Kotak konkrit di persimpangan longkang. Ia mengumpul air dan memerangkap kelodak, dan penutup jerijinya boleh dibuka untuk dicuci.</dd></div>
-          <div><dt>Box culvert</dt><dd>Terowong konkrit berbentuk kotak yang membawa air melintas di bawah jalan.</dd></div>
-          <div><dt>Transfer drain</dt><dd>Longkang yang memindahkan air dari tempat yang bertakung ke longkang yang lebih besar.</dd></div>
-          <div><dt>Scupper drain, V-drain</dt><dd>Longkang cetek berbentuk V di tepi jalan konkrit.</dd></div>
-          <div><dt>Precast, PCW</dt><dd>Konkrit yang dituang siap di kilang, kemudian dihantar dan dipasang di tapak. PCW ialah tembok jenis ini.</dd></div>
-          <div><dt>RC (reinforced concrete)</dt><dd>Konkrit bertetulang besi.</dd></div>
-          <div><dt>G30, G40</dt><dd>Gred kekuatan konkrit. Nombor lebih besar bermaksud lebih kuat.</dd></div>
-          <div><dt>Check dam</dt><dd>Empangan kecil dalam longkang yang menahan kelodak dan memperlahankan air.</dd></div>
-          <div><dt>Orifice</dt><dd>Bukaan kecil pada dinding yang mengehadkan aliran air. Orifice yang terlalu kecil menahan air di hulu.</dd></div>
-          <div><dt>Weir</dt><dd>Bukaan di bahagian atas dinding kolam. Air melimpah keluar di sini bila paras terlalu tinggi.</dd></div>
-          <div><dt>Drying bed</dt><dd>Tapak untuk mengeringkan enapan yang dikorek. Enapan kering (sludge cake) boleh diguna semula sebagai bahan api.</dd></div>
-          <div><dt>Kuras (desludging)</dt><dd>Mengorek keluar enapan yang sudah terkumpul dalam longkang atau sump.</dd></div>
-          <div><dt>Penapis kerikil (gravel filter)</dt><dd>Lapisan batu kecil yang menapis kelodak daripada air.</dd></div>
-          <div><dt>Hujan 50 tahun sekali (ARI 50)</dt><dd>Hujan lebat yang dijangka berlaku purata sekali dalam 50 tahun. Kolam direka untuk menampung hujan sebesar itu.</dd></div>
-          <div><dt>BQ (bill of quantities)</dt><dd>Senarai kuantiti dan harga setiap item kerja. Anggaran kos projek dijumlahkan daripadanya.</dd></div>
-          <div><dt>Black carbon</dt><dd>Serbuk karbon hitam yang sangat halus dan ringan.</dd></div>
-          <div><dt>PRL</dt><dd>Aras permukaan jalan yang dicadangkan.</dd></div>
-          <div><dt>Cul-de-sac</dt><dd>Hujung jalan mati yang dilebarkan supaya lori boleh berpusing.</dd></div>
-          <div><dt>Median</dt><dd>Nilai tengah. Separuh titik ukur dalam zon lebih rendah daripadanya, separuh lagi lebih tinggi.</dd></div>
+          <div><dt>Level (m)</dt><dd>Height of the ground above sea level. 16.0 m means 16 metres above sea level.</dd></div>
+          <div><dt>IL (invert level)</dt><dd>Level of the inside bottom of a drain or pipe, where the water actually flows. The IL must get smaller going downstream, otherwise the water does not move.</dd></div>
+          <div><dt>Gradient 1:300</dt><dd>Falls 1 m for every 300 m of length. The smaller the second number, the steeper the drain and the faster the water. 1:800 is flatter than 1:300.</dd></div>
+          <div><dt>Cut-off drain</dt><dd>A drain around an area that catches its water before it reaches anywhere else.</dd></div>
+          <div><dt>Sedimentation pond</dt><dd>A pond where water moves slowly so that dust and silt fall to the bottom.</dd></div>
+          <div><dt>Baffle</dt><dd>A wall placed in the path of the water. It makes the water zigzag and mix. Black carbon is light and tends to float, so it has to be mixed in first before it can settle.</dd></div>
+          <div><dt>Overflow</dt><dd>An outlet at the upper level of the pond. Water leaves only when the pond rises above that level.</dd></div>
+          <div><dt>Sump</dt><dd>A concrete box where drains meet. It collects water and traps silt, and its grating can be opened for cleaning.</dd></div>
+          <div><dt>Box culvert</dt><dd>A box-shaped concrete tunnel that carries water under a road.</dd></div>
+          <div><dt>Transfer drain</dt><dd>A drain that moves water from a place where it collects to a larger drain.</dd></div>
+          <div><dt>Scupper drain, V-drain</dt><dd>A shallow V-shaped drain along the edge of a concrete road.</dd></div>
+          <div><dt>Precast, PCW</dt><dd>Concrete cast in a factory, then delivered and installed on site. A PCW is a wall of this type.</dd></div>
+          <div><dt>RC (reinforced concrete)</dt><dd>Concrete with steel bars inside.</dd></div>
+          <div><dt>G30, G40</dt><dd>Concrete strength grade. A larger number means stronger.</dd></div>
+          <div><dt>Check dam</dt><dd>A small dam in a drain that holds back silt and slows the water.</dd></div>
+          <div><dt>Orifice</dt><dd>A small opening in a wall that limits the flow. An orifice that is too small holds water back upstream.</dd></div>
+          <div><dt>Weir</dt><dd>An opening at the top of the pond wall. Water spills out here when the level gets too high.</dd></div>
+          <div><dt>Drying bed</dt><dd>A place to dry the sediment dug out of the pond. The dried sediment (sludge cake) can be reused as fuel.</dd></div>
+          <div><dt>Desludging</dt><dd>Digging out the sediment that has built up in a drain or sump.</dd></div>
+          <div><dt>Gravel filter</dt><dd>A layer of small stones that filters silt out of the water.</dd></div>
+          <div><dt>50-year rain (ARI 50)</dt><dd>Heavy rain expected on average once in 50 years. The pond is designed for rain of that size.</dd></div>
+          <div><dt>BQ (bill of quantities)</dt><dd>The list of quantities and prices for every work item. The project cost estimate is the total of this list.</dd></div>
+          <div><dt>Black carbon</dt><dd>Very fine, light, black carbon powder.</dd></div>
+          <div><dt>PRL</dt><dd>Proposed road surface level.</dd></div>
+          <div><dt>Cul-de-sac</dt><dd>The widened end of a dead-end road where lorries can turn around.</dd></div>
+          <div><dt>Median</dt><dd>The middle value. Half the survey points in the zone are lower, half are higher.</dd></div>
         </dl>
       </section>
 
-      <div class="note"><b>Had halaman ini.</b> Garisan kerja diambil daripada lukisan CNR bertarikh 09.12.2026. Cut-off drain dan longkang keluar yang selari dilukis renggang sedikit supaya kedua-duanya nampak. Titik bernombor saya tanda dengan tangan. Kedudukan orifice mengikut teks report sahaja.<br><br><b>Peta aras.</b> Dibina daripada 1,469 aras tanah yang dibaca dari pelan ukur (03, 04/17; angka aras tanahnya sama dengan versi lama); 1,324 daripadanya dalam lot. 56 aras invert longkang (IL) diasingkan, dan 9 titik yang lebih 1 m di bawah jiran (dasar sump atau longkang) dikeluarkan. Antara dua titik, aras dianggar secara garis lurus, jadi lekuk kecil di antara titik tak kelihatan. Dalam bangunan tiada titik ukur. Petak zon ialah anggaran saya; nombor zon dikira daripada titik ukur di dalamnya. Peta ini tunjuk bentuk tanah sahaja, bukan kapasiti longkang.</div>
-      <footer>Sumber: laporan akhir CNR/NCSI/3392/2026/001 (09.12.2026) dan lukisan CNR/CIMA/3392/01–17/17 (09.12.2026); aras berdasarkan BM R5031, RL 14.757 m. Ukur oleh Prismatic Survey. Halaman ini ringkasan untuk rujukan, bukan lukisan pembinaan.</footer>
+      <div class="note"><b>Limits of this page.</b> The lines of work are taken from CNR's drawings dated 09.12.2026. Where the cut-off drain and the discharge drain run side by side, they are drawn slightly apart so both can be seen. The numbered points were placed by hand. The orifice position follows the report text only.<br><br><b>Level map.</b> Built from 1,469 ground levels read from the survey plan (03, 04/17; the ground levels are the same as in the earlier version); 1,324 of them are inside the lot. 56 drain invert levels (IL) were set aside, and 9 points more than 1 m below their neighbours (sump or drain bottoms) were left out. Between two points the level is estimated in a straight line, so small dips between points do not show. There are no survey points inside buildings. The zone outlines are estimates made for this page; the zone figures are calculated from the survey points inside them. This map shows the shape of the ground only, not drain capacity.</div>
+      <footer>Source: CNR final report CNR/NCSI/3392/2026/001 (09.12.2026) and drawings CNR/CIMA/3392/01–17/17 (09.12.2026); levels based on BM R5031, RL 14.757 m. Survey by Prismatic Survey. This page is a summary for reference, not a construction drawing.</footer>
     </div>
   </div>
 </div>
 
 <script>
 const CATS = [
-  { k: "zon", t: "Zon, dari rendah ke tinggi", s: "angka pada pelan = median" },
-  { k: "aras", t: "Titik tertinggi dan terendah", s: "report lawan pelan ukur" },
-  { k: "bina", t: "Binaan baharu", s: "struktur konkrit" },
-  { k: "air", t: "Longkang baharu", s: "laluan air" },
-  { k: "ubah", t: "Kerja pada yang sedia ada", s: "baiki, kuras, buang" },
-  { k: "rizab", t: "Rizab stor akan datang", s: "bukan dalam kontrak ini" }
+  { k: "zon", t: "Zones, low to high", s: "figure on the plan = median" },
+  { k: "aras", t: "Highest and lowest points", s: "report against survey plan" },
+  { k: "bina", t: "New structures", s: "concrete works" },
+  { k: "air", t: "New drains", s: "black: coal water, blue: rain or settled water" },
+  { k: "ubah", t: "Work on what exists today", s: "repair, desludge, remove" },
+  { k: "rizab", t: "Reserved for future storage", s: "not in this contract" }
 ];
 const ZONES = {
-  z_kolam: { major: 1, t: "Kolam dan lot 828–830 (barat daya)", s: "Kolam tanah dan rumah pam, di selatan landasan dalam plant.", p: "Zon paling rendah mengikut median. Titik 13.8 m ada di tepi sempadan lot." },
-  z_chuping: { major: 1, t: "Lot 2700, tepi Sungai Chuping", s: "Tanah di selatan, bersempadan sungai." },
-  z_pj: { major: 1, t: "Jalur Pokok Jati (hujung barat daya)", s: "Jalur sempit tepi landasan KTM. Hujung selatannya paling rendah dalam lot.", p: "Median nampak tinggi sebab bahagian utara jalur ini 15–16 m. Hujung selatan 13.9–14.4 m." },
-  z_siding: { t: "Jalur landasan dalam plant (selatan)", s: "Landasan dan earth road, dari barat ke timur." },
-  z_ws: { major: 1, t: "Workshop dan Ketapang", s: "Lokasi banjir kilat dalam report.", p: "Tapak stor arang di utara bermedian 16.68 m dan kawasan pejabat 16.84 m, iaitu 0.7–0.9 m lebih tinggi. Air hujan dari sana turun ke sini. Titik serendah 15.33–15.67 m ada di Ketapang; sekeliling bangunan workshop 15.82–15.96 m." },
-  z_pt124: { t: "Sump PT124 dan coal feeding area", s: "Di utara workshop; longkang 0.6 m dan 1.2 m bertemu di sini." },
-  z_gyp: { t: "Gypsum dan sand storage (barat daya)", s: "Antara landasan KTM dan gypsum storage hall." },
-  z_silo_s: { t: "Silo, pond dan water cooling (selatan tengah)", s: "Di utara landasan dalam plant." },
-  z_pack: { t: "Silo dan packing plant (barat)", s: "Titik ukur sedikit di sini, jadi bacaan kasar." },
-  z_westrail: { t: "Jalur barat tepi landasan KTM", s: "Jalur sempit antara landasan dan plant." },
-  z_gate: { major: 1, t: "Pintu lori dan weighbridge (timur)", s: "Sisi Jalan Mata Ayer. Kolam enapan 2 dicadangkan di sini." },
-  z_coalW: { major: 1, t: "Tapak stor arang akan datang", s: "Coal storage sedia ada di barat laut." },
-  z_office: { major: 1, t: "Pejabat, kantin dan parkir", s: "Timur laut plant." },
-  z_stock: { major: 1, t: "Stok arang utara (tapak kolam enapan)", s: "Kawasan paling tinggi dalam plant." }
+  z_kolam: { major: 1, t: "Ponds and lots 828–830 (south-west)", s: "Earth ponds and pump house, south of the in-plant railway.", p: "The lowest zone by median. The 13.8 m points are at the edge of the lot boundary." },
+  z_chuping: { major: 1, t: "Lot 2700, beside Sungai Chuping", s: "Land in the south, bordering the river." },
+  z_pj: { major: 1, t: "Pokok Jati strip (south-west end)", s: "Narrow strip beside the KTM railway. Its southern end is the lowest in the lot.", p: "The median looks high because the northern part of this strip is 15–16 m. The southern end is 13.9–14.4 m." },
+  z_siding: { t: "In-plant railway strip (south)", s: "Railway and earth road, running west to east." },
+  z_ws: { major: 1, t: "Workshop and Ketapang", s: "The flash flood location in the report.", p: "The coal storage site to the north has a median of 16.68 m and the office area 16.84 m, which is 0.7–0.9 m higher. Rainwater from there runs down to here. The lowest points, 15.33–15.67 m, are at Ketapang; around the workshop building it is 15.82–15.96 m." },
+  z_pt124: { t: "PT124 sump and coal feeding area", s: "North of the workshop; the 0.6 m and 1.2 m drains meet here." },
+  z_gyp: { t: "Gypsum and sand storage (south-west)", s: "Between the KTM railway and the gypsum storage hall." },
+  z_silo_s: { t: "Silos, pond and water cooling (south centre)", s: "North of the in-plant railway." },
+  z_pack: { t: "Silos and packing plant (west)", s: "Few survey points here, so the reading is rough." },
+  z_westrail: { t: "West strip beside the KTM railway", s: "Narrow strip between the railway and the plant." },
+  z_gate: { major: 1, t: "Lorry gate and weighbridge (east)", s: "Jalan Mata Ayer side. Sedimentation pond 2 is proposed here." },
+  z_coalW: { major: 1, t: "Future coal storage site", s: "Existing coal stores in the north-west." },
+  z_office: { major: 1, t: "Offices, canteen and parking", s: "North-east of the plant." },
+  z_stock: { major: 1, t: "North coal stockpile (sedimentation pond site)", s: "The highest area in the plant." }
 };
 const BANDS = [[14,"#2b3d94"],[14.25,"#2a51a5"],[14.5,"#2864b5"],[14.75,"#2b78bf"],[15,"#338cc1"],[15.25,"#3aa0c3"],[15.5,"#51b3bb"],[15.75,"#78c6a9"],[16,"#a3d59b"],[16.25,"#d1e091"],[16.5,"#ebdc81"],[16.75,"#f1c86b"],[17,"#f1b15a"],[17.25,"#e9994e"],[17.5,"#e18042"],[17.75,"#d36938"],[18,"#bf5432"],[18.25,"#aa3e2b"],[18.5,"#983126"],[18.75,"#882b24"],[19,"#782521"],[19.25,"#681f1f"]];
 function bandColor(z) { let c = BANDS[0][1]; for (const [a, col] of BANDS) if (z >= a) c = col; return c; }
 function inkOn(hex) { const n = parseInt(hex.slice(1), 16), l = 0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255); return l > 150 ? "#1d2422" : "#ffffff"; }
 const ITEMS = [
-  { id: "pond", cat: "bina", major: 1, kind: "area solid", t: "Kolam enapan 1 (stor arang)", s: "Saluran konkrit keliling stok arang utara; arang dan black carbon mendap di sini.",
-    d: [["Saiz (report)", "185 m × 3.5 m × 3.75 m purata"], ["Isipadu (report)", "±2,428 m³"], ["Isipadu (lampiran kiraan)", "1,619 m³; keperluan 1,377 m³"], ["Aras dasar (lukisan)", "IL 14.50"], ["Keluar", "bypass IL 15.22, paip 300 mm IL 15.60, weir IL 16.40"], ["Binaan", "2 × precast L-shape 1.75 m"], ["Jalan selenggara", "konkrit 4 m dan ramp"]],
-    p: "Air kotor masuk melalui baffle di hujung barat dan tenggara, bergerak perlahan supaya habuk mendap, kemudian keluar di sump S5 di utara.", flag: "Kedalaman berbeza antara report, kiraan dan lukisan. Lihat Soalan untuk CNR.", src: "09/17, 13/17; report m/s 16, 78, 81" },
-  { id: "baffleA", cat: "bina", t: "Baffle barat (Det A)", s: "Dinding tegak yang memecahkan arus sebelum air masuk kolam.",
-    d: [["Label lukisan", "1.2 m RCD c/w vertical baffle RC wall"], ["Bukaan bypass", "250 × 300 mm, berselang-seli"], ["Report", "5 unit, 1.2 m × 5 m; 2 kiri + 2 kanan"]],
-    p: "Black carbon ringan dan terapung. Baffle memperlahan dan mencampur air supaya ia boleh mendap. Yang masih terapung perlu dikaut dari permukaan.", src: "09, 11/17; report m/s 17–19" },
-  { id: "baffleB", cat: "bina", t: "Baffle tenggara (Det B)", s: "Pasangan baffle kedua, di sump S4.",
-    d: [["Label lukisan", "1.2 m RCD c/w vertical baffle RC wall"], ["Sump lama", "dinaik taraf ikut aras baharu"]], src: "09, 12/17" },
-  { id: "culvert", cat: "bina", kind: "line heavy", t: "Box culvert 900 mm ke kolam", s: "Bawa air cut-off drain melintas bawah jalan ke kolam.",
-    d: [["Cerun", "1:300"], ["Panjang", "±67 m di barat (diukur dari lukisan)"]], src: "07, 09/17" },
-  { id: "dry", cat: "bina", kind: "area solid", t: "Tapak pengering enapan (drying bed)", s: "Dua pelantar kecil di tepi kolam untuk mengeringkan enapan yang dikorek.",
-    d: [["Kegunaan semula", "enapan kering (sludge cake) boleh jadi bahan api"]], src: "05/17; report m/s 17" },
-  { id: "pond2", cat: "bina", major: 1, kind: "area solid", t: "Kolam enapan 2 (Gate A)", s: "Kolam kecil di selatan weighbridge untuk air dari coal mill.",
-    d: [["Saiz (report, label)", "10 m × 6 m × 1.5 m, ±90 m³"], ["Saiz (lampiran kiraan)", "30 m × 8 m × 2.5 m, 600 m³"], ["Saiz dilukis", "±30 m × 8 m"], ["Keperluan (kiraan)", "229 m³"], ["Lengkap dengan", "bypass orifice, weir, baffle, drying bed"]],
-    flag: "Saiz 90 m³ lebih kecil daripada keperluan 229 m³. Sahkan dengan CNR.", src: "08/17; report m/s 16, 87, 90" },
-  { id: "road", cat: "bina", major: 1, kind: "area", t: "Jalan konkrit 8 m dan jalan selenggara 4 m", s: "Jalan lori ke stor, dan laluan jentera keliling kolam.",
-    d: [["Aras jalan (PRL)", "17.50; 17.70–18.60 keliling kolam"], ["Cerun melintang", "1:100 ke cut-off drain"], ["Longkang tepi jalan", "scupper drain"]], src: "05, 07, 09/17; report m/s 17" },
-  { id: "turn", cat: "bina", t: "Cul-de-sac (tempat lori pusing)", s: "Hujung jalan di barat laut.", src: "05/17" },
-  { id: "wash", cat: "bina", t: "Wheel wash automatik, tangki air dan rumah pam", s: "Cuci tayar lori sebelum keluar dari kawasan stor.",
-    d: [["Label lukisan", "automatic wash through"], ["Air buangan", "ke cut-off drain 0.6 m"], ["BQ", "RM80,000, termasuk reka bentuk, pam dan bekalan air"]], src: "05, 07/17; BQ item 3G" },
-  { id: "toilet", cat: "bina", t: "Tandas, tangki septik (IST) dan tangki air", s: "Tiga bilik kecil di barat laut, ±40 m dari kolam.",
-    d: [["Tangki septik", "5 PE"], ["Kos (BQ Bill 8)", "RM60,810"]], src: "15, 16/17; report m/s 18" },
-  { id: "pcw", cat: "bina", major: 1, kind: "line heavy", t: "Tembok konkrit pratuang (PCW)", s: "Kepung stor supaya stok boleh ditimbun tinggi.",
-    d: [["Tinggi", "minimum 2.4 m, “to approval”"], ["Tapak", "200 mm hardcore + 100 mm pasir"], ["BQ", "L-shape 298 m"]], src: "05, 07, 09/17; report m/s 3" },
+  { id: "pond", cat: "bina", major: 1, kind: "area solid", t: "Sedimentation pond 1 (coal storage)", s: "Concrete channel around the north coal stockpile; coal and black carbon settle here.",
+    d: [["Size (report)", "185 m × 3.5 m × 3.75 m average"], ["Volume (report)", "±2,428 m³"], ["Volume (calculation appendix)", "1,619 m³; requirement 1,377 m³"], ["Floor level (drawing)", "IL 14.50"], ["Outlets", "bypass IL 15.22, 300 mm pipe IL 15.60, weir IL 16.40"], ["Construction", "2 × precast L-shape 1.75 m"], ["Maintenance road", "4 m concrete, with ramp"]],
+    p: "Dirty water enters through the baffles at the west and south-east ends, moves slowly so the dust settles, then leaves at sump S5 in the north.", flag: "The depth differs between the report, calculation and drawing. See Questions for CNR.", src: "09/17, 13/17; report p. 16, 78, 81" },
+  { id: "baffleA", cat: "bina", t: "West baffles (Det A)", s: "Upright walls that break the flow before water enters the pond.",
+    d: [["Drawing label", "1.2 m RCD c/w vertical baffle RC wall"], ["Bypass openings", "250 × 300 mm, staggered"], ["Report", "5 units, 1.2 m × 5 m; 2 left + 2 right"]],
+    p: "Black carbon is light and floats. The baffles slow and mix the water so it can settle. Whatever still floats has to be skimmed off the surface.", src: "09, 11/17; report p. 17–19" },
+  { id: "baffleB", cat: "bina", t: "South-east baffles (Det B)", s: "The second pair of baffles, at sump S4.",
+    d: [["Drawing label", "1.2 m RCD c/w vertical baffle RC wall"], ["Old sump", "raised to the new level"]], src: "09, 12/17" },
+  { id: "culvert", cat: "bina", kind: "line heavy", t: "900 mm box culvert to the pond", s: "Carries cut-off drain water under the road to the pond.",
+    d: [["Gradient", "1:300"], ["Length", "±67 m in the west (measured from the drawing)"]], src: "07, 09/17" },
+  { id: "dry", cat: "bina", kind: "area solid", t: "Sediment drying beds", s: "Two small platforms beside the pond for drying the sediment dug out of it.",
+    d: [["Reuse", "dried sediment (sludge cake) can be used as fuel"]], src: "05/17; report p. 17" },
+  { id: "pond2", cat: "bina", major: 1, kind: "area solid", t: "Sedimentation pond 2 (Gate A)", s: "A small pond south of the weighbridge for water from the coal mill.",
+    d: [["Size (report, label)", "10 m × 6 m × 1.5 m, ±90 m³"], ["Size (calculation appendix)", "30 m × 8 m × 2.5 m, 600 m³"], ["Size as drawn", "±30 m × 8 m"], ["Requirement (calculation)", "229 m³"], ["Comes with", "bypass orifice, weir, baffle, drying bed"]],
+    flag: "The 90 m³ size is smaller than the 229 m³ requirement. Confirm with CNR.", src: "08/17; report p. 16, 87, 90" },
+  { id: "road", cat: "bina", major: 1, kind: "area", t: "8 m concrete road and 4 m maintenance road", s: "The lorry road to the storage, and a machine route around the pond.",
+    d: [["Road level (PRL)", "17.50; 17.70–18.60 around the pond"], ["Crossfall", "1:100 to the cut-off drain"], ["Roadside drain", "scupper drain"]], src: "05, 07, 09/17; report p. 17" },
+  { id: "turn", cat: "bina", t: "Cul-de-sac (lorry turning area)", s: "End of the road in the north-west.", src: "05/17" },
+  { id: "wash", cat: "bina", t: "Automatic wheel wash, water tank and pump house", s: "Washes lorry tyres before they leave the storage area.",
+    d: [["Drawing label", "automatic wash through"], ["Waste water", "to the 0.6 m cut-off drain"], ["BQ", "RM80,000, including design, pump and water supply"]], src: "05, 07/17; BQ item 3G" },
+  { id: "toilet", cat: "bina", t: "Toilet, septic tank (IST) and water tank", s: "Three small rooms in the north-west, ±40 m from the pond.",
+    d: [["Septic tank", "5 PE"], ["Cost (BQ Bill 8)", "RM60,810"]], src: "15, 16/17; report p. 18" },
+  { id: "pcw", cat: "bina", major: 1, kind: "line heavy", t: "Precast concrete wall (PCW)", s: "Encloses the storage so the coal can be piled high.",
+    d: [["Height", "minimum 2.4 m, “to approval”"], ["Base", "200 mm hardcore + 100 mm sand"], ["BQ", "L-shape 298 m"]], src: "05, 07, 09/17; report p. 3" },
 
-  { id: "cutoff", cat: "air", major: 1, kind: "line", t: "Cut-off drain 600 mm", s: "Longkang keliling stor yang menghalang air arang terlepas ke longkang utama.",
-    d: [["Barat", "IL 15.86 → 15.66"], ["Selatan dan timur", "IL 15.86 → 14.92 → 14.52"], ["Cerun (lukisan)", "1:300"], ["Cerun (report)", "1:500 hingga 1:800"], ["Panjang", "±480 m (diukur dari lukisan)"]],
-    p: "Semua air mengalir ke utara, ke kolam enapan 1. Longkang ini juga dikira sebagai sebahagian ruang takungan kolam.", src: "05, 07/17; report m/s 17, 78" },
-  { id: "scupper", cat: "air", kind: "line", t: "Scupper drain V 750 mm", s: "Longkang cetek di utara dan selatan petak stor, antara jalan lori dan stor.", d: [["Cerun", "1:300"]], src: "05, 07/17" },
-  { id: "feed", cat: "air", major: 1, kind: "line", t: "Longkang baharu di stor arang sedia ada dan coal feeding area", s: "Kumpul air arang di sini dan hantar ke utara, bukan lagi ke workshop.",
-    d: [["Coal feeding area", "IL 15.50 → 15.07"], ["Sump timur", "IL 14.98"], ["Panjang", "±340 m (diukur dari lukisan)"]],
-    flag: "Tanah di tepi longkang ini 15.6–16.2 m, lebih rendah daripada weir kolam (16.40 m). Lihat Soalan untuk CNR.", src: "05, 07/17" },
-  { id: "links", cat: "air", kind: "line heavy", t: "Box culvert merentas jalan konkrit", s: "Dua sambungan bawah jalan dari stor arang sedia ada ke cut-off drain.", src: "05, 07/17" },
-  { id: "outlet", cat: "air", major: 1, kind: "line", t: "Longkang keluar 600 mm (discharge drain)", s: "Bawa air yang sudah mendap dari kolam 1 ke longkang di belakang safety office.",
-    d: [["Laluan", "keliling luar kolam, turun di timur stor, ikut jalan konkrit, tepi parkir basikal"], ["Panjang", "±590 m (diukur dari lukisan)"], ["IL", "15.22 → 14.25"], ["Cerun purata", "sekitar 1:600"]],
-    p: "Menggantikan longkang tepi landasan KTM dalam versi lama.", src: "05, 08/17; report m/s 16" },
-  { id: "transfer", cat: "air", major: 1, kind: "line heavy", t: "Transfer drain 600 mm di workshop", s: "Kumpul air keliling workshop dan hantar ke longkang konkrit besar.",
-    d: [["Laluan", "barat, selatan dan timur workshop"], ["Panjang", "±170 m (diukur dari lukisan)"], ["IL", "15.30 di tengah → 15.00 di dua hujung"], ["Masuk ke", "longkang konkrit 1.2–1.5 m sedia ada"]],
-    p: "Air dari titik tengah mengalir ke dua arah, barat dan timur, kemudian ke utara. Longkang lama di situ diroboh.", src: "05, 10/17; report m/s 16" },
+  { id: "cutoff", cat: "air", major: 1, kind: "line", t: "600 mm cut-off drain", s: "A drain around the storage that stops coal water escaping to the main drain.",
+    d: [["West", "IL 15.86 → 15.66"], ["South and east", "IL 15.86 → 14.92 → 14.52"], ["Gradient (drawing)", "1:300"], ["Gradient (report)", "1:500 to 1:800"], ["Length", "±480 m (measured from the drawing)"]],
+    p: "All the water flows north, to sedimentation pond 1. This drain is also counted as part of the pond's storage volume.", src: "05, 07/17; report p. 17, 78" },
+  { id: "scupper", cat: "air", kind: "line", t: "750 mm V scupper drain", s: "Shallow drains north and south of the storage bay, between the lorry road and the storage.", d: [["Gradient", "1:300"]], src: "05, 07/17" },
+  { id: "feed", cat: "air", major: 1, kind: "line", t: "New drains at the existing coal storage and coal feeding area", s: "Collect the coal water here and send it north, no longer to the workshop.",
+    d: [["Coal feeding area", "IL 15.50 → 15.07"], ["East sump", "IL 14.98"], ["Length", "±340 m (measured from the drawing)"]],
+    flag: "The ground beside these drains is 15.6–16.2 m, lower than the pond weir (16.40 m). See Questions for CNR.", src: "05, 07/17" },
+  { id: "links", cat: "air", kind: "line heavy", t: "Box culverts under the concrete road", s: "Two connections under the road from the existing coal storage to the cut-off drain.", src: "05, 07/17" },
+  { id: "outlet", cat: "air", major: 1, kind: "line", t: "600 mm discharge drain", s: "Carries settled water from pond 1 to the drain behind the safety office.",
+    d: [["Route", "around the outside of the pond, down the east of the storage, along the concrete road, beside the bicycle parking"], ["Length", "±590 m (measured from the drawing)"], ["IL", "15.22 → 14.25"], ["Average gradient", "about 1:600"]],
+    p: "Replaces the drain beside the KTM railway in the earlier version.", src: "05, 08/17; report p. 16" },
+  { id: "transfer", cat: "air", major: 1, kind: "line heavy", t: "600 mm transfer drain at the workshop", s: "Collects water around the workshop and sends it to the large concrete drain.",
+    d: [["Route", "west, south and east of the workshop"], ["Length", "±170 m (measured from the drawing)"], ["IL", "15.30 in the middle → 15.00 at both ends"], ["Flows into", "existing 1.2–1.5 m concrete drain"]],
+    p: "Water from the middle point runs both ways, west and east, then north. The old drain there is demolished.", src: "05, 10/17; report p. 16" },
 
-  { id: "orifice", cat: "ubah", major: 1, t: "Orifice dekat safety office dibuka", s: "Dinding konkrit yang menyekat box culvert dipecahkan supaya air mengalir penuh.",
-    d: [["Kaedah", "saw-cut dan trim, tanpa merosakkan culvert"], ["Kesan", "air tak lagi berundur ke workshop"]],
-    flag: "Tiada label pada lukisan. Kedudukan di sini anggaran mengikut teks report.", src: "report m/s 3, 16" },
-  { id: "plug", cat: "ubah", t: "Sump dikuras dan laluan ke Ketapang ditutup", s: "Supaya air arang tak lagi masuk ke longkang workshop.", d: [["Label lukisan", "desludging of existing sediment and plug off outlet to Ketapang"]], src: "05, 08/17" },
-  { id: "deslA", cat: "ubah", kind: "line dash", t: "Kuras enapan: longkang 1.2–1.5 m", s: "Dari workshop, melalui safety office, ke Gate A.", d: [["Label lukisan", "desludging of existing sediment"]], src: "05, 08/17" },
-  { id: "deslB", cat: "ubah", kind: "line dash", t: "Kuras enapan: longkang 0.45 m", s: "Dari selatan workshop ke Gate A.", d: [["Label lukisan", "desludging of existing sediment"]], src: "08/17" },
-  { id: "deslC", cat: "ubah", kind: "line dash", t: "Kuras enapan: Gate A ke Jalan Mata Ayer", s: "Bahagian hilir longkang utama.", d: [["Label lukisan", "desludging of existing sediment"]], src: "06, 08/17" },
-  { id: "gravA", cat: "ubah", t: "Penapis kerikil diservis atau diganti", s: "Gravel filter sedia ada dekat workshop.", src: "05, 08/17" },
-  { id: "gravB", cat: "ubah", t: "Penapis kerikil (timur) diservis atau diganti", s: "Dekat Jalan Mata Ayer.", src: "06, 08/17" },
-  { id: "checkdam", cat: "ubah", t: "Check dam (3 lokasi)", s: "Empangan batu kecil di sekeliling sump coal feeding untuk menahan serbuk arang.", d: [["Label lukisan", "prop check dam refer to detail"]], flag: "Hanya ada pada helaian 10/17, bukan 05 dan 08/17.", src: "10/17" },
-  { id: "stock", cat: "ubah", t: "Stok arang utara dibuang", s: "Arang yang ditolak di tapak kolam diratakan dan dibawa keluar.", d: [["Label lukisan", "ex coal/sand/rocks to be cart away to client’s instruction"]], src: "09/17; report m/s 17" },
-  { id: "exdrainW", cat: "ubah", kind: "line dash", t: "Longkang tanah lama ditimbus", s: "Dikeringkan, dipotong dan ditimbus dengan bahan yang diluluskan.", p: "Laluan ditanda dengan tangan, anggaran sahaja.", src: "05/17" },
-  { id: "exdrainE", cat: "ubah", t: "Longkang konkrit 0.9 m (timur) dibaiki", s: "Dibaiki supaya sepadan dengan cut-off drain baharu.", src: "05/17" },
-  { id: "exwall", cat: "ubah", kind: "line dash", t: "Tembok konkrit lama (selatan) dibaiki", s: "Tembok pratuang sedia ada di sempadan selatan stor.", src: "07/17" },
+  { id: "orifice", cat: "ubah", major: 1, t: "Orifice near the safety office opened up", s: "The concrete wall blocking the box culvert is broken out so water can flow full.",
+    d: [["Method", "saw-cut and trim, without damaging the culvert"], ["Effect", "water no longer backs up to the workshop"]],
+    flag: "No label on the drawings. The position here is estimated from the report text.", src: "report p. 3, 16" },
+  { id: "plug", cat: "ubah", t: "Sump desludged and outlet to Ketapang closed", s: "So that coal water no longer enters the workshop drains.", d: [["Drawing label", "desludging of existing sediment and plug off outlet to Ketapang"]], src: "05, 08/17" },
+  { id: "deslA", cat: "ubah", kind: "line dash", t: "Desludging: 1.2–1.5 m drain", s: "From the workshop, past the safety office, to Gate A.", d: [["Drawing label", "desludging of existing sediment"]], src: "05, 08/17" },
+  { id: "deslB", cat: "ubah", kind: "line dash", t: "Desludging: 0.45 m drain", s: "From south of the workshop to Gate A.", d: [["Drawing label", "desludging of existing sediment"]], src: "08/17" },
+  { id: "deslC", cat: "ubah", kind: "line dash", t: "Desludging: Gate A to Jalan Mata Ayer", s: "The downstream part of the main drain.", d: [["Drawing label", "desludging of existing sediment"]], src: "06, 08/17" },
+  { id: "gravA", cat: "ubah", t: "Gravel filter serviced or replaced", s: "The existing gravel filter near the workshop.", src: "05, 08/17" },
+  { id: "gravB", cat: "ubah", t: "Gravel filter (east) serviced or replaced", s: "Near Jalan Mata Ayer.", src: "06, 08/17" },
+  { id: "checkdam", cat: "ubah", t: "Check dams (3 locations)", s: "Small stone dams around the coal feeding sump to hold back coal powder.", d: [["Drawing label", "prop check dam refer to detail"]], flag: "Shown only on sheet 10/17, not on 05 and 08/17.", src: "10/17" },
+  { id: "stock", cat: "ubah", t: "North coal stockpile removed", s: "The rejected coal on the pond site is levelled and carted away.", d: [["Drawing label", "ex coal/sand/rocks to be cart away to client’s instruction"]], src: "09/17; report p. 17" },
+  { id: "exdrainW", cat: "ubah", kind: "line dash", t: "Old earth drain filled in", s: "Dried out, cut back and filled with approved material.", p: "The route was marked by hand and is an estimate only.", src: "05/17" },
+  { id: "exdrainE", cat: "ubah", t: "0.9 m concrete drain (east) repaired", s: "Repaired to match the new cut-off drain.", src: "05/17" },
+  { id: "exwall", cat: "ubah", kind: "line dash", t: "Old concrete wall (south) repaired", s: "The existing precast wall on the south edge of the storage.", src: "07/17" },
 
-  { id: "store1", cat: "rizab", major: 1, kind: "area dash", t: "Tapak stor arang 83 m × 85 m", s: "Ruang yang diperuntukkan untuk stor berbumbung.",
-    d: [["Label lukisan", "future coal storage (allocated 83 m × 85 m)"], ["Bumbung", "“prop new roof eave by others”"]],
-    flag: "Bumbung ditanda kerja pihak lain. Sahkan sama ada ia dalam RM2.28 juta.", src: "05, 07/17" },
-  { id: "store2", cat: "rizab", major: 1, kind: "area dash", t: "Tapak stor arang 30 m × 85 m", s: "Petak kedua di selatan, dengan coal feeder akan datang.",
-    d: [["Label lukisan", "future coal storage (allocated 30 m × 85 m)"], ["Feeder", "“future coal feeder by others”"]], src: "05, 07/17" },
+  { id: "store1", cat: "rizab", major: 1, kind: "area dash", t: "Coal storage site 83 m × 85 m", s: "Space set aside for the roofed storage.",
+    d: [["Drawing label", "future coal storage (allocated 83 m × 85 m)"], ["Roof", "“prop new roof eave by others”"]],
+    flag: "Two existing roofed stores stand on this site. The report and BQ do not say whether they are kept, extended or demolished. The roof is marked as work by others. Confirm whether it is within the RM2.28 million.", src: "05, 07/17" },
+  { id: "store2", cat: "rizab", major: 1, kind: "area dash", t: "Coal storage site 30 m × 85 m", s: "The second bay in the south, with a future coal feeder.",
+    d: [["Drawing label", "future coal storage (allocated 30 m × 85 m)"], ["Feeder", "“future coal feeder by others”"]], src: "05, 07/17" },
 
-  { id: "lvHi", cat: "aras", lvl: "19.47 m", major: 1, t: "Tertinggi dalam lot: 19.469 m", s: "Atas stok arang batu di utara.",
-    d: [["Label pelan ukur", "19.469 m"], ["Report", "19.429 m, sekitar N60950 E-41950"]],
-    flag: "Report dan pelan ukur berbeza 4 cm. Kemungkinan salah taip dalam report.",
-    src: "03/17; report m/s 14" },
-  { id: "lvLo", cat: "aras", lvl: "14.09 m", major: 1, t: "Terendah dalam report: 14.091 m", s: "Kawasan Pokok Jati, hujung selatan.",
-    d: [["Report", "14.091 m, sekitar N60100 E-42180"], ["Label pelan ukur", "14.091 m, sama"], ["Di garisan sempadan, 10 m dari situ", "13.933 m dan 13.948 m"]],
-    p: "Beberapa titik betul-betul di atas garisan sempadan selatan lebih rendah daripada 14.091 m, iaitu 13.82–13.95 m. Kemungkinan itu dasar parit sempadan.", src: "04/17; report m/s 14" }
+  { id: "lvHi", cat: "aras", lvl: "19.47 m", major: 1, t: "Highest in the lot: 19.469 m", s: "On top of the north coal stockpile.",
+    d: [["Survey plan label", "19.469 m"], ["Report", "19.429 m, near N60950 E-41950"]],
+    flag: "The report and survey plan differ by 4 cm. Probably a typing error in the report.",
+    src: "03/17; report p. 14" },
+  { id: "lvLo", cat: "aras", lvl: "14.09 m", major: 1, t: "Lowest in the report: 14.091 m", s: "Pokok Jati area, southern end.",
+    d: [["Report", "14.091 m, near N60100 E-42180"], ["Survey plan label", "14.091 m, the same"], ["On the boundary line, 10 m away", "13.933 m and 13.948 m"]],
+    p: "A few points right on the southern boundary line are lower than 14.091 m, at 13.82–13.95 m. They are probably the bottom of the boundary ditch.", src: "04/17; report p. 14" }
 ];
 
+/* drains are coloured by the water they carry: coal water black, rain or settled water blue */
+const COAL = new Set(["cutoff", "scupper", "feed", "links"]), cls = it => `cat-${it.cat}${COAL.has(it.id) ? " coal" : ""}`;
 const $ = id => document.getElementById(id);
 /* satellite tiles, placed with an affine fit of the Kedah/Perlis grid (GDM2000) to web tiles at zoom 19 */
 const SZ=19,SATM=[0.0029925124884195384,-2.258936122819088e-06,2.2439583996086707e-06,0.0030123556616994977,408150.22264730046,252633.08079576315];
@@ -608,7 +613,7 @@ await Promise.all(J.map(([i,j])=>new Promise(r=>{const g=new Image();g.crossOrig
 if(bad>J.length/2)throw Error("sat");return bad}
 let satOk = false;
 $("v-sat").addEventListener("click", async e => { const b = e.currentTarget, c = $("L-sat");
-  if (!satOk) { b.disabled = true; b.textContent = "Memuatkan…"; try { await sat(c, 1, SZ); satOk = true; } catch (x) {} b.disabled = false; b.textContent = satOk ? "Gambar satelit" : "Satelit gagal dimuatkan"; if (!satOk) return; }
+  if (!satOk) { b.disabled = true; b.textContent = "Loading…"; try { await sat(c, 1, SZ); satOk = true; } catch (x) {} b.disabled = false; b.textContent = satOk ? "Satellite image" : "Satellite unavailable"; if (!satOk) return; }
   c.hidden = !c.hidden; b.setAttribute("aria-pressed", !c.hidden); b.style.cssText = "border:2px solid #0b62bd;" + (c.hidden ? "" : "background:var(--ink);color:var(--surface)"); $("sat-cr").hidden = c.hidden; });
 const stage = $("stage"), world = $("world"), svg = $("L-vec"), pinsEl = $("pins");
 let D = null, k = 1, tx = 0, ty = 0, sel = null, kMin = 0.05;
@@ -642,15 +647,15 @@ CATS.forEach(c => {
   const listEl = $(c.k === "zon" || c.k === "aras" ? "list-zon" : "list");
   const g = document.createElement("div"); g.className = "group cat-" + c.k;
   const n = ITEMS.filter(i => i.cat === c.k).length;
-  g.innerHTML = `<div class="gh"><input type="checkbox" id="g-${c.k}" checked aria-label="Papar ${c.t}"><button type="button" class="gt" aria-expanded="false" aria-controls="gb-${c.k}"><span class="dot"></span><span class="gtt">${c.t} <small>${c.s}</small></span><span class="cnt">${n}</span><span class="chev"></span></button></div><div class="gb" id="gb-${c.k}" hidden></div>`;
+  g.innerHTML = `<div class="gh"><input type="checkbox" id="g-${c.k}" checked aria-label="Show ${c.t}"><button type="button" class="gt" aria-expanded="false" aria-controls="gb-${c.k}"><span class="dot"></span><span class="gtt">${c.t} <small>${c.s}</small></span><span class="cnt">${n}</span><span class="chev"></span></button></div><div class="gb" id="gb-${c.k}" hidden></div>`;
   const gb = g.querySelector(".gb");
   g.querySelector(".gt").addEventListener("click", () => setOpen(g.querySelector(".gt"), gb, gb.hidden));
   ITEMS.filter(i => i.cat === c.k).forEach(it => {
-    const r = document.createElement("div"); r.className = "row"; r.id = "row-" + it.id;
+    const r = document.createElement("div"); r.className = "row" + (COAL.has(it.id) ? " cat-air coal" : ""); r.id = "row-" + it.id;
     const dl = (it.d || []).map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("");
-    r.innerHTML = `<input type="checkbox" id="c-${it.id}" checked aria-label="Papar ${it.t}">
+    r.innerHTML = `<input type="checkbox" id="c-${it.id}" checked aria-label="Show ${it.t}">
       <button type="button" id="b-${it.id}" aria-expanded="false"><span class="num${it.cat === "zon" ? " z" : ""}"${it.cat === "zon" ? ` style="background:${it.col};color:${inkOn(it.col)}"` : ""}>${it.n || (it.cat === "zon" ? it.lvl : "◆")}</span><span><span class="rt">${it.t}</span><br><span class="rs">${it.s}</span></span></button>
-      <div class="detail" hidden>${it.p ? `<p>${it.p}</p>` : ""}${it.flag ? `<p class="flag">${it.flag}</p>` : ""}${dl ? `<div class="dl-h">Butiran teknikal</div><dl>${dl}</dl>` : ""}<p class="src">Rujukan: ${it.src}</p></div>`;
+      <div class="detail" hidden>${it.p ? `<p>${it.p}</p>` : ""}${it.flag ? `<p class="flag">${it.flag}</p>` : ""}${dl ? `<div class="dl-h">Technical details</div><dl>${dl}</dl>` : ""}<p class="src">Reference: ${it.src}</p></div>`;
     r.querySelector("button").addEventListener("click", () => select(sel === it.id ? null : it.id, true));
     r.querySelector("input").addEventListener("change", e => { vis[it.id] = e.target.checked; if (!vis[it.id] && sel === it.id) select(null); syncGroup(c.k); applyVis(); });
     gb.appendChild(r); rows[it.id] = r;
@@ -746,13 +751,13 @@ function readAt(cx, cy, pinIt) {
   const wx = (cx - tx) / k, wy = (cy - ty) / k, z = levelAt(wx, wy);
   if (z === null) return;
   const ro = $("readout"); ro.hidden = false;
-  ro.textContent = isNaN(z) ? "Tiada titik ukur berdekatan" : "Aras di sini ≈ " + z.toFixed(1) + " m";
+  ro.textContent = isNaN(z) ? "No survey point nearby" : "Level here ≈ " + z.toFixed(1) + " m";
   if (pinIt) { probe = [wx, wy]; placePins(); }
 }
-const SHORT = { pond: "Kolam enapan 1", baffleA: "Tembok baffle", baffleB: "Tembok baffle", culvert: "Box culvert", dry: "Tapak pengering", pond2: "Kolam enapan 2", road: "Jalan konkrit lori", turn: "Tempat lori pusing", wash: "Wheel wash", toilet: "Tandas",
-  pcw: "Tembok konkrit", cutoff: "Longkang keliling", scupper: "Scupper drain", feed: "Longkang coal feeding", links: "Box culvert", outlet: "Longkang keluar", transfer: "Longkang workshop", orifice: "Orifice dibuka", plug: "Laluan ditutup",
-  deslA: "Kuras enapan", deslB: "Kuras enapan", deslC: "Kuras enapan", gravA: "Penapis kerikil", gravB: "Penapis kerikil", checkdam: "Check dam", stock: "Stok arang dibuang", exdrainW: "Longkang tanah ditimbus", exdrainE: "Longkang 0.9 m dibaiki", exwall: "Tembok lama dibaiki",
-  store1: "Stor arang 83 × 85 m", store2: "Stor arang 30 × 85 m" };
+const SHORT = { pond: "Sedimentation pond 1", baffleA: "Baffle walls", baffleB: "Baffle walls", culvert: "Box culvert", dry: "Drying beds", pond2: "Sedimentation pond 2", road: "Concrete lorry road", turn: "Lorry turning area", wash: "Wheel wash", toilet: "Toilet",
+  pcw: "Concrete wall", cutoff: "Cut-off drain", scupper: "Scupper drain", feed: "Coal feeding drain", links: "Box culvert", outlet: "Discharge drain", transfer: "Workshop drain", orifice: "Orifice opened up", plug: "Outlet closed",
+  deslA: "Desludging", deslB: "Desludging", deslC: "Desludging", gravA: "Gravel filter", gravB: "Gravel filter", checkdam: "Check dam", stock: "Stockpile removed", exdrainW: "Earth drain filled in", exdrainE: "0.9 m drain repaired", exwall: "Old wall repaired",
+  store1: "Coal storage 83 × 85 m", store2: "Coal storage 30 × 85 m" };
 /* callout position per item in plan pixels: [x, y, side of the label that x refers to, 0 = no leader line] */
 const CALL = { baffleA: [30, 195, "l"], turn: [30, 273, "l"], toilet: [30, 351, "l"], culvert: [30, 429, "l"], exdrainW: [30, 507, "l"], wash: [30, 585, "l"], pcw: [30, 663, "l"], road: [30, 741, "l"], scupper: [30, 819, "l"], exwall: [30, 1179, "l"],
   pond: [1470, 91, "l"], stock: [1470, 169, "l"], dry: [1470, 247, "l"], baffleB: [1470, 325, "l"], exdrainE: [1470, 760, "l"], cutoff: [1500, 900, "l"], links: [1480, 1050, "l"], outlet: [1660, 1140, "l"],
@@ -760,10 +765,10 @@ const CALL = { baffleA: [30, 195, "l"], turn: [30, 273, "l"], toilet: [30, 351, 
   transfer: [1210, 1870, "r"], deslA: [1740, 1770, "l"], deslB: [1330, 1960, "l"], deslC: [2200, 2140, "r"], gravB: [2400, 2350, "c"], pond2: [2130, 2050, "c"] };
 const K0 = 0.4, KMIN = 0.3;
 const LABELS = [
-  { t: "Stok arang terbuka", x: 1085, y: 318 }, { t: "Stor arang sedia ada", x: 960, y: 1245 }, { t: "Main store", x: 1700, y: 1330 }, { t: "Padang bola", x: 1450, y: 690, z: 0.8 },
-  { t: "Pejabat dan kantin", x: 1900, y: 1040 }, { t: "Workshop", x: 1460, y: 1690 }, { t: "Kawasan kilang", x: 1300, y: 2150 },
-  { t: "Safety office", x: 2235, y: 1625 }, { t: "Gate A", x: 2560, y: 1850 }, { t: "Kolam sedia ada", x: 765, y: 3180, w: 1 },
-  { t: "Sungai Chuping", x: 1525, y: 3760, r: -40, w: 1 }, { t: "Landasan KTM", x: 262, y: 1800, r: -80 }, { t: "Jalan Mata Ayer", x: 2440, y: 1250, r: 61, z: 0.8 }
+  { t: "Open coal stockpile", x: 1085, y: 318 }, { t: "Existing coal storage", x: 960, y: 1245 }, { t: "Main store", x: 1700, y: 1330 }, { t: "Football field", x: 1450, y: 690, z: 0.8 },
+  { t: "Office and canteen", x: 1900, y: 1040 }, { t: "Workshop", x: 1460, y: 1690 }, { t: "Process plant", x: 1300, y: 2150 },
+  { t: "Safety office", x: 2235, y: 1625 }, { t: "Gate A", x: 2560, y: 1850 }, { t: "Existing ponds", x: 765, y: 3180, w: 1 },
+  { t: "Sungai Chuping", x: 1525, y: 3760, r: -40, w: 1 }, { t: "KTM railway", x: 262, y: 1800, r: -80 }, { t: "Jalan Mata Ayer", x: 2440, y: 1250, r: 61, z: 0.8 }
 ];
 
 const hits = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
@@ -778,7 +783,7 @@ function placePins() {
     const x = a[0] * k + tx, y = a[1] * k + ty;
     const ok = shown(it) && x > -10 && y > -10 && x < w + 10 && y < h + 10 && (!far || it.major || sel === it.id || multi.has(it.id));
     p.hidden = !ok;
-    if (ok) { p.style.left = x + "px"; p.style.top = y + "px"; boxes.push([x - 12, y - 12, x + 12, y + 12, it.id, 1]); if (SHORT[it.id]) named.push([it, p, x, y]); }
+    if (ok) { p.style.left = x + "px"; p.style.top = y + "px"; boxes.push([x - (it.cat === "aras" ? 32 : 12), y - 12, x + (it.cat === "aras" ? 32 : 12), y + 12, it.id, 1]); if (SHORT[it.id]) named.push([it, p, x, y]); }
     const on = sel === it.id || multi.has(it.id);
     p.classList.toggle("sel", on);
     p.classList.toggle("dim", (!!sel || multi.size > 0) && !on);
@@ -801,7 +806,7 @@ function placePins() {
         if (c[3] !== 0) {
           const px = x > l + cw ? l + cw : x < l ? l : Math.min(Math.max(x, l + 10), l + cw - 10), py = x > l + cw || x < l ? cy : y < cy ? cy - 11 : cy + 11;
           const on = sel === it.id || multi.has(it.id), dim = (!!sel || multi.size > 0) && !on, ln = `x1="${px.toFixed(1)}" y1="${py.toFixed(1)}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"`;
-          leads += `<g class="cat-${it.cat}${on ? " on" : ""}${dim ? " dim" : ""}"><line class="lh" ${ln}/><line class="lv" ${ln}/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5"/></g>`;
+          leads += `<g class="${cls(it)}${on ? " on" : ""}${dim ? " dim" : ""}"><line class="lh" ${ln}/><line class="lv" ${ln}/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5"/></g>`;
         }
         return;
       }
@@ -837,10 +842,10 @@ function select(id, focus) {
   });
   svg.classList.toggle("has-sel", !!id);
   const it = id && byId[id], cap = $("caption");
-  $("cap-t").textContent = it ? (it.n ? it.n + ". " : "") + it.t : "Tiada pilihan";
-  $("cap-s").textContent = it ? it.s : "Seret untuk gerak, cubit atau scroll untuk zum. Tekan garisan berwarna atau nombor untuk butiran.";
+  $("cap-t").textContent = it ? (it.n ? it.n + ". " : "") + it.t : "Nothing selected";
+  $("cap-s").textContent = it ? it.s : "Drag to move, pinch or scroll to zoom. Select a coloured line or a number for details.";
   $("cap-x").hidden = !it;
-  cap.style.setProperty("--cap", it ? `var(--c-${it.cat})` : "var(--line)");
+  cap.style.setProperty("--cap", it ? COAL.has(it.id) ? "var(--c-coal)" : `var(--c-${it.cat})` : "var(--line)");
   if (it && it.cat === "zon" && !lay.aras.checked) { lay.aras.checked = true; applyLayers(); }
   if (it && focus) focusOn(it);
   if (it) reveal(it);
@@ -859,27 +864,27 @@ function setPanel(open) {
   gridEl.classList.toggle("closed", !open);
   handle.textContent = open ? "›" : "‹";
   handle.setAttribute("aria-expanded", open);
-  handle.setAttribute("aria-label", open ? "Sorok panel kanan" : "Buka panel kanan");
+  handle.setAttribute("aria-label", open ? "Hide right panel" : "Open right panel");
 }
 handle.addEventListener("click", () => setPanel(gridEl.classList.contains("closed")));
 handle.addEventListener("pointerenter", e => { if (e.pointerType === "mouse" && gridEl.classList.contains("closed")) setPanel(true); });
 
 /* ---------- guided tour ---------- */
 const TOUR = [
-  { t: "Masalah hari ini", ids: ["stock", "orifice"], work: 1, s: "Stok arang terdedah kepada hujan. Air hujan membawa habuk arang ke dalam longkang dan ke arah Sungai Chuping. Workshop pula banjir kilat: tanahnya rendah, tiada longkang keluar, dan orifice kecil dekat safety office menahan air." },
-  { t: "Kumpul arang di satu tempat", ids: ["store1", "store2", "pcw", "exwall"], s: "Dua petak hijau ialah tapak stor arang yang baharu. Tembok konkrit setinggi sekurang-kurangnya 2.4 m dipasang supaya arang boleh ditimbun tinggi tanpa melimpah keluar. Bumbung stor ditanda sebagai kerja pihak lain." },
-  { t: "Kepung dengan longkang", ids: ["cutoff", "scupper", "feed", "links", "plug", "exdrainW", "exdrainE"], s: "Longkang konkrit 600 mm mengelilingi stor. Stor arang sedia ada dan coal feeding area juga dapat longkang baharu. Semua air kotor dihantar ke utara, dan laluan lama ke Ketapang ditutup." },
-  { t: "Mendapkan habuk dalam kolam 1", ids: ["pond", "baffleA", "baffleB", "culvert", "dry"], s: "Air kotor masuk ke kolam enapan, satu saluran konkrit sepanjang 185 m. Air bergerak perlahan di dalamnya, jadi habuk jatuh ke dasar. Enapan dikorek dan dikeringkan di tapak pengering. Rajah “Macam mana kolam enapan berfungsi” di panel ini menunjukkan caranya." },
-  { t: "Bawa air keluar ke timur", ids: ["outlet", "orifice"], s: "Air yang sudah mendap dibawa oleh longkang baharu ±590 m, ikut jalan konkrit, ke longkang utama di belakang safety office. Di situ dinding orifice yang menyekat dipecahkan supaya air mengalir penuh." },
-  { t: "Lori keluar tanpa bawa habuk", ids: ["road", "wash", "turn", "toilet"], s: "Jalan konkrit selebar 8 m dibina untuk lori ke stor. Sebelum keluar, lori lalu di pencuci tayar automatik supaya habuk tak dibawa ke jalan lain. Di hujung jalan ada tempat lori berpusing dan tandas." },
-  { t: "Selesaikan banjir workshop", ids: ["transfer", "deslA", "deslB", "deslC", "gravA", "gravB", "checkdam"], s: "Longkang baharu dipasang di tiga sisi workshop dan masuk ke longkang konkrit besar. Longkang sedia ada pula dikuras, penapis kerikil diservis atau diganti, dan check dam dipasang untuk menahan serbuk arang." },
-  { t: "Kolam kedua di Gate A", ids: ["pond2"], s: "Satu lagi kolam enapan yang lebih kecil dibina dekat weighbridge untuk merawat air dari coal mill sebelum masuk ke longkang utama." }
+  { t: "The problem today", ids: ["stock", "orifice"], work: 1, s: "The coal stockpile is exposed to rain. Rainwater carries coal dust into the drains and towards Sungai Chuping. The workshop also gets flash floods: its ground is low, it has no outlet drain, and a small orifice near the safety office holds the water back." },
+  { t: "Gather the coal in one place", ids: ["store1", "store2", "pcw", "exwall"], s: "The two green areas are the new coal storage sites. Concrete walls at least 2.4 m high are installed so the coal can be piled high without spilling out. The storage roof is marked as work by others." },
+  { t: "Surround it with drains", ids: ["cutoff", "scupper", "feed", "links", "plug", "exdrainW", "exdrainE"], s: "A 600 mm concrete drain runs around the storage. The existing coal storage and coal feeding area also get new drains. All the dirty water is sent north, and the old route to Ketapang is closed." },
+  { t: "Settle the dust in pond 1", ids: ["pond", "baffleA", "baffleB", "culvert", "dry"], s: "Dirty water enters the sedimentation pond, a concrete channel 185 m long. The water moves slowly inside, so the dust falls to the bottom. The sediment is dug out and dried on the drying beds. The diagram “How the sedimentation pond works” in this panel shows how." },
+  { t: "Carry the water out to the east", ids: ["outlet", "orifice"], s: "The settled water is carried by a new drain, ±590 m long, along the concrete road to the main drain behind the safety office. There, the orifice wall blocking the way is broken out so the water can flow full." },
+  { t: "Lorries leave without carrying dust", ids: ["road", "wash", "turn", "toilet"], s: "An 8 m wide concrete road is built for lorries going to the storage. Before leaving, lorries pass through an automatic wheel wash so dust is not carried onto other roads. At the end of the road there is a lorry turning area and a toilet." },
+  { t: "Solve the workshop flooding", ids: ["transfer", "deslA", "deslB", "deslC", "gravA", "gravB", "checkdam"], s: "New drains are installed on three sides of the workshop and run into the large concrete drain. The existing drains are desludged, the gravel filters are serviced or replaced, and check dams are installed to hold back coal powder." },
+  { t: "A second pond at Gate A", ids: ["pond2"], s: "Another, smaller sedimentation pond is built near the weighbridge to treat water from the coal mill before it enters the main drain." }
 ];
 let ti = -1;
 TOUR.forEach((st, i) => {
   const b = document.createElement("button");
   b.type = "button"; b.textContent = i + 1; b.title = st.t;
-  b.setAttribute("aria-label", `Langkah ${i + 1}: ${st.t}`);
+  b.setAttribute("aria-label", `Step ${i + 1}: ${st.t}`);
   b.addEventListener("click", () => tourGo(i));
   $("tour-steps").appendChild(b);
 });
@@ -901,8 +906,8 @@ function tourGo(i) {
   ti = Math.max(0, Math.min(TOUR.length - 1, i));
   const st = TOUR[ti];
   $("tour-prev").disabled = ti === 0;
-  $("tour-next").textContent = ti === TOUR.length - 1 ? "Ulang dari mula" : "Seterusnya";
-  $("tour-step").textContent = `Langkah ${ti + 1} daripada ${TOUR.length}`;
+  $("tour-next").textContent = ti === TOUR.length - 1 ? "Start again" : "Next";
+  $("tour-step").textContent = `Step ${ti + 1} of ${TOUR.length}`;
   $("tour-t").textContent = st.t; $("tour-s").textContent = st.s;
   [...$("tour-steps").children].forEach((b, i) => { b.classList.toggle("on", i === ti); b.setAttribute("aria-pressed", i === ti); });
   preset(true, true, false, false);
@@ -958,8 +963,8 @@ fetch("plan-data.json").then(r => { if (!r.ok) throw new Error(r.status); return
   const zs = D.zones.slice().sort((a, b) => a.med - b.med).map(z => {
     const m = ZONES[z.id], col = bandColor(z.med);
     return Object.assign({ id: z.id, cat: "zon", kind: "zone", lvl: z.med.toFixed(1), col,
-      d: [["Median", z.med.toFixed(2) + " m"], ["Kebanyakan titik", z.p10.toFixed(1) + "–" + z.p90.toFixed(1) + " m"], ["Terendah / tertinggi", z.min.toFixed(2) + " / " + z.max.toFixed(2) + " m"], ["Titik ukur dalam zon", String(z.n)]],
-      src: "pelan ukur 03, 04/17" }, m);
+      d: [["Median", z.med.toFixed(2) + " m"], ["Most points", z.p10.toFixed(1) + "–" + z.p90.toFixed(1) + " m"], ["Lowest / highest", z.min.toFixed(2) + " / " + z.max.toFixed(2) + " m"], ["Survey points in zone", String(z.n)]],
+      src: "survey plan 03, 04/17" }, m);
   });
   ITEMS.unshift(...zs);
   buildList();
@@ -972,10 +977,10 @@ fetch("plan-data.json").then(r => { if (!r.ok) throw new Error(r.status); return
   ["L-base", "L-survey", "L-prop", "L-aras"].forEach(i => { $(i).width = D.w; $(i).height = D.h; });
   svg.setAttribute("viewBox", `0 0 ${D.w} ${D.h}`); svg.setAttribute("width", D.w); svg.setAttribute("height", D.h);
   const order = ITEMS.filter(i => D.shapes[i.id]).sort((a, b) => (/area/.test(b.kind) ? 1 : 0) - (/area/.test(a.kind) ? 1 : 0));
-  svg.innerHTML = order.map(it => `<g class="it cat-${it.cat} ${it.kind || "line"}" data-id="${it.id}"><path class="halo" d="${D.shapes[it.id]}"/><path class="vis" d="${D.shapes[it.id]}"/><path class="hit" d="${D.shapes[it.id]}"/></g>`).join("")
-    + `<defs><marker id="fa" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0b3f86"/></marker><marker id="fb" viewBox="0 0 10 10" refX="4" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#165caa"/></marker></defs><g class="flow">`
+  svg.innerHTML = order.map(it => `<g class="it ${cls(it)} ${it.kind || "line"}" data-id="${it.id}"><path class="halo" d="${D.shapes[it.id]}"/><path class="vis" d="${D.shapes[it.id]}"/><path class="hit" d="${D.shapes[it.id]}"/></g>`).join("")
+    + `<defs><marker id="fa" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0b3f86"/></marker><marker id="fk" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0 0L10 5L0 10z" fill="#000"/></marker><marker id="fb" viewBox="0 0 10 10" refX="4" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#596066"/></marker></defs><g class="flow">`
     + (D.exflow || []).map(([x, y, dx, dy]) => { const d = `M${(x - dx * 34).toFixed(0)} ${(y - dy * 34).toFixed(0)}L${(x + dx * 28).toFixed(0)} ${(y + dy * 28).toFixed(0)}`; return `<path class="xh" d="${d}"/><path class="xv" d="${d}" marker-end="url(#fb)"/>`; }).join("")
-    + (D.newflow || []).map(([x, y, dx, dy]) => { const f = `M${(x - dx * 34).toFixed(0)} ${(y - dy * 34).toFixed(0)}L${(x + dx * 28).toFixed(0)} ${(y + dy * 28).toFixed(0)}`; return `<path class="fh" d="${f}"/><path class="fv" d="${f}" marker-end="url(#fa)"/>`; }).join("") + `</g>`;
+    + (D.newflow || []).map(([x, y, dx, dy], i) => { const f = `M${(x - dx * 34).toFixed(0)} ${(y - dy * 34).toFixed(0)}L${(x + dx * 28).toFixed(0)} ${(y + dy * 28).toFixed(0)}`; return `<path class="fh" d="${f}"/><path class="fv${D.dirty[i] ? " coal" : ""}" d="${f}" marker-end="url(#${D.dirty[i] ? "fk" : "fa"})"/>`; }).join("") + `</g>`;
   svg.style.pointerEvents = "none";
   LABELS.forEach(l => {
     const e = document.createElement("div"); e.className = "lbl" + (l.w ? " w" : ""); e.textContent = l.t; e.hidden = true;
@@ -985,7 +990,7 @@ fetch("plan-data.json").then(r => { if (!r.ok) throw new Error(r.status); return
   svg.querySelectorAll(".it:not(.zone)").forEach(g => g.style.pointerEvents = "auto");
   ITEMS.forEach(it => {
     if (!D.anchors[it.id]) return;
-    const b = document.createElement("button"); b.type = "button"; b.className = `pin cat-${it.cat}` + (it.lvl ? " lvl" : "");
+    const b = document.createElement("button"); b.type = "button"; b.className = `pin ${cls(it)}` + (it.lvl ? " lvl" : "");
     if (it.cat === "zon") { b.className = "pin zchip"; b.style.background = it.col; b.style.color = inkOn(it.col); }
     if (SHORT[it.id]) b.innerHTML = `<span>${it.n}</span><span class="nm">${SHORT[it.id]}</span>`; else b.textContent = it.lvl || it.n;
     b.dataset.id = it.id; b.setAttribute("aria-label", it.t); b.hidden = true;
@@ -996,9 +1001,9 @@ fetch("plan-data.json").then(r => { if (!r.ok) throw new Error(r.status); return
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { Object.values(pins).forEach(p => { p._w = 0; }); placePins(); });
   const base = $("L-base");
   const done = () => { $("loading").hidden = true; };
-  if (base.complete && base.naturalWidth) done(); else { base.addEventListener("load", done); base.addEventListener("error", () => { $("loading").textContent = "Imej pelan gagal dimuatkan. Cuba muat semula halaman."; }); }
+  if (base.complete && base.naturalWidth) done(); else { base.addEventListener("load", done); base.addEventListener("error", () => { $("loading").textContent = "The plan image could not be loaded. Try reloading the page."; }); }
   new ResizeObserver(() => { kMin = Math.min(stage.clientWidth / D.w, stage.clientHeight / D.h) * 0.85; placePins(); }).observe(stage);
-}).catch(() => { $("loading").textContent = "Data pelan gagal dimuatkan. Cuba muat semula halaman."; });
+}).catch(() => { $("loading").textContent = "The plan data could not be loaded. Try reloading the page."; });
 </script>
 </body>
 </html>

@@ -1,45 +1,40 @@
-# Pelan atas: aras tanah dan kerja cadangan CNR
+# CNR proposal: 2D plan and 3D model
 
-Halaman interaktif (satu fail HTML) untuk membaca laporan topografi dan saliran CNR bagi plant CIMA Bukit Keteri, Perlis.
+Interactive pages for reading CNR's topography and drainage report for the CIMA Bukit Keteri plant, Perlis.
 
-Buka `index.html` melalui pelayan web (GitHub Pages atau `python3 -m http.server`). Ia tidak berfungsi jika dibuka terus sebagai fail, kerana halaman memuatkan `plan-data.json` dan imej di sebelahnya.
+- 2D plan: https://azimcimaperlis.github.io/CNR/
+- 3D model: https://azimcimaperlis.github.io/CNR/3d/
 
-## Apa yang ada
+To run locally, serve the folder (`python3 -m http.server`). Opening `index.html` directly as a file does not work, because the page loads `plan-data.json` and the images beside it.
 
-- Pelan asas ringkas (`base-clean.webp`) yang dilukis semula daripada vektor pelan ukur: bangunan berisi rata, longkang dan kolam sedia ada, sungai, tanpa angka aras. Pelan ukur asal (`base.webp`) masih boleh dihidupkan.
-- Nama tempat, anak panah arah aliran air dan petunjuk warna pada pelan.
-- Ringkasan bahasa mudah (masalah, cadangan, kos) dan lawatan berpandu 8 langkah yang menyerlahkan setiap bahagian cadangan pada pelan.
-- Rajah cara kolam enapan berfungsi dan senarai istilah.
-- Pelan ukur sedia ada (helaian 03 dan 04/17) sebagai dasar.
-- Peta warna aras tanah, dibina daripada 1,469 aras tanah yang dibaca dari pelan ukur. Tekan mana-mana tempat untuk baca aras.
-- 14 zon bernama, disusun dari rendah ke tinggi.
-- Kerja cadangan CNR versi 09.12.2026 (helaian 05 hingga 10/17) sebagai lapisan yang boleh ditindih dan dipilih: dua kolam enapan, cut-off drain, longkang keluar, jalan konkrit, transfer drain dan lain-lain.
-- Senarai perubahan berbanding versi 14.10.2026.
-- Senarai soalan untuk CNR yang timbul semasa lukisan ditindih.
+## What is shown
 
-## Fail
+- A simplified base plan redrawn from the survey, with buildings, existing drains, ponds and the river. The original survey can be switched on.
+- CNR's proposed works, version 09.12.2026 (sheets 05 to 10/17), as a selectable layer: two sedimentation ponds, cut-off drain, discharge drain, concrete road, transfer drain and others.
+- A ground level map built from 1,469 levels read from the survey, with 14 named zones from low to high.
+- A plain-language summary, an 8-step guided tour, a glossary, changes since version 14.10.2026 and questions for CNR.
+- Optional satellite imagery, loaded live from Esri World Imagery. No satellite image is stored in this repo.
 
-- `index.html`: halaman.
-- `plan-data.json`: garisan kerja cadangan, petak zon dan statistik zon.
-- `base.webp`, `prop.webp`: pelan ukur dan lukisan cadangan, dicantum daripada dua helaian A1.
-- `aras.png`: peta warna aras. `aras-grid.png`: grid aras 1 m untuk bacaan di bawah kursor.
-- `data/aras-titik-ukur.json`: semua aras yang dibaca (z, E, N; `il` = invert longkang).
-- `data/sempadan-lot.json`, `data/zon.json`: sempadan lot dan zon.
-- `tools/*-v2.py`: skrip untuk versi 09.12.2026 (geometri daripada DWG).
-- `tools/`: skrip kerja yang menghasilkan fail di atas daripada PDF laporan. Skrip ini tidak dikemas dan bergantung pada fail perantaraan yang tidak disimpan di sini.
+## Drain colours
 
-## Had
+Black: new drain carrying coal water. Blue: new drain carrying rain or settled water. Grey: existing drain.
 
-- Label grid Utara pada helaian utara dan selatan CNR berbeza 50 m. Halaman ini menyambung helaian mengikut bangunan yang bersambung, dan menggunakan label helaian selatan.
-- Antara dua titik ukur, aras dianggar secara garis lurus. Dalam bangunan tiada titik ukur.
-- Zon dan titik bernombor ditanda dengan tangan. Kedudukan orifice mengikut teks report, kerana ia tidak ditanda pada lukisan.
-- Cut-off drain dan longkang keluar yang selari dilukis renggang sedikit supaya kedua-duanya nampak.
-- Ini ringkasan untuk rujukan, bukan lukisan pembinaan.
+## Files
 
-Sumber: laporan akhir CNR/NCSI/3392/2026/001 dan lukisan CNR/CIMA/3392/01–17/17 (09.12.2026). Ukur oleh Prismatic Survey.
+- `index.html`: 2D page. `3d/index.html`: 3D page, with its data embedded. It falls back to a CPU renderer when WebGL is not available.
+- `plan-data.json`: lines of the proposed works, zones and flow arrows.
+- `base-clean.webp`, `base.webp`, `prop.webp`: simplified plan, original survey and CNR's drawing.
+- `aras.png`, `aras-grid.png`: ground level colour map and 1 m level grid.
+- `data/`: survey levels (z, E, N; `il` = drain invert), lot boundary and zones.
+- `tools/`: working scripts. They depend on intermediate files that are not stored here.
 
-## Model 3D
+## Limits
 
-`3d/` ialah model 3D ikut kedudukan lukisan 09.12.2026 dan aras tanah ukur. Tinggi bangunan sedia ada, tangki dan tandas anggaran sahaja. Dibina dengan `tools/viewer3d-data.py` dan `tools/viewer3d-page.html`.
+- CNR's Northing labels differ by 50 m between the north and south sheets. The sheets are joined by matching buildings, using the south sheet's labels.
+- Levels between survey points are estimated in a straight line. There are no survey points inside buildings.
+- Zones and numbered points were placed by hand. The orifice position follows the report text, because it is not marked on the drawings.
+- Heights of existing buildings, the old wall, the tank and the toilet in the 3D model are estimates.
+- The two existing coal stores in the north are shown half see-through after completion, because CNR does not say whether they are kept.
+- This is a summary for reference, not a construction drawing.
 
-Butang Satelit memuatkan imej Esri World Imagery terus dari pelayan Esri. Tiada imej satelit disimpan dalam repo ini.
+Source: CNR final report CNR/NCSI/3392/2026/001 and drawings CNR/CIMA/3392/01–17/17 (09.12.2026). Survey by Prismatic Survey.
