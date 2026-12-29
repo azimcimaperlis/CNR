@@ -1,0 +1,5 @@
+const{chromium}=require('playwright');const jobs=process.argv[2].split(',').map(Number);(async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist']});
+const p=await b.newPage({viewport:{width:1400,height:860}});await p.addInitScript(()=>{window.__q=[];window.requestAnimationFrame=f=>{__q.push(f);return 1};window.__step=()=>{const q=__q;__q=[];q.forEach(f=>f(0))}});
+await p.goto('http://localhost:8792/');await p.waitForFunction('window.V3',null,{timeout:40000});await p.addStyleTag({content:'.view,.key{display:none!important}.stage{border:0!important;border-radius:0!important}'});await p.evaluate(()=>{document.getElementById('b-flow').click();__step()});
+const c=await p.evaluate(()=>{const r=document.getElementById('stage').getBoundingClientRect();return{x:r.x,y:r.y,width:r.width,height:r.height}});const t=Date.now();
+for(const i of jobs)for(let k=0;k<24;k++){await p.evaluate(([i,k])=>{V3.spin(i,k*Math.PI/12);__step()},[i,k]);await p.screenshot({clip:c,path:`sp_${i}_${k}.jpg`,type:'jpeg',quality:92})}console.log(jobs,Date.now()-t,'ms');await b.close()})()

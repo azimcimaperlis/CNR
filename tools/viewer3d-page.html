@@ -27,7 +27,7 @@ h1{font:700 clamp(1.3rem,2.4vw,1.7rem)/1.15 var(--fd);margin:0;text-wrap:balance
 .view{position:absolute;left:10px;top:10px;display:flex;flex-wrap:wrap;gap:6px;max-width:calc(100% - 20px)}
 .key{position:absolute;left:10px;bottom:10px;background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:7px 10px;font-size:12px;line-height:1.55;pointer-events:none}
 .key i{display:inline-block;width:14px;height:8px;border-radius:2px;margin-right:6px}
-.cr{position:absolute;right:8px;bottom:6px;font-size:11px;background:rgba(255,255,255,.85);color:#1d2422;padding:1px 6px;border-radius:3px;pointer-events:none}.status{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:16px;font:13px var(--fm);color:var(--muted)}
+.tip{position:absolute;right:10px;bottom:10px;display:flex;gap:6px;align-items:center;font-size:13px}.tip span{background:var(--surface);padding:3px 8px;border-radius:4px}.cr{position:absolute;right:8px;bottom:6px;font-size:11px;background:rgba(255,255,255,.85);color:#1d2422;padding:1px 6px;border-radius:3px;pointer-events:none}.status{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:16px;font:13px var(--fm);color:var(--muted)}
 .btn{font:500 13px/1.2 var(--fb);min-height:36px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:7px 11px;cursor:pointer}
 .btn:hover{border-color:var(--ink)}.btn[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
 .btn.go{background:var(--bina);border-color:var(--bina);color:#fff}.btn:disabled{opacity:.45;cursor:default}
@@ -60,13 +60,14 @@ ol.q{margin:8px 0 0;padding-left:20px;font-size:14px;display:grid;gap:8px}a{colo
 <div class="stage" id="stage"><div id="pins"></div>
 <div class="view" id="views"></div>
 <div class="key"><div><i style="background:var(--bina)"></i>Binaan baharu</div><div><i style="background:var(--air)"></i>Longkang baharu</div><div><i style="background:var(--ubah)"></i>Baiki atau kuras</div><div><i style="background:#6fae86"></i>Tapak stor arang</div><div><i style="background:#2c3230;width:8px;border-radius:50%;margin:0 9px 0 3px"></i>Air kotor (arang)</div><div><i style="background:#27a5ee;width:8px;border-radius:50%;margin:0 9px 0 3px"></i>Air biasa atau selepas kolam</div></div>
+<div class="tip" id="tip" hidden><button class="btn" id="sl" aria-label="Pusing ke kiri">⟲</button><span>Seret untuk pusing</span><button class="btn" id="sr" aria-label="Pusing ke kanan">⟳</button><button class="btn" id="so" aria-label="Zum keluar">−</button><button class="btn" id="si" aria-label="Zum masuk">+</button></div>
 <div class="cr" id="cr" hidden>Imej satelit: Esri, Maxar, Earthstar Geographics</div>
 <div class="status" id="status">Memuatkan model 3D…</div></div>
 <div class="bar">
 <div class="grp"><button class="btn" id="b-now" aria-pressed="false">Hari ini</button><button class="btn" id="b-new" aria-pressed="true">Selepas siap</button></div>
 <div class="grp"><button class="btn" id="b-sat" aria-pressed="false">Satelit</button><button class="btn" id="b-aras" aria-pressed="false">Warna aras tanah</button><button class="btn" id="b-xray" aria-pressed="false">Tanah lutsinar</button><button class="btn" id="b-lab" aria-pressed="true">Label</button><button class="btn" id="b-flow" aria-pressed="true">Air bergerak</button></div>
 <div class="grp"><span>Tinggi</span><button class="btn ve" data-v="1" aria-pressed="false">Sebenar</button><button class="btn ve" data-v="4" aria-pressed="true">4×</button><button class="btn ve" data-v="8" aria-pressed="false">8×</button></div></div>
-<p class="note flag" id="fb" hidden style="color:var(--ink)"><b>Pelayar ini tidak dapat buka 3D, jadi gambar dipaparkan.</b> Untuk 3D yang boleh dipusing: Chrome atau Edge, buka Settings, System, hidupkan “Use graphics acceleration when available”, kemudian Relaunch. Boleh juga buka pautan ini di telefon.<br><span id="why" style="font-family:var(--fm);font-size:11.5px"></span></p>
+<p class="note flag" id="fb" hidden style="color:var(--ink)"><b>Chrome menolak enjin 3D untuk halaman ini, jadi model dipaparkan sebagai gambar yang boleh dipusing.</b> Semua butang masih berfungsi. Untuk cuba 3D penuh, taip chrome://restart di bar alamat, kemudian buka semula halaman.<br><span id="why" style="font-family:var(--fm);font-size:11.5px"></span></p>
 <p class="note">Kedudukan ikut lukisan CNR, aras tanah ikut 1,469 titik ukur. Tinggi dibesarkan supaya beza aras yang kecil nampak. Tinggi bangunan sedia ada, tangki dan tandas cuma anggaran. Longkang dilukis lebih lebar daripada 600 mm supaya kelihatan.</p>
 </div>
 <div class="panel">
@@ -101,9 +102,10 @@ const x=cv.getContext("2d"),X=lo(0),Y=lo(1),k=a*d-b*c,m=[d/k,-b/k,-c/k,a/k],ox=X
 const J=[];for(let i=X;i<=hi(0);i++)for(let j=Y;j<=hi(1);j++)J.push([i,j]);let bad=0;
 await Promise.all(J.map(([i,j])=>new Promise(r=>{const g=new Image();g.crossOrigin="anonymous";g.onload=()=>{x.drawImage(g,i-X,j-Y,1.004,1.004);r()};g.onerror=()=>{bad++;r()};g.src=`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${j}/${i}`})));
 if(bad>J.length/2)throw Error("sat");return bad}
-let STEP="mula";const VER="v4";
+let STEP="mula";const VER="v5";
 const pic=u=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{const c=document.createElement("canvas");c.width=i.naturalWidth;c.height=i.naturalHeight;c.getContext("2d").drawImage(i,0,0);ok(c)};i.onerror=()=>no(Error("imej"));i.src=u});
-const why=e=>{console.error(e);$("why").textContent=`Kod ${VER} · ${STEP} · ${String(e&&e.message||e).split("\n")[0].slice(0,140)}`};
+const probe=()=>{const o=[];for(const t of["webgl2","webgl"]){const c=document.createElement("canvas");let m="";c.addEventListener("webglcontextcreationerror",e=>m=e.statusMessage||"tiada sebab");let x=null;try{x=c.getContext(t)}catch(e){m=e.message}o.push(t+": "+(x?"boleh":"ditolak, "+m));if(x){const l=x.getExtension("WEBGL_lose_context");l&&l.loseContext()}}return" · "+o.join(" · ")};
+const why=e=>{console.error(e);$("why").textContent=`Kod ${VER} · ${STEP} · ${String(e&&e.message||e).split("\n")[0].slice(0,140)}${probe()}`};
 /* same start-up as the house model: everything inside this page, opaque canvas, plain canvas textures */
 const engine=()=>{let e;for(const o of[{antialias:true},{antialias:false},{antialias:false,powerPreference:"low-power",precision:"mediump"}]){try{return new THREE.WebGLRenderer(o)}catch(x){e=x}}throw e};
 (async()=>{let rd;try{STEP="data";M=JSON.parse($("d-model").textContent);STEP="imej";const base=await pic("/*BASE*/"),aras=await pic("/*ARAS*/");STEP="enjin 3D";rd=engine();STEP="bina model";build(base,aras,rd);STEP="siap";$("status").hidden=true}
@@ -113,9 +115,17 @@ function list(on){for(const c in CN){const h=document.createElement("div");h.cla
 function still(){
 $("pins").hidden=true;$("status").hidden=true;$("fb").hidden=false;document.querySelector(".key").classList.add("st");$("b-now").closest(".bar").hidden=true;$("low").hidden=true;$("low-t").textContent="Pilih satu aras. Tanah yang lebih rendah daripada aras itu jadi merah.";
 const im=new Image();im.className="still";stage.prepend(im);
-const show=(f,t,b)=>{im.src="img/"+f+".webp";im.alt="Gambar model 3D: "+t;document.querySelectorAll("#views .btn,.lo,#steps .btn").forEach(x=>press(x,x===b))};
-const vs=["Kawasan kerja","Seluruh plant","Stor dan kolam 1","Workshop","Gate A","Hari ini"].map((t,i)=>{const b=document.createElement("button");b.className="btn";b.textContent=t;b.onclick=()=>show(i<5?"v"+i:"t0",t,b);$("views").appendChild(b);return b});
-document.querySelectorAll(".lo").forEach(b=>b.onclick=()=>{const l=+b.dataset.l,o=l>13.81;$("low-v").textContent=o?"Bawah "+l.toFixed(1)+" m":"Tutup";o?show("l"+l*10,"tanah bawah "+l+" m",b):show("v1","seluruh plant",vs[1]);if(innerWidth<=980)stage.scrollIntoView({behavior:"smooth",block:"nearest"})});
+const N=24;let sp=-1,fr=0,z=1,dx=null,f0=0;const mark=b=>document.querySelectorAll("#views .btn,.lo,#steps .btn").forEach(x=>press(x,x===b)),tip=$("tip"),cur=()=>im.style.cursor=sp<0?"default":"grab";
+const zoom=(v,e)=>{z=Math.max(1,Math.min(4,v));if(e){const q=stage.getBoundingClientRect();if(z<=1.01||!im.style.transformOrigin||z===v&&e.first)im.style.transformOrigin="50% 50%";if(e.clientX!==undefined&&z<1.35)im.style.transformOrigin=`${(e.clientX-q.left)/q.width*100}% ${(e.clientY-q.top)/q.height*100}%`}im.style.transform=z>1?`scale(${z})`:""};
+const show=(f,t,b)=>{sp=-1;tip.hidden=true;zoom(1);im.src="img/"+f+".webp";im.alt="Gambar model 3D: "+t;mark(b);cur()};
+const cache={},turn=k=>{fr=((k%N)+N)%N;im.src=cache[sp]?cache[sp][fr].src:`img/s${sp}_${fr}.webp`};
+const spin=(i,t,b)=>{sp=i;zoom(1);mark(b);im.alt="Model 3D boleh dipusing: "+t;tip.hidden=false;cur();if(!cache[i])cache[i]=Array.from({length:N},(_,k)=>{const g=new Image();g.src=`img/s${i}_${k}.webp`;return g});turn(0)};
+im.draggable=false;stage.addEventListener("pointerdown",e=>{if(sp<0||e.target.closest("button"))return;dx=e.clientX;f0=fr;stage.setPointerCapture(e.pointerId);e.preventDefault()});
+stage.addEventListener("pointermove",e=>{if(dx!==null&&sp>=0)turn(f0-Math.round((e.clientX-dx)/16))});["pointerup","pointercancel"].forEach(n=>stage.addEventListener(n,()=>dx=null));
+stage.addEventListener("wheel",e=>{e.preventDefault();zoom(z*(e.deltaY<0?1.15:1/1.15),e)},{passive:false});
+$("sl").onclick=()=>turn(fr+1);$("sr").onclick=()=>turn(fr-1);$("si").onclick=()=>zoom(z*1.4);$("so").onclick=()=>zoom(z/1.4);
+const vs=["Kawasan kerja","Seluruh plant","Stor dan kolam 1","Workshop","Gate A","Hari ini"].map((t,i)=>{const b=document.createElement("button");b.className="btn";b.textContent=t;b.onclick=()=>i<5?spin(i,t,b):show("t0",t,b);$("views").appendChild(b);return b});
+document.querySelectorAll(".lo").forEach(b=>b.onclick=()=>{const l=+b.dataset.l,o=l>13.81;$("low-v").textContent=o?"Bawah "+l.toFixed(1)+" m":"Tutup";o?show("l"+l*10,"tanah bawah "+l+" m",b):spin(1,"seluruh plant",vs[1]);if(innerWidth<=980)stage.scrollIntoView({behavior:"smooth",block:"nearest"})});
 const steps=$("steps"),tour=i=>{ti=i;const s=TX.TOUR[i];$("t-n").textContent=`Langkah ${i+1} daripada 8`;$("t-t").textContent=s.t;$("t-s").textContent=s.s.replace(/ Rajah “.*?caranya\./,"");$("t-p").disabled=!i;$("t-x").textContent=i===7?"Ulang":"Seterusnya";show("t"+i,s.t,steps.children[i])};
 TX.TOUR.forEach((s,i)=>{const b=document.createElement("button");b.className="btn";b.textContent=i+1;b.setAttribute("aria-label",`Langkah ${i+1}: ${s.t}`);b.onclick=()=>tour(i);steps.appendChild(b)});
 $("t-x").onclick=()=>tour(ti===7?0:ti+1);$("t-p").onclick=()=>tour(ti-1);$("t-s").textContent="Tekan Mula. Setiap langkah tunjuk gambar bahagian itu dan terangkan fungsinya.";
@@ -221,6 +231,6 @@ document.querySelectorAll(".ve").forEach(b=>b.onclick=()=>setVE(+b.dataset.v));$
 const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;rd.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};new ResizeObserver(size).observe(stage);size();
 setVE(4);setMode("new");go(...V[0].slice(1),true);
 (function loop(t){if(fly){let u=Math.min(1,(performance.now()-fly.t0)/1100);const e=u*u*(3-2*u);cam.position.lerpVectors(fly.a,fly.b,e);ct.target.lerpVectors(fly.c,fly.d,e);if(u===1)fly=null}ct.update();water((t||0)/1000);rd.render(sc,cam);place();requestAnimationFrame(loop)})();
-window.V3={view:i=>go(...V[i].slice(1)),tour,low,setMode,pick,xray,setVE};
+window.V3={spin:(i,a)=>go(V[i][1],V[i][2],V[i][3],V[i][4]+a,V[i][5],1),view:i=>go(...V[i].slice(1)),tour,low,setMode,pick,xray,setVE};
 }
 </script></body></html>
