@@ -696,7 +696,7 @@ document.querySelectorAll(".panel > section").forEach((sec, i) => {
   btn.innerHTML = `<span><span class="eyebrow">${eb.textContent}</span><span class="sec-t">${h.textContent}</span></span><span class="chev"></span>`;
   eb.remove(); h.textContent = ""; h.className = "sec-h"; h.appendChild(btn); sec.appendChild(body);
   sec._btn = btn; sec._body = body;
-  setOpen(btn, body, i < 2);
+  setOpen(btn, body, false);
   btn.addEventListener("click", () => setOpen(btn, body, body.hidden));
 });
 function buildList() {
@@ -1038,7 +1038,7 @@ $("b-init").addEventListener("click", () => {
   ITEMS.forEach(it => { vis[it.id] = true; });
   if (!$("L-sat").hidden) $("v-sat").click();
   select(null); applyLayers(); applyVis(); setPanel(true);
-  document.querySelectorAll(".panel > section").forEach((s, i) => { if (s._btn) setOpen(s._btn, s._body, i < 2); });
+  document.querySelectorAll(".panel > section").forEach((s, i) => { if (s._btn) setOpen(s._btn, s._body, false); });
   Object.values(groups).forEach(g => setOpen(g.querySelector(".gt"), g.querySelector(".gb"), false));
   document.querySelector(".panel").scrollTop = 0; fitWork(); scrollTo({ top: 0, behavior: "smooth" });
 });
