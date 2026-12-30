@@ -97,7 +97,7 @@ ol.q{margin:8px 0 0;padding-left:20px;font-size:14px;display:grid;gap:8px}a{colo
 <details class="sec"><summary>What else CNR says</summary>/*ALSO*/</details>
 <details class="sec"><summary>Four main questions for CNR</summary><ol class="q">
 <li><b>Is the 600 mm drain deep enough?</b> CNR's calculation uses a drain 2.32 m deep at the coal storage. The BQ prices one only 0.6 m deep, which by the same formula carries about 18 m³ a minute against a peak flow of 78.</li>
-<li><b>Is the Gate A pond big enough?</b> The report says 90 m³; CNR's calculation needs 229 m³. This model follows the shape as drawn, ±30 m × 8 m.</li>
+<li><b>Is pond 2 (coal mill) big enough?</b> The report says 90 m³; CNR's calculation needs 229 m³. This model follows the shape as drawn, ±30 m × 8 m.</li>
 <li><b>Will water spill at the coal feeding area first?</b> The weir of pond 1 is at 16.40 m, but the ground there is about 15.6–16.2 m. Press “16.4 m, weir level” above to see the area.</li>
 <li><b>How deep is pond 1?</b> Report 3.75 m, calculation 2.5 m, drawing 1.9 m up to the weir. This model follows the drawing: floor at 14.50 m.</li></ol>
 <p class="small">The full list is on the <a href="https://azimcimaperlis.github.io/CNR/" target="_blank" rel="noopener">interactive 2D plan</a>.</p></details>
@@ -252,7 +252,7 @@ const eye=(c,d,az,el)=>[new THREE.Vector3(c[0],c[1],c[2]),new THREE.Vector3(c[0]
 const go=(px,py,d,az=-.35,el=.75,now)=>{d*=Math.max(1,1.25/cam.aspect);const[t,p]=eye([px/P,(gz(px,py)-Z0)*VE,py/P],d,az,el);if(now){ct.target.copy(t);cam.position.copy(p);return}fly={t0:performance.now(),a:cam.position.clone(),b:p,c:ct.target.clone(),d:t}};
 const bounds=ids=>{let b=[1e9,1e9,-1e9,-1e9];const gr=a=>{b=[Math.min(b[0],a[0]),Math.min(b[1],a[1]),Math.max(b[2],a[0]),Math.max(b[3],a[1])]};ids.forEach(k=>{gr(M.anchors[k]);S(k).flat().forEach(gr)});return b};
 const focus=ids=>{const b=bounds(ids);go((b[0]+b[2])/2,(b[1]+b[3])/2,Math.max(75,Math.max(b[2]-b[0],(b[3]-b[1])*1.1)/P*1.45))};
-const V=[["Work area",1580,1120,640,-.25,.85],["Whole plant",1500,1950,1150,0,.95],["Storage and pond 1",1010,500,290,-.5,.65],["Workshop",1500,1680,210,-.3,.75],["Gate A",2360,1940,130,-.5,.6]];
+const V=[["Work area",1580,1120,640,-.25,.85],["Whole plant",1500,1950,1150,0,.95],["Storage and pond 1",1010,500,290,-.5,.65],["Workshop",1500,1680,210,-.3,.75],["Weighbridge",2360,1940,130,-.5,.6],["Gate A",2610,2215,110,-.5,.65]];
 V.forEach(a=>{const b=document.createElement("button");b.className="btn";b.textContent=a[0];b.onclick=()=>go(...a.slice(1));$("views").appendChild(b)});
 /* wheel zoom keeps the spot under the mouse still */
 ct.screenSpacePanning=false;let zl=0;const zp=new THREE.Vector3(),ray=new THREE.Raycaster(),md=new THREE.Vector2();

@@ -335,7 +335,7 @@ footer { font-size: 12.5px; color: var(--muted); }
           </div>
           <div class="intro-card">
             <div class="eyebrow">What CNR proposes</div>
-            <p>Gather all the coal in one walled area in the north of the plant and surround it with drains. Send the dirty water to one long pond so the dust settles, then carry the water to the main drain at the safety office. Open up the blocked culvert there, and build workshop drains, a lorry wheel wash and a second, smaller pond at Gate A.</p>
+            <p>Gather all the coal in one walled area in the north of the plant and surround it with drains. Send the dirty water to one long pond so the dust settles, then carry the water to the main drain at the safety office. Open up the blocked culvert there, and build workshop drains, a lorry wheel wash and a second, smaller pond beside the weighbridge.</p>
           </div>
           <div class="intro-card">
             <div class="eyebrow">Cost and duration</div>
@@ -351,7 +351,7 @@ footer { font-size: 12.5px; color: var(--muted); }
         <ul class="sum">
           <li><b>The drain beside the KTM railway is dropped.</b> Water from the pond now goes east, along the concrete road, to the drain behind the safety office.</li>
           <li><b>The orifice near the safety office is opened up.</b> The wall blocking it is broken out so the box culvert can flow full.</li>
-          <li><b>A second sedimentation pond at Gate A</b>, for water from the coal mill and weighbridge.</li>
+          <li><b>A second sedimentation pond beside the weighbridge</b>, for water from the coal mill.</li>
           <li><b>New drains at the existing coal storage and coal feeding area.</b> Their water is sent to the pond in the north. The old route to Ketapang is closed.</li>
           <li><b>Other additions:</b> drying beds for the sediment, piling, a water tank and a pump house. The wheel wash is now priced in the BQ (RM80k).</li>
           <li><b>The cost rises by RM193k</b>, from RM2.09 million to RM2.28 million.</li>
@@ -482,7 +482,8 @@ footer { font-size: 12.5px; color: var(--muted); }
           <li><b>Soil strength is not confirmed yet.</b> The report uses 100 kN/m² “pending final soil investigation report”. <span class="why">Why it matters: weaker soil means more piling and a higher cost.</span></li>
           <li><b>Some works have no price.</b> No BQ item was found for the drying beds, the gravel filters, repairing the old south wall, or carting away the rejected coal. <span class="why">Why it matters: ask CNR whether another item covers them.</span></li>
           <li><b>Water may spill at the coal feeding area before it reaches the pond weir.</b> The weir of pond 1 is at 16.40 m. The ground beside the new coal feeding drain is about 15.6–16.2 m, and that drain connects directly to the pond. <span class="why">Why it matters: if the pond level rises in extreme rain, water may back up and collect in the low area first. Ask CNR to check the backwater effect.</span></li>
-          <li><b>Pond 2 at Gate A: different sizes.</b> The report and the drawing label say 10 m × 6 m (90 m³). The calculation appendix uses 30 m × 8 m (600 m³), and the shape on the drawing is also about 30 m × 8 m. The calculation summary gives a third volume, 480 m³. The calculation needs 229 m³. <span class="why">Why it matters: if it is built at 90 m³, it is smaller than CNR's own calculated requirement.</span></li>
+          <li><b>Where will pond 2 be built?</b> The drawing puts it beside the weighbridge. The report says “at the Gate A” with coordinates N60507, E-41624, about 125 m away and close to the main drain outlet. No drawing marks Gate A. Here it is shown at that outlet, where the plant knows it as a water gate. <span class="why">Why it matters: the pond must be built where the coal-mill water can reach it.</span></li>
+          <li><b>Pond 2: different sizes.</b> The report and the drawing label say 10 m × 6 m (90 m³). The calculation appendix uses 30 m × 8 m (600 m³), and the shape on the drawing is also about 30 m × 8 m. The calculation summary gives a third volume, 480 m³. The calculation needs 229 m³. <span class="why">Why it matters: if it is built at 90 m³, it is smaller than CNR's own calculated requirement.</span></li>
           <li><b>Pond 1: how deep is it really?</b> The report says 3.75 m on average (2,428 m³). The calculation appendix uses 2.5 m (1,619 m³). On the drawing, from the floor at 14.50 m to the weir at 16.40 m is only 1.9 m (about 1,230 m³, worked out for this page). Requirement: 1,377 m³. <span class="why">Why it matters: the volume below the weir decides how much rainwater can be held.</span></li>
           <li><b>Pond floor level.</b> The report says 4.15 m; the drawing shows 14.50 m. <span class="why">Why it matters: the ground there is 17–19 m, so 4.15 m does not make sense. It is probably a typing error.</span></li>
           <li><b>Pond earthworks look small in the BQ.</b> The BQ has 180 m³ of excavation for the pond, while the volume of pond 1 in the report is 2,428 m³. Part of the site is already an earth drain. <span class="why">Why it matters: missing quantities can become extra claims during the works.</span></li>
@@ -582,7 +583,7 @@ const ITEMS = [
     d: [["Gradient", "1:300"], ["Length", "±67 m in the west (measured from the drawing)"]], src: "07, 09/17" },
   { id: "dry", cat: "bina", kind: "area solid", t: "Sediment drying beds", s: "Two small platforms beside the pond for drying the sediment dug out of it.",
     d: [["Reuse", "dried sediment (sludge cake) can be used as fuel"]], src: "05/17; report p. 17" },
-  { id: "pond2", cat: "bina", major: 1, kind: "area solid", t: "Sedimentation pond 2 (Gate A)", s: "A small pond south of the weighbridge for water from the coal mill.",
+  { id: "pond2", cat: "bina", major: 1, kind: "area solid", t: "Sedimentation pond 2 (coal mill)", s: "A small pond south of the weighbridge for water from the coal mill.",
     d: [["Size (report, label)", "10 m × 6 m × 1.5 m, ±90 m³"], ["Size (calculation appendix)", "30 m × 8 m × 2.5 m, 600 m³"], ["Size as drawn", "±30 m × 8 m"], ["Requirement (calculation)", "229 m³"], ["Comes with", "bypass orifice, weir, baffle, drying bed"]],
     flag: "The 90 m³ size is smaller than the 229 m³ requirement. Confirm with CNR.", src: "08/17; report p. 16, 87, 90" },
   { id: "road", cat: "bina", major: 1, kind: "area", t: "8 m concrete road and 4 m maintenance road", s: "The lorry road to the storage, and a machine route around the pond.",
@@ -614,11 +615,11 @@ const ITEMS = [
     d: [["Method", "saw-cut and trim, without damaging the culvert"], ["Effect", "water no longer backs up to the workshop"]],
     flag: "No label on the drawings. The position here is estimated from the report text.", src: "report p. 3, 16" },
   { id: "plug", cat: "ubah", t: "Sump desludged and outlet to Ketapang closed", s: "So that coal water no longer enters the workshop drains.", d: [["Drawing label", "desludging of existing sediment and plug off outlet to Ketapang"]], src: "05, 08/17" },
-  { id: "deslA", cat: "ubah", kind: "line dash", t: "Desludging: 1.2–1.5 m drain", s: "From the workshop, past the safety office, to Gate A.", d: [["Drawing label", "desludging of existing sediment"]], src: "05, 08/17" },
-  { id: "deslB", cat: "ubah", kind: "line dash", t: "Desludging: 0.45 m drain", s: "From south of the workshop to Gate A.", d: [["Drawing label", "desludging of existing sediment"]], src: "08/17" },
-  { id: "deslC", cat: "ubah", kind: "line dash", t: "Desludging: Gate A to Jalan Mata Ayer", s: "The downstream part of the main drain.", d: [["Drawing label", "desludging of existing sediment"]], src: "06, 08/17" },
+  { id: "deslA", cat: "ubah", kind: "line dash", t: "Desludging: 1.2–1.5 m drain", s: "From the workshop, past the safety office, to the weighbridge.", d: [["Drawing label", "desludging of existing sediment"]], src: "05, 08/17" },
+  { id: "deslB", cat: "ubah", kind: "line dash", t: "Desludging: 0.45 m drain", s: "From south of the workshop to the weighbridge.", d: [["Drawing label", "desludging of existing sediment"]], src: "08/17" },
+  { id: "deslC", cat: "ubah", kind: "line dash", t: "Desludging: weighbridge to Gate A", s: "The last part of the main drain, ending at the Gate A outlet near Jalan Mata Ayer.", d: [["Drawing label", "desludging of existing sediment"]], src: "06, 08/17" },
   { id: "gravA", cat: "ubah", t: "Gravel filter serviced or replaced", s: "The existing gravel filter near the workshop.", src: "05, 08/17" },
-  { id: "gravB", cat: "ubah", t: "Gravel filter (east) serviced or replaced", s: "Near Jalan Mata Ayer.", src: "06, 08/17" },
+  { id: "gravB", cat: "ubah", t: "Gravel filter (east) serviced or replaced", s: "At the main drain outlet by Gate A, near Jalan Mata Ayer.", src: "06, 08/17" },
   { id: "checkdam", cat: "ubah", t: "Check dams (3 locations)", s: "Small stone dams around the coal feeding sump to hold back coal powder.", d: [["Drawing label", "prop check dam refer to detail"]], flag: "Shown only on sheet 10/17, not on 05 and 08/17.", src: "10/17" },
   { id: "stock", cat: "ubah", t: "North coal stockpile removed", s: "The rejected coal on the pond site is levelled and carted away.", d: [["Drawing label", "ex coal/sand/rocks to be cart away to client’s instruction"]], src: "09/17; report p. 17" },
   { id: "exdrainW", cat: "ubah", kind: "line dash", t: "Old earth drain filled in", s: "Dried out, cut back and filled with approved material.", p: "The route was marked by hand and is an estimate only.", src: "05/17" },
@@ -839,7 +840,7 @@ const K0 = 0.4, KMIN = 0.3;
 const LABELS = [
   { t: "Open coal stockpile", x: 1085, y: 318 }, { t: "Existing coal storage", x: 960, y: 1245 }, { t: "Main store", x: 1700, y: 1330 }, { t: "Football field", x: 1450, y: 690, z: 0.8 },
   { t: "Office and canteen", x: 1900, y: 1040 }, { t: "Workshop", x: 1460, y: 1690 }, { t: "Process plant", x: 1300, y: 2150 },
-  { t: "Safety office", x: 2235, y: 1625 }, { t: "Gate A", x: 2560, y: 1850 }, { t: "Existing ponds", x: 765, y: 3180, w: 1 },
+  { t: "Safety office", x: 2235, y: 1625 }, { t: "Lorry gate", x: 2560, y: 1850 }, { t: "Gate A (water gate)", x: 2680, y: 2140 }, { t: "Existing ponds", x: 765, y: 3180, w: 1 },
   { t: "Sungai Chuping", x: 1525, y: 3760, r: -40, w: 1 }, { t: "KTM railway", x: 262, y: 1800, r: -80 }, { t: "Jalan Mata Ayer", x: 2440, y: 1250, r: 61, z: 0.8 }
 ];
 
@@ -950,7 +951,7 @@ const TOUR = [
   { t: "Carry the water out to the east", ids: ["outlet", "orifice"], s: "The settled water is carried by a new drain, ±590 m long, along the concrete road to the main drain behind the safety office. There, the orifice wall blocking the way is broken out so the water can flow full." },
   { t: "Lorries leave without carrying dust", ids: ["road", "wash", "turn", "toilet"], s: "An 8 m wide concrete road is built for lorries going to the storage. Before leaving, lorries pass through an automatic wheel wash so dust is not carried onto other roads. At the end of the road there is a lorry turning area and a toilet." },
   { t: "Solve the workshop flooding", ids: ["transfer", "deslA", "deslB", "deslC", "gravA", "gravB", "checkdam"], s: "New drains are installed on three sides of the workshop and run into the large concrete drain. The existing drains are desludged, the gravel filters are serviced or replaced, and check dams are installed to hold back coal powder." },
-  { t: "A second pond at Gate A", ids: ["pond2"], s: "Another, smaller sedimentation pond is built near the weighbridge to treat water from the coal mill before it enters the main drain." },
+  { t: "A second pond by the weighbridge", ids: ["pond2"], s: "Another, smaller sedimentation pond is built near the weighbridge to treat water from the coal mill before it enters the main drain." },
   { t: "Keep it working after completion", ids: ["pond", "baffleA", "baffleB", "dry"], s: "CNR says the pond keeps working only if it is looked after. Every week, check the baffle walls, the inlet and the outlet. After heavy rain, check for sediment and blockage. Skim off floating carbon, dig out the sediment, dry it on the drying beds, and keep a record. Water samples are compared with today's reading: 500 mg/L of suspended solids." }
 ];
 let ti = -1;
