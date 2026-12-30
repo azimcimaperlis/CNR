@@ -301,7 +301,7 @@ header.top h1{font-size:clamp(1.05rem,1.75vw,1.5rem);line-height:1.15;margin:0;w
         <div class="views"><button class="zb txt" type="button" id="b-init" title="Put this page back to how it first opened">Initialize</button>
           <button class="zb txt" id="v-work" type="button">Work area</button>
           <button class="zb txt" id="v-all" type="button">Whole plant</button>
-          <button class="zb txt" id="v-sat" type="button" aria-pressed="false" style="border:2px solid #0b62bd">Satellite image</button>
+          <button class="zb txt" id="v-sat" type="button" aria-pressed="false" style="border:2px solid #0b62bd">Satellite image</button><button class="zb txt" type="button" id="m-cnr" aria-pressed="false" title="Show CNR's own proposal drawing">CNR drawing</button>
         </div>
         <div class="zoom">
           <button class="zb" id="z-in" type="button" aria-label="Zoom in">+</button>
@@ -320,9 +320,16 @@ header.top h1{font-size:clamp(1.05rem,1.75vw,1.5rem);line-height:1.15;margin:0;w
         </div>
         <div class="scalebar" id="scalebar"><span></span><i></i></div>
         <div class="north">N</div>
+        <div class="legend" id="legend" hidden><div class="lg-bar" id="lg-bar"></div><div class="lg-ticks" id="lg-ticks"></div><div class="lg-cap">Metres above sea level. Blue is low, brown is high. Click any spot to read its level. Lines are every 0.5 m. Blank: no survey point within 30 m.</div></div>
         <div id="sat-cr" hidden style="position:absolute;right:60px;bottom:6px;font-size:11px;background:rgba(255,255,255,.88);color:#1d2422;padding:1px 6px;border-radius:3px;pointer-events:none">Satellite image 24 Jan 2026, 0.34 m per pixel. Esri, Vantor, Earthstar Geographics</div>
         <div class="readout" id="readout" hidden></div>
         <div class="loading" id="loading">Loading plan (3 MB)…</div>
+      </div>
+      <div class="lbar" role="group" aria-label="What the plan shows">
+        <div class="grp"><button class="tb" type="button" id="m-now" aria-pressed="false" title="The plant as it is now">Today</button><button class="tb" type="button" id="m-new" aria-pressed="true" title="With CNR's proposed works">After completion</button></div>
+        <div class="grp"><button class="tb" type="button" id="m-aras" aria-pressed="false" title="Colour the ground by height">Level colours</button><button class="tb" type="button" id="m-lab" aria-pressed="true" title="Place names, item numbers, highest and lowest points">Labels</button><button class="tb" type="button" id="m-sv" aria-pressed="false" title="The original survey plan with all level figures">Survey plan</button></div>
+        <label class="grp op" id="op-a" hidden><span>Colour strength</span><input type="range" id="op-aras" min="20" max="100" value="70" step="5" aria-label="Level colours strength"><output id="op-aras-out">70%</output></label>
+        <label class="grp op" id="op-p" hidden><span>Drawing strength</span><input type="range" id="op-prop" min="10" max="100" value="100" step="5" aria-label="CNR drawing strength"><output id="op-out">100%</output></label>
       </div>
       <div class="caption" id="caption">
         <div class="grow"><div class="ct" id="cap-t">Nothing selected</div><div class="cs" id="cap-s">Drag to move, pinch or scroll to zoom. Select a coloured line or a number for details.</div></div>
@@ -377,33 +384,7 @@ header.top h1{font-size:clamp(1.05rem,1.75vw,1.5rem);line-height:1.15;margin:0;w
         </ul>
       </section>
 
-      <section>
-        <div class="eyebrow">Overlay layers</div>
-        <h2>What is shown</h2>
-        <div class="card">
-          <div class="seg" role="group" aria-label="View presets">
-            <button type="button" id="p-ex" aria-pressed="false">Existing</button>
-            <button type="button" id="p-ov" aria-pressed="true">Overlay</button>
-            <button type="button" id="p-cnr" aria-pressed="false">CNR drawing</button>
-            <button type="button" id="p-aras" aria-pressed="false">Ground level</button>
-          </div>
-          <div class="lay">
-            <label><input type="checkbox" id="lay-base" checked> Simplified plant plan (redrawn from the July 2026 survey)</label>
-            <div class="key"><span>grey: buildings</span><span>grey lines: existing drains, with flow arrows</span><span>light blue areas: ponds and river</span></div>
-            <label><input type="checkbox" id="lay-lbl" checked> Place names</label>
-            <label><input type="checkbox" id="lay-survey"> Original survey plan, with all level figures</label>
-            <label><input type="checkbox" id="lay-vec" checked> Proposed works, coloured and selectable</label>
-            <div class="key"><span class="cat-bina"><i></i>orange: new structure</span><span class="cat-air coal"><i></i>black: new drain with coal water</span><span class="cat-air"><i></i>blue: new drain with rain or settled water</span><span class="cat-ubah"><i></i>purple: repair of existing</span><span class="cat-rizab"><i></i>green: storage site</span><span>arrows: flow direction</span></div>
-            <label><input type="checkbox" id="lay-pin" checked> Component numbers</label>
-            <label><input type="checkbox" id="lay-lvl" checked> Highest and lowest points</label>
-            <label><input type="checkbox" id="lay-aras"> Ground level map (colours and zones)</label>
-            <div class="op"><span>Opacity</span><input type="range" id="op-aras" min="20" max="100" value="70" step="5" aria-label="Ground level map opacity"><output id="op-aras-out">70%</output></div>
-            <div class="legend"><div class="lg-bar" id="lg-bar"></div><div class="lg-ticks" id="lg-ticks"></div><div class="lg-cap">Blue is low, brown is high. Contour lines every 0.5 m. Blank: no survey point within 30 m. Select any spot on the map to read its level.</div></div>
-            <label><input type="checkbox" id="lay-prop"> CNR's original proposal drawing</label>
-            <div class="op"><span>Opacity</span><input type="range" id="op-prop" min="10" max="100" value="100" step="5" aria-label="CNR proposal drawing opacity"><output id="op-out">100%</output></div>
-          </div>
-        </div>
-      </section>
+      <div hidden><input type="checkbox" id="lay-base" checked><input type="checkbox" id="lay-lbl" checked><input type="checkbox" id="lay-survey"><input type="checkbox" id="lay-vec" checked><input type="checkbox" id="lay-pin" checked><input type="checkbox" id="lay-lvl" checked><input type="checkbox" id="lay-aras"><input type="checkbox" id="lay-prop"></div>
 
       <section>
         <div class="eyebrow">The most important part of the proposal</div>
@@ -725,7 +706,7 @@ CATS.forEach(c => {
     const dl = (it.d || []).map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("");
     r.innerHTML = `<input type="checkbox" id="c-${it.id}" checked aria-label="Show ${it.t}">
       <button type="button" id="b-${it.id}" aria-expanded="false"><span class="num${it.cat === "zon" ? " z" : ""}"${it.cat === "zon" ? ` style="background:${it.col};color:${inkOn(it.col)}"` : ""}>${it.n || (it.cat === "zon" ? it.lvl : "◆")}</span><span><span class="rt">${it.t}</span><br><span class="rs">${it.s}</span></span></button>
-      <div class="detail" hidden>${WHY[it.id] ? `<p><b>Why:</b> ${WHY[it.id][0]}</p><p><b>Cost:</b> ${WHY[it.id][1]}</p>` : ""}${it.p ? `<p>${it.p}</p>` : ""}${it.flag ? `<p class="flag">${it.flag}</p>` : ""}${dl ? `<div class="dl-h">Technical details</div><dl>${dl}</dl>` : ""}<p class="src">Reference: ${it.src}</p></div>`;
+      <div class="detail" hidden>${WHY[it.id] ? `<p><b>Why:</b> ${WHY[it.id][0]}</p><p><b>Cost:</b> ${WHY[it.id][1]}</p>` : ""}${it.p ? `<p>${it.p}</p>` : ""}${it.flag ? `<p class="flag">${it.flag}</p>` : ""}${dl ? `<div class="dl-h">Technical details</div><dl>${dl}</dl>` : ""}<div class="rr"></div><p class="src">Reference: ${it.src}</p></div>`;
     r.querySelector("button").addEventListener("click", () => select(sel === it.id ? null : it.id, true));
     r.querySelector("input").addEventListener("change", e => { vis[it.id] = e.target.checked; if (!vis[it.id] && sel === it.id) select(null); syncGroup(c.k); applyVis(); });
     gb.appendChild(r); rows[it.id] = r;
@@ -754,7 +735,7 @@ function applyLayers() {
   stage.classList.toggle("plain", !lay.base.checked);
   stage.classList.toggle("novec", !lay.vec.checked);
   svg.classList.toggle("no-base", !lay.base.checked || lay.survey.checked);
-  $("L-prop").hidden = !lay.prop.checked;
+  $("L-prop").hidden = !lay.prop.checked; stage.classList.toggle("prop", lay.prop.checked);
   $("L-prop").style.opacity = $("op-prop").value / 100;
   $("op-out").textContent = $("op-prop").value + "%";
   $("L-aras").hidden = !lay.aras.checked;
@@ -762,21 +743,24 @@ function applyLayers() {
   $("op-aras-out").textContent = $("op-aras").value + "%";
   svg.classList.toggle("no-vec", !lay.vec.checked);
   if (!lay.aras.checked) { probe = null; $("readout").hidden = true; }
-  const st = [lay.base.checked, lay.vec.checked, lay.prop.checked, lay.aras.checked].join();
-  $("p-ex").setAttribute("aria-pressed", st === "true,false,false,false");
-  $("p-ov").setAttribute("aria-pressed", st === "true,true,false,false");
-  $("p-cnr").setAttribute("aria-pressed", st === "false,true,true,false");
-  $("p-aras").setAttribute("aria-pressed", st === "true,false,false,true");
+  const on = (id, v) => $(id).setAttribute("aria-pressed", v);
+  on("m-now", !lay.vec.checked); on("m-new", lay.vec.checked); on("m-aras", lay.aras.checked); on("m-lab", lay.lbl.checked); on("m-sv", lay.survey.checked); on("m-cnr", lay.prop.checked);
+  $("op-a").hidden = $("legend").hidden = !lay.aras.checked; $("op-p").hidden = !lay.prop.checked;
   placePins();
 }
 Object.values(lay).forEach(c => c.addEventListener("change", applyLayers));
 $("op-prop").addEventListener("input", () => { if (!lay.prop.checked) lay.prop.checked = true; applyLayers(); });
 $("op-aras").addEventListener("input", () => { if (!lay.aras.checked) lay.aras.checked = true; applyLayers(); });
 function preset(b, v, p, a) { lay.survey.checked = false; lay.base.checked = b; lay.vec.checked = v; lay.prop.checked = p; lay.aras.checked = !!a; if (p) $("op-prop").value = 100; if (sel && byId[sel].cat !== "zon" && byId[sel].cat !== "aras" && !v) select(null); applyLayers(); }
-$("p-ex").addEventListener("click", () => preset(true, false, false));
-$("p-ov").addEventListener("click", () => preset(true, true, false));
-$("p-cnr").addEventListener("click", () => preset(false, true, true));
-$("p-aras").addEventListener("click", () => { preset(true, false, false, true); fitAll(); });
+const after = v => { lay.vec.checked = v; if (!v && sel && !["zon", "aras"].includes(byId[sel].cat)) select(null); applyLayers(); };
+$("m-now").addEventListener("click", () => after(false));
+$("m-new").addEventListener("click", () => after(true));
+$("m-aras").addEventListener("click", () => { lay.aras.checked = !lay.aras.checked; if (!lay.aras.checked && sel && byId[sel].cat === "zon") select(null); applyLayers(); });
+$("m-lab").addEventListener("click", () => { const v = !lay.lbl.checked; lay.lbl.checked = lay.pin.checked = lay.lvl.checked = v; applyLayers(); });
+/* one background at a time: plant plan, survey plan or CNR's own drawing */
+const back = w => { lay.survey.checked = w === "sv"; lay.prop.checked = w === "cnr"; lay.base.checked = w !== "cnr"; applyLayers(); };
+$("m-sv").addEventListener("click", () => back(lay.survey.checked ? "" : "sv"));
+$("m-cnr").addEventListener("click", () => back(lay.prop.checked ? "" : "cnr"));
 
 /* ---------- view transform ---------- */
 function apply() {
@@ -908,7 +892,7 @@ function placePins() {
     const r = g.el.lastElementChild, L = x + 18 + r.offsetWidth > w; g.el.classList.toggle("lft", L);
     boxes.push(L ? [x - 15 - r.offsetWidth, y - 13, x + 10, y + 13, g.id] : [x - 10, y - 13, x + 15 + r.offsetWidth, y + 13, g.id]);
   });
-  stage.querySelectorAll(".views, .zoom, .mapkey, .scalebar").forEach(e => { const r = e.getBoundingClientRect(); if (r.width) boxes.push([r.left - sr.left, r.top - sr.top, r.right - sr.left, r.bottom - sr.top, "ui"]); });
+  stage.querySelectorAll(".views, .zoom, .mapkey, .scalebar, .legend").forEach(e => { const r = e.getBoundingClientRect(); if (r.width) boxes.push([r.left - sr.left, r.top - sr.top, r.right - sr.left, r.bottom - sr.top, "ui"]); });
   let leads = "";
   named.sort((a, b) => (b[0].major || 0) - (a[0].major || 0));
   named.forEach(([it, p, x, y]) => {
@@ -962,9 +946,10 @@ function select(id, focus) {
   const it = id && byId[id], cap = $("caption");
   $("cap-t").textContent = it ? (it.n ? it.n + ". " : "") + it.t : "Nothing selected";
   $("cap-s").textContent = it ? it.s : "Drag to move, pinch or scroll to zoom. Select a coloured line or a number for details.";
-  $("cap-x").hidden = !it; repBtn(it && it.id, it && `${it.n}. ${it.t}`);
+  $("cap-x").hidden = !it; cap.classList.toggle("item", !!it); repBtn(it && it.id, it && `${it.n}. ${it.t}`);
   cap.style.setProperty("--cap", it ? COAL.has(it.id) ? "var(--c-coal)" : `var(--c-${it.cat})` : "var(--line)");
   if (it && it.cat === "zon" && !lay.aras.checked) { lay.aras.checked = true; applyLayers(); }
+  if (it && !["zon", "aras"].includes(it.cat) && !lay.vec.checked) { lay.vec.checked = true; applyLayers(); }
   if (it && focus !== false) focusOn(it);
   if (it) reveal(it);
   placePins();
@@ -973,6 +958,7 @@ let repSel = null;
 function repBtn(id, t) {
   const b = $("cap-r"), R = window.REP, ok = !!(id && R && R.has(id)); repSel = ok ? [id, t] : null; b.hidden = !ok; if (!ok) return;
   b.textContent = `CNR ${R.first(id)}`.replace("CNR Report", "CNR report"); b.onclick = () => R.show(id, t); if (R.on) R.show(id, t);
+  const rr = rows[id] && rows[id].querySelector(".rr"); if (rr && !rr.firstChild) { const c = document.createElement("button"); c.type = "button"; c.className = "tb rep-b"; c.textContent = b.textContent; c.onclick = () => R.show(id, t); rr.appendChild(c); }
 }
 function focusOn(it) {
   const g = svg.querySelector(`[data-id="${it.id}"]`), a = D.anchors[it.id];
@@ -1110,7 +1096,7 @@ fetch("plan-data.json").then(r => { if (!r.ok) throw new Error(r.status); return
   ITEMS.unshift(...zs);
   buildList();
   $("lg-bar").style.background = "linear-gradient(90deg," + BANDS.map(([a, c], i) => `${c} ${(i / BANDS.length * 100).toFixed(2)}%,${c} ${((i + 1) / BANDS.length * 100).toFixed(2)}%`).join(",") + ")";
-  $("lg-ticks").innerHTML = [14, 15, 16, 17, 18, 19].map(v => `<span style="left:${((v - 14) / 5.5 * 100).toFixed(1)}%">${v}${v === 19 ? " m" : ""}</span>`).join("");
+  $("lg-ticks").innerHTML = [14, 15, 16, 17, 18, 19].map(v => `<span style="left:${((v - 14) / 5.5 * 100).toFixed(1)}%">${v}</span>`).join("");
   const gi = new Image();
   gi.onload = () => { try { const c = document.createElement("canvas"); c.width = gi.naturalWidth; c.height = gi.naturalHeight; const x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(gi, 0, 0); gridData = x.getImageData(0, 0, c.width, c.height); } catch (err) { gridData = null; } };
   gi.src = "aras-grid.png";
@@ -1155,6 +1141,12 @@ fetch("plan-data.json").then(r => { if (!r.ok) throw new Error(r.status); return
 .kt::after,.shut>.kt::after{content:""!important;display:inline-block;width:9px;height:6px;margin-left:6px;vertical-align:1px;background:currentColor;clip-path:polygon(0 0,100% 0,50% 100%);transform:rotate(180deg)}.shut>.kt::after{transform:none}
 .chev{width:11px;height:7px;border:0!important;background:var(--muted);clip-path:polygon(0 0,100% 0,50% 100%);transform:none;margin:0 4px 0 2px}[aria-expanded="true"]>.chev{transform:rotate(180deg);margin-bottom:0}
 .row>button{position:relative;padding-right:20px}.row>button::after{content:"";flex:none;width:11px;height:7px;border:0;background:var(--muted);clip-path:polygon(0 0,100% 0,50% 100%);transition:transform .15s;margin:0;position:absolute;right:4px;top:16px}.row>button[aria-expanded=true]::after{transform:rotate(180deg)}
+</style><style id="lb">/* layer buttons under the plan, same as the 3D page */
+.views,.zoom{z-index:4}#m-cnr{border:2px solid #0b62bd}#m-cnr[aria-pressed=true]{background:var(--ink);color:var(--surface)}.stage.prop #L-sat{opacity:.55}
+.lbar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;flex:none}.lbar .grp{display:flex;flex-wrap:wrap;gap:5px;align-items:center}.lbar .tb{background:var(--surface);color:var(--ink);font-weight:500;min-height:32px;padding:5px 11px;font-size:13px}.lbar .tb[aria-pressed=true]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.lbar .op{padding:0;font-size:12.5px}.lbar .op[hidden],.legend[hidden]{display:none}.lbar .op input{width:90px;flex:none}.lbar .op output{width:4.5ch}.grid.rep .lbar{display:none}.rr{margin:8px 0 4px}
+.stage .legend{position:absolute;right:52px;top:48px;width:270px;max-width:calc(100% - 70px);background:rgba(255,255,255,.93);color:#1d2422;border:1px solid #c9cfcb;border-radius:5px;padding:8px 14px 6px;pointer-events:none}.stage .legend .lg-ticks,.stage .legend .lg-cap{color:#4a5450}.stage .legend .lg-cap{font-size:11.5px;line-height:1.3;margin-top:2px}
+@media (min-width:981px){.grid:not(.closed):not(.rep) .caption.item,.caption:has(#cap-x[hidden]){display:none}}@media (max-width:700px){.stage .legend{right:8px;top:auto;bottom:40px;width:230px}}
 </style><style id="nk">/* narrow colour key */
 @media (min-width:701px){.stage .mapkey,.stage .key{width:116px;box-sizing:border-box;padding:6px 7px 7px;font-size:11px;line-height:1.22}
 .stage .mapkey{grid-template-columns:14px minmax(0,1fr);gap:4px 6px;align-items:start}.stage .mapkey i{margin-top:5px}.stage .mapkey i.box,.stage .mapkey i.gr,.stage .mapkey i.gt{margin-top:1px}.stage .mapkey.shut{width:auto}.stage .key.shut{width:auto}
