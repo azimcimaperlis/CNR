@@ -788,9 +788,9 @@ function zoomAt(f, cx, cy) {
   const nk = Math.min(KMAX, Math.max(kMin, k * f)); f = nk / k;
   tx = cx - (cx - tx) * f; ty = cy - (cy - ty) * f; k = nk; apply();
 }
-function fit(x0, y0, x1, y1, pad = 24, maxK = KMAX) {
+function fit(x0, y0, x1, y1, pad = 24, maxK = KMAX, py = pad) {
   const w = stage.clientWidth, h = stage.clientHeight;
-  k = Math.min(maxK, Math.max(kMin, Math.min((w - 2 * pad) / (x1 - x0), (h - 2 * pad) / (y1 - y0))));
+  k = Math.min(maxK, Math.max(kMin, Math.min((w - 2 * pad) / (x1 - x0), (h - 2 * py) / (y1 - y0))));
   tx = w / 2 - (x0 + x1) / 2 * k; ty = h / 2 - (y0 + y1) / 2 * k; apply();
 }
 const fitAll = () => fit(0, 0, D.w, D.h, 8);
@@ -965,7 +965,7 @@ function select(id, focus) {
   $("cap-x").hidden = !it; repBtn(it && it.id, it && `${it.n}. ${it.t}`);
   cap.style.setProperty("--cap", it ? COAL.has(it.id) ? "var(--c-coal)" : `var(--c-${it.cat})` : "var(--line)");
   if (it && it.cat === "zon" && !lay.aras.checked) { lay.aras.checked = true; applyLayers(); }
-  if (it && focus) focusOn(it);
+  if (it && focus !== false) focusOn(it);
   if (it) reveal(it);
   placePins();
 }
@@ -976,8 +976,8 @@ function repBtn(id, t) {
 }
 function focusOn(it) {
   const g = svg.querySelector(`[data-id="${it.id}"]`), a = D.anchors[it.id];
-  if (g && (lay.vec.checked || it.cat === "zon")) { const b = g.getBBox(); fit(b.x, b.y, b.x + b.width, b.y + b.height, 70, 2.4); }
-  else if (a) { const nk = Math.max(k, 1.8); tx = stage.clientWidth / 2 - a[0] * nk; ty = stage.clientHeight / 2 - a[1] * nk; k = nk; apply(); }
+  if (g && (lay.vec.checked || it.cat === "zon")) { const b = g.getBBox(); if (b.width || b.height) return fit(b.x, b.y, b.x + b.width, b.y + b.height, stage.clientWidth > 700 ? 135 : 40, 2.4, 70); }
+  if (a) { const nk = Math.max(k, 1.8); tx = stage.clientWidth / 2 - a[0] * nk; ty = stage.clientHeight / 2 - a[1] * nk; k = nk; apply(); }
 }
 $("cap-x").addEventListener("click", () => select(null));
 
@@ -1151,7 +1151,11 @@ fetch("plan-data.json").then(r => { if (!r.ok) throw new Error(r.status); return
   new ResizeObserver(() => { kMin = Math.min(stage.clientWidth / D.w, stage.clientHeight / D.h) * 0.85; placePins(); }).observe(stage);
 }).catch(() => { $("loading").textContent = "The plan data could not be loaded. Try reloading the page."; });
 </script>
-<style id="nk">/* narrow colour key */
+<style id="tri">/* triangle drop-down arrows */
+.kt::after,.shut>.kt::after{content:""!important;display:inline-block;width:9px;height:6px;margin-left:6px;vertical-align:1px;background:currentColor;clip-path:polygon(0 0,100% 0,50% 100%);transform:rotate(180deg)}.shut>.kt::after{transform:none}
+.chev{width:11px;height:7px;border:0!important;background:var(--muted);clip-path:polygon(0 0,100% 0,50% 100%);transform:none;margin:0 4px 0 2px}[aria-expanded="true"]>.chev{transform:rotate(180deg);margin-bottom:0}
+.row>button{position:relative;padding-right:20px}.row>button::after{content:"";flex:none;width:11px;height:7px;border:0;background:var(--muted);clip-path:polygon(0 0,100% 0,50% 100%);transition:transform .15s;margin:0;position:absolute;right:4px;top:16px}.row>button[aria-expanded=true]::after{transform:rotate(180deg)}
+</style><style id="nk">/* narrow colour key */
 @media (min-width:701px){.stage .mapkey,.stage .key{width:116px;box-sizing:border-box;padding:6px 7px 7px;font-size:11px;line-height:1.22}
 .stage .mapkey{grid-template-columns:14px minmax(0,1fr);gap:4px 6px;align-items:start}.stage .mapkey i{margin-top:5px}.stage .mapkey i.box,.stage .mapkey i.gr,.stage .mapkey i.gt{margin-top:1px}.stage .mapkey.shut{width:auto}.stage .key.shut{width:auto}
 .stage .key>div{position:relative;padding-left:20px;margin-top:4px}.stage .key>div>i{position:absolute;left:0;top:2px;margin:0!important}.stage .key>div>i[style*="50%"]{left:3px}
