@@ -1,9 +1,10 @@
-# CNR proposal: 2D plan and 3D model
+# CNR proposal: 2D plan, 3D model and land issue
 
 Interactive pages for reading CNR's topography and drainage report for the CIMA Bukit Keteri plant, Perlis.
 
 - 2D plan: https://azimcimaperlis.github.io/CNR/
 - 3D model: https://azimcimaperlis.github.io/CNR/3d/
+- Land issue: https://azimcimaperlis.github.io/CNR/land/
 
 To run locally, serve the folder (`python3 -m http.server`). Opening `index.html` directly as a file does not work, because the page loads `plan-data.json` and the images beside it.
 
@@ -12,8 +13,9 @@ To run locally, serve the folder (`python3 -m http.server`). Opening `index.html
 - A simplified base plan redrawn from the survey, with buildings, existing drains, ponds and the river. The original survey can be switched on.
 - CNR's proposed works, version 09.12.2026 (sheets 05 to 10/17), as a selectable layer: two sedimentation ponds, cut-off drain, discharge drain, concrete road, transfer drain and others.
 - A ground level map built from 1,469 levels read from the survey, with 14 named zones from low to high.
-- A plain-language summary, an 8-step guided tour, a glossary, changes since version 14.10.2026 and questions for CNR.
+- A plain-language summary, a 9-step guided tour, a glossary, changes since version 14.10.2026 and questions for CNR.
 - Optional satellite imagery, loaded live from Esri World Imagery. No satellite image is stored in this repo.
+- A land issue page: the four strips CNR suspects are outside the lot boundary (drawing 17/17), subject to a certified survey.
 
 ## Drain colours
 
@@ -21,7 +23,7 @@ Black: new drain carrying coal water. Blue: new drain carrying rain or settled w
 
 ## Files
 
-- `index.html`: 2D page. `3d/index.html`: 3D page, with its data embedded. It falls back to a CPU renderer when WebGL is not available.
+- `index.html`: 2D page. `3d/index.html`: 3D page, with its data embedded. It falls back to a CPU renderer when WebGL is not available. `land/index.html`: land issue page.
 - `plan-data.json`: lines of the proposed works, zones and flow arrows.
 - `base-clean.webp`, `base.webp`, `prop.webp`: simplified plan, original survey and CNR's drawing.
 - `aras.png`, `aras-grid.png`: ground level colour map and 1 m level grid.
