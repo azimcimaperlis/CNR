@@ -309,14 +309,14 @@ header.top h1{font-size:clamp(1.05rem,1.75vw,1.5rem);line-height:1.15;margin:0;w
         </div>
         <div class="mapkey" aria-hidden="true"><b>Key</b>
           <i class="box"></i><span>Existing building</span>
-          <i class="thin"></i><span>Existing drain and flow direction</span>
+          <i class="thin"></i><span>Existing drain</span>
           <i class="cat-bina pv"></i><span class="pv">New structure</span>
           <i class="cat-air coal pv"></i><span class="pv">New drain: coal water</span>
-          <i class="cat-air pv"></i><span class="pv">New drain: rain or settled water</span>
+          <i class="cat-air pv"></i><span class="pv">New drain: rain, settled water</span>
           <i class="cat-ubah dsh pv"></i><span class="pv">Repair of existing</span>
           <i class="cat-rizab gr pv"></i><span class="pv">Coal storage site</span>
-          <i class="arr pv"></i><span class="pv">Arrow: flow direction</span>
-          <i class="gt"></i><span>Gate: drain water leaves here</span>
+          <i class="arr pv"></i><span class="pv">Flow direction</span>
+          <i class="gt"></i><span>Gate: water leaves here</span>
         </div>
         <div class="scalebar" id="scalebar"><span></span><i></i></div>
         <div class="north">N</div>
@@ -1151,7 +1151,12 @@ fetch("plan-data.json").then(r => { if (!r.ok) throw new Error(r.status); return
   new ResizeObserver(() => { kMin = Math.min(stage.clientWidth / D.w, stage.clientHeight / D.h) * 0.85; placePins(); }).observe(stage);
 }).catch(() => { $("loading").textContent = "The plan data could not be loaded. Try reloading the page."; });
 </script>
-<script>/* colour key folds */(()=>{const k=document.querySelector(".mapkey")||document.querySelector(".stage .key");k.removeAttribute("aria-hidden");const o=k.querySelector("b");if(o)o.remove();const b=document.createElement("button");b.type="button";b.className="kt";b.textContent="Colour key";const s=v=>{k.classList.toggle("shut",!v);b.setAttribute("aria-expanded",v);window.placePins&&placePins()};b.onclick=()=>s(k.classList.contains("shut"));b.setAttribute("aria-expanded",true);k.prepend(b);document.getElementById("b-init").addEventListener("click",()=>s(true))})()</script>
+<style id="nk">/* narrow colour key */
+@media (min-width:701px){.stage .mapkey,.stage .key{width:116px;box-sizing:border-box;padding:6px 7px 7px;font-size:11px;line-height:1.22}
+.stage .mapkey{grid-template-columns:14px minmax(0,1fr);gap:4px 6px;align-items:start}.stage .mapkey i{margin-top:5px}.stage .mapkey i.box,.stage .mapkey i.gr,.stage .mapkey i.gt{margin-top:1px}.stage .mapkey.shut{width:auto}.stage .key.shut{width:auto}
+.stage .key>div{position:relative;padding-left:20px;margin-top:4px}.stage .key>div>i{position:absolute;left:0;top:2px;margin:0!important}.stage .key>div>i[style*="50%"]{left:3px}
+.pres .stage .key{width:150px;font-size:13px}}
+</style><script>/* colour key folds */(()=>{const k=document.querySelector(".mapkey")||document.querySelector(".stage .key");k.removeAttribute("aria-hidden");const o=k.querySelector("b");if(o)o.remove();const b=document.createElement("button");b.type="button";b.className="kt";b.textContent="Colour key";const s=v=>{k.classList.toggle("shut",!v);b.setAttribute("aria-expanded",v);window.placePins&&placePins()};b.onclick=()=>s(k.classList.contains("shut"));b.setAttribute("aria-expanded",true);k.prepend(b);document.getElementById("b-init").addEventListener("click",()=>s(true))})()</script>
 <style>@media (min-width:981px) and (max-width:1120px){.nav1 a,.nav1 button{padding:5px 8px;font-size:12.5px}header.top h1{font-size:1.12rem}}</style>
 <!--REP--><script>
 /* CNR report beside the drawing. The report on this site is locked (AES-256-GCM); the password is not in this site. */
