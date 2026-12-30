@@ -16,7 +16,7 @@ h1{font:700 clamp(1.3rem,2.4vw,1.7rem)/1.15 var(--fd);margin:0;text-wrap:balance
 .ref{font:12px var(--fm);color:var(--muted)}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px}
 .left{display:flex;flex-direction:column;gap:10px;min-width:0}
-@media (min-width:981px){.grid.rep .stage{height:calc(100vh - 230px);min-height:380px}}
+@media (min-width:981px){.grid.rep .stage{height:calc(100vh - 230px);min-height:380px}.grid.rep #b-cut{display:none}}
 .stage{position:relative;height:calc(100vh - 190px);min-height:440px;background:var(--sky);border:1px solid var(--line);border-radius:6px;overflow:hidden;touch-action:none}
 .stage canvas{display:block;width:100%;height:100%}
 #pins{position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -1383,7 +1383,7 @@ const up=e=>{if(!fp.delete(e.pointerId))return;stage.classList.remove("grab");if
 let repSel=null;const repH=id=>window.REP&&REP.has(id)?`<div class="grp"><button class="btn rep-b" type="button" data-rep>CNR ${REP.first(id).replace("Report","report")}</button></div>`:"";
 const repB=(id,t)=>{const b=cap.querySelector("[data-rep]");repSel=b?[id,t]:null;if(b){b.onclick=()=>REP.show(id,t);if(REP.on)REP.show(id,t)}};
 /* card on the model: what, why, cost */
-function card(i){cap.style.setProperty("--c",col(i));cap.innerHTML=`<div class="hd"><h2>${i.n}. ${i.t}</h2><button class="btn" type="button" data-x>Close</button></div><p><span class="lb">What it is</span>${i.s}</p><p><span class="lb">Why it is needed</span>${TX.WHY[i.id][0]}</p><p><span class="lb">Cost in the BQ</span>${TX.WHY[i.id][1]}</p>${i.flag?`<div class="flag">${i.flag}</div>`:""}${/^(pond|baffle.)$/.test(i.id)?'<div class="grp"><button class="btn go" type="button" data-cut>Look inside the pond</button></div>':""}${repH(i.id)}`;cap.hidden=false;cap.scrollTop=0;repB(i.id,`${i.n}. ${i.t}`);cap.querySelector("[data-x]").onclick=()=>pick(null);const c=cap.querySelector("[data-cut]");if(c)c.onclick=()=>openCut()}
+function card(i){cap.style.setProperty("--c",col(i));cap.innerHTML=`<div class="hd"><h2>${i.n}. ${i.t}</h2><button class="btn" type="button" data-x>Close</button></div><p><span class="lb">What it is</span>${i.s}</p><p><span class="lb">Why it is needed</span>${TX.WHY[i.id][0]}</p><p><span class="lb">Cost in the BQ</span>${TX.WHY[i.id][1]}</p>${i.flag?`<div class="flag">${i.flag}</div>`:""}${repH(i.id)}`;cap.hidden=false;cap.scrollTop=0;repB(i.id,`${i.n}. ${i.t}`);cap.querySelector("[data-x]").onclick=()=>pick(null);const c=cap.querySelector("[data-cut]");if(c)c.onclick=()=>openCut()}
 /* rain: today against after completion */
 const RC={now:["Heavy rain today","#a3211b",["Rain washes coal dust off the open piles.","Black water runs into the workshop drain.","The small orifice near the safety office holds it back, so water collects on the low ground."],"The dark area is surveyed ground below 16.0 m around the workshop."],
 new:["The same rain after completion","#0b62bd",["Drains around the storage catch the black water (black dots).","It flows north to pond 1, which fills up while the dust settles.","Settled water (blue dots) leaves by the new east drain.","The workshop gets its own drains, and the orifice is opened."],"What CNR intends. Still to be confirmed: drain size, and whether the coal feeding area stays dry when the pond is full."]};
