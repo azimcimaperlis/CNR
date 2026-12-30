@@ -264,7 +264,7 @@ footer { font-size: 12.5px; color: var(--muted); }
 <div class="wrap">
   <header>
     <h1>Site plan: ground levels and CNR's proposed works, CIMA Bukit Keteri plant</h1>
-    <div class="ref">Drawings CNR/CIMA/3392/01–17/17 · 09.12.2026<a href="https://azimcimaperlis.github.io/CNR/3d/" style='display:inline-block;margin-left:10px;padding:7px 14px;border-radius:5px;background:#c9510c;color:#fff;font:600 14px/1.2 "IBM Plex Sans",system-ui,sans-serif;text-decoration:none;white-space:nowrap'>View 3D model</a><a href="https://azimcimaperlis.github.io/CNR/land/" style='display:inline-block;margin-left:10px;padding:7px 14px;border-radius:5px;background:#a3211b;color:#fff;font:600 14px/1.2 "IBM Plex Sans",system-ui,sans-serif;text-decoration:none;white-space:nowrap'>Land issue</a></div>
+    <div class="ref">Drawings CNR/CIMA/3392/01–17/17 · 09.12.2026<a href="https://azimcimaperlis.github.io/CNR/3d/" style='display:inline-block;margin-left:10px;padding:7px 14px;border-radius:5px;background:#c9510c;color:#fff;font:600 14px/1.2 "IBM Plex Sans",system-ui,sans-serif;text-decoration:none;white-space:nowrap'>View 3D model</a><a href="https://azimcimaperlis.github.io/CNR/land/" style='display:inline-block;margin-left:10px;padding:7px 14px;border-radius:5px;background:#a3211b;color:#fff;font:600 14px/1.2 "IBM Plex Sans",system-ui,sans-serif;text-decoration:none;white-space:nowrap'>Land issue</a><button type="button" id="b-init" title="Put this page back to how it first opened" style='display:inline-block;margin-left:10px;padding:5px 12px;border-radius:5px;border:2px solid currentColor;background:transparent;color:inherit;font:600 14px/1.2 "IBM Plex Sans",system-ui,sans-serif;cursor:pointer;white-space:nowrap'>Initialize</button></div>
   </header>
 
 
@@ -991,6 +991,22 @@ function tourGo(i) {
 }
 $("tour-next").addEventListener("click", () => tourGo(ti === TOUR.length - 1 ? 0 : ti + 1));
 $("tour-prev").addEventListener("click", () => tourGo(ti - 1));
+
+/* ---------- initialize: everything back to how the page first opened ---------- */
+const T0 = ["tour-step", "tour-t", "tour-s", "tour-next"].map(i => [i, $(i).textContent]);
+$("b-init").addEventListener("click", () => {
+  if (!D) return;
+  ti = -1; T0.forEach(([i, t]) => { $(i).textContent = t; }); $("tour-prev").disabled = true;
+  [...$("tour-steps").children].forEach(b => { b.classList.remove("on"); b.removeAttribute("aria-pressed"); });
+  document.querySelectorAll('.panel input[type="checkbox"]').forEach(c => { c.checked = c.defaultChecked; c.indeterminate = false; });
+  $("op-aras").value = 70; $("op-prop").value = 100;
+  ITEMS.forEach(it => { vis[it.id] = true; });
+  if (!$("L-sat").hidden) $("v-sat").click();
+  select(null); applyLayers(); applyVis(); setPanel(true);
+  document.querySelectorAll(".panel > section").forEach((s, i) => { if (s._btn) setOpen(s._btn, s._body, i < 2); });
+  Object.values(groups).forEach(g => setOpen(g.querySelector(".gt"), g.querySelector(".gb"), false));
+  document.querySelector(".panel").scrollTop = 0; fitWork(); scrollTo({ top: 0, behavior: "smooth" });
+});
 
 /* ---------- pointer: pan, pinch, wheel ---------- */
 const pts = new Map(); let moved = 0, last = null, pinch = null;
