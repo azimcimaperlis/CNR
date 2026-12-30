@@ -323,6 +323,7 @@ header.top h1{font-size:clamp(1.05rem,1.75vw,1.5rem);line-height:1.15;margin:0;w
       </div>
       <div class="caption" id="caption">
         <div class="grow"><div class="ct" id="cap-t">Nothing selected</div><div class="cs" id="cap-s">Drag to move, pinch or scroll to zoom. Select a coloured line or a number for details.</div></div>
+        <button class="tb rep-b" id="cap-r" type="button" hidden style="flex:none"></button>
         <button class="x" id="cap-x" type="button" aria-label="Clear selection" hidden>×</button>
       </div>
     </div>
@@ -955,12 +956,17 @@ function select(id, focus) {
   const it = id && byId[id], cap = $("caption");
   $("cap-t").textContent = it ? (it.n ? it.n + ". " : "") + it.t : "Nothing selected";
   $("cap-s").textContent = it ? it.s : "Drag to move, pinch or scroll to zoom. Select a coloured line or a number for details.";
-  $("cap-x").hidden = !it;
+  $("cap-x").hidden = !it; repBtn(it && it.id, it && `${it.n}. ${it.t}`);
   cap.style.setProperty("--cap", it ? COAL.has(it.id) ? "var(--c-coal)" : `var(--c-${it.cat})` : "var(--line)");
   if (it && it.cat === "zon" && !lay.aras.checked) { lay.aras.checked = true; applyLayers(); }
   if (it && focus) focusOn(it);
   if (it) reveal(it);
   placePins();
+}
+let repSel = null;
+function repBtn(id, t) {
+  const b = $("cap-r"), R = window.REP, ok = !!(id && R && R.has(id)); repSel = ok ? [id, t] : null; b.hidden = !ok; if (!ok) return;
+  b.textContent = `CNR ${R.first(id)}`.replace("CNR Report", "CNR report"); b.onclick = () => R.show(id, t); if (R.on) R.show(id, t);
 }
 function focusOn(it) {
   const g = svg.querySelector(`[data-id="${it.id}"]`), a = D.anchors[it.id];
@@ -1118,7 +1124,7 @@ fetch("plan-data.json").then(r => { if (!r.ok) throw new Error(r.status); return
   });
   GATES.forEach(g => {
     const e = document.createElement("button"); e.type = "button"; e.className = "gate"; e.hidden = true; e.innerHTML = `<i></i><span>${g.t}<small>${g.n}</small></span>`; e.setAttribute("aria-label", `${g.t}: ${g.n}`);
-    e.addEventListener("click", ev => { ev.stopPropagation(); select(null); $("cap-t").textContent = g.t; $("cap-s").textContent = `${g.s} ${g.p} (${g.src})`; $("cap-x").hidden = false; $("caption").style.setProperty("--cap", "#0b5563"); fit(g.x - 330, g.y - 260, g.x + 330, g.y + 260, 20); });
+    e.addEventListener("click", ev => { ev.stopPropagation(); select(null); $("cap-t").textContent = g.t; $("cap-s").textContent = `${g.s} ${g.p} (${g.src})`; $("cap-x").hidden = false; repBtn(g.id, g.t); $("caption").style.setProperty("--cap", "#0b5563"); fit(g.x - 330, g.y - 260, g.x + 330, g.y + 260, 20); });
     pinsEl.appendChild(e); g.el = e;
   });
   svg.querySelectorAll(".it:not(.zone)").forEach(g => g.style.pointerEvents = "auto");
@@ -1139,5 +1145,39 @@ fetch("plan-data.json").then(r => { if (!r.ok) throw new Error(r.status); return
   new ResizeObserver(() => { kMin = Math.min(stage.clientWidth / D.w, stage.clientHeight / D.h) * 0.85; placePins(); }).observe(stage);
 }).catch(() => { $("loading").textContent = "The plan data could not be loaded. Try reloading the page."; });
 </script>
+<!--REP--><script>
+/* CNR report beside the drawing. The PDF is opened from the viewer's own computer and never uploaded. */
+(()=>{
+const D=k=>[96+k,`Drawing ${String(k).padStart(2,"0")} of 17`],T=p=>[p,`Report p. ${p}`],C=p=>[p,`Calculation p. ${p}`],B=p=>[p,`Price list p. ${p}`];
+const REFS={pond:[T(16),D(9),D(13),C(78),B(180)],baffleA:[T(17),D(11),B(183)],baffleB:[T(17),D(12),B(183)],culvert:[D(9),D(7),B(180)],dry:[T(17),D(5)],pond2:[T(16),D(8),C(87)],road:[T(17),D(7),B(183)],turn:[T(17),D(5)],wash:[T(17),D(7),B(174)],toilet:[T(18),D(15),D(16),B(187)],pcw:[T(3),D(7),B(180)],cutoff:[T(17),D(7),B(180)],scupper:[T(17),D(7),B(183)],feed:[D(7),D(5),B(180)],links:[D(7),D(5),B(180)],outlet:[T(16),D(5),D(8),B(180)],transfer:[T(16),D(10),B(180)],orifice:[T(16),T(3)],plug:[D(5),D(8)],deslA:[T(17),D(8),D(5)],deslB:[T(17),D(8)],deslC:[T(17),D(8),D(6)],gravA:[D(8),D(5)],gravB:[D(8),D(6)],checkdam:[D(10),B(174)],stock:[T(17),D(9)],exdrainW:[D(5)],exdrainE:[D(5)],exwall:[D(7)],store1:[T(3),D(7),D(5)],store2:[T(3),D(7),D(5)],gateA:[[50,"Sketch p. 50"],C(68)],gateB:[[50,"Sketch p. 50"],C(71)],E1:[T(31),D(17)],E2:[T(32),D(17)],E3:[T(32),D(17)],E4:[T(32),D(17)]};
+const SIZE=57846138,grid=document.querySelector(".grid"),init=document.getElementById("b-init");
+const css=document.createElement("style");css.textContent=`.grid.rep{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)!important}.grid.rep>.panel,.grid.rep>.handle,.grid.rep .key,.grid.rep .legend,.grid.rep .mapkey,.grid.rep #mapkey,.grid.rep #views .btn:not([id]){display:none!important}
+#rep{display:flex;flex-direction:column;gap:8px;min-width:0;min-height:440px;height:calc(100vh - 76px);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-top:4px solid #0b5563;border-radius:6px;padding:10px 12px;font:14px/1.45 "IBM Plex Sans",system-ui,sans-serif}#rep[hidden]{display:none!important}
+#rep .rh{display:flex;justify-content:space-between;align-items:center;gap:10px}#rep .rt{font-weight:600;font-size:16px;line-height:1.25}#rep button,#rep a.b{font:600 13px/18px "IBM Plex Sans",system-ui,sans-serif;min-height:34px;padding:6px 11px;border-radius:5px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;white-space:nowrap;text-decoration:none}
+#rep .rc{display:flex;flex-wrap:wrap;gap:6px}#rep button[aria-pressed=true],#rep button.g{background:#0b5563;color:#fff;border-color:#0b5563}#rep .rv{flex:1;min-height:0;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#e9ece7;color:#1d2422;display:grid}#rep iframe{width:100%;height:100%;border:0}
+#rep .ask{align-self:center;justify-self:center;max-width:430px;padding:20px;text-align:center}#rep .ask p{margin:0 0 12px}#rep .drop{outline:3px dashed #0b5563;outline-offset:-10px}#rep .rf{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:12.5px;color:var(--muted)}#rep .rf button{min-height:28px;padding:3px 9px;font-weight:500}#rep .w{color:#a3211b;font-weight:600}
+.rep-b{background:#0b5563!important;color:#fff!important;border-color:#0b5563!important}#b-rep[aria-pressed=true]{background:#0b5563!important;color:#fff!important;border-color:#0b5563!important}
+@media (max-width:980px){#rep{position:fixed;inset:0;height:auto;z-index:70;border-radius:0}}`;document.head.appendChild(css);
+const el=document.createElement("aside");el.id="rep";el.hidden=true;el.setAttribute("aria-label","CNR report");el.innerHTML=`<div class="rh"><div class="rt" id="rep-t"></div><button type="button" id="rep-x">Close report</button></div><div class="rc" id="rep-c" role="group" aria-label="Pages for this item"></div><div class="rv" id="rep-v"></div><div class="rf" id="rep-f"></div><input type="file" id="rep-i" accept="application/pdf,.pdf" hidden>`;grid.appendChild(el);
+const q=i=>document.getElementById(i),tb=document.createElement("button");tb.type="button";tb.id="b-rep";tb.className=init.className;tb.textContent="CNR report";tb.title="Open the CNR report beside the drawing";tb.setAttribute("aria-pressed","false");init.after(tb);
+let file=null,url=null,pages=[],cur=1,name="",asked=false;
+const db=f=>new Promise((r,j)=>{const o=indexedDB.open("cnr-report",1);o.onupgradeneeded=()=>o.result.createObjectStore("f");o.onerror=()=>j(o.error);o.onsuccess=()=>{const t=o.result.transaction("f","readwrite"),x=f(t.objectStore("f"));t.oncomplete=()=>{r(x&&x.result);o.result.close()};t.onerror=()=>j(t.error)}});
+const setFile=f=>{if(url)URL.revokeObjectURL(url);file=f;url=f?URL.createObjectURL(f):null};
+function view(){const v=q("rep-v"),f=q("rep-f");v.textContent="";v.classList.remove("drop");[...q("rep-c").children].forEach(b=>b.setAttribute("aria-pressed",+b.dataset.p===cur));
+if(!file){v.innerHTML=`<div class="ask"><p><b>Choose the CNR report (PDF) on this computer.</b></p><p>“CIMA FINAL REPORT 10-12-2026.pdf”. It opens at page ${cur}. The file stays on this computer and is not uploaded.</p><button type="button" class="g">Choose the report</button></div>`;v.querySelector("button").onclick=()=>q("rep-i").click();f.textContent="You only need to do this once on this computer.";return}
+const wpt=cur===50?1191:cur>96&&cur<114?2384:595,zm=Math.max(15,Math.floor((v.clientWidth-34)/(wpt*96/72)*100)),s=`${url}#page=${cur}&${wpt===2384?"view=FitH":"zoom="+zm}&navpanes=0`;if(navigator.pdfViewerEnabled===false)v.innerHTML=`<div class="ask"><p><b>This browser cannot show a PDF inside the page.</b></p><p>Open the report and go to page ${cur}.</p><a class="b" target="_blank" href="${s}">Open the report</a></div>`;else{const i=document.createElement("iframe");i.title=`CNR report, page ${cur}`;i.src=s;v.appendChild(i)}
+f.innerHTML=(file.size===SIZE?"":'<span class="w">This is not the 10-12-2026 final report used for these page numbers, so the pages may not match.</span>')+'<span>Opened from this computer. Not uploaded.</span><button type="button">Remove the file from this page</button>';f.querySelector("button").onclick=()=>{setFile(null);db(s=>s.delete("pdf")).catch(()=>{});view()}}
+async function take(f){if(!f)return;const h=new TextDecoder().decode(await f.slice(0,1024).arrayBuffer());if(!h.includes("%PDF")){q("rep-f").innerHTML='<span class="w">That file is not a PDF. Choose the CNR report.</span>';return}setFile(f);view();db(s=>s.put(f,"pdf")).catch(()=>{})}
+q("rep-i").onchange=e=>{take(e.target.files[0]);e.target.value=""};
+["dragover","dragleave","drop"].forEach(t=>el.addEventListener(t,e=>{if(![...(e.dataTransfer||{types:[]}).types].includes("Files"))return;e.preventDefault();q("rep-v").classList.toggle("drop",t==="dragover");if(t==="drop")take(e.dataTransfer.files[0])}));
+async function open_(){if(el.hidden){el.hidden=false;grid.classList.add("rep");tb.setAttribute("aria-pressed","true");setTimeout(()=>REP.layout&&REP.layout(),80)}if(!file&&!asked){asked=true;try{const f=await db(s=>s.get("pdf"));if(f)setFile(f)}catch(_){}}}
+async function show(id,t){const r=REFS[id];if(!r)return;pages=r;name=t;cur=r[0][0];q("rep-t").textContent=name;const c=q("rep-c");c.textContent="";r.forEach(([p,l])=>{const b=document.createElement("button");b.type="button";b.dataset.p=p;b.textContent=l;b.onclick=()=>{cur=p;view()};c.appendChild(b)});await open_();view()}
+function close(){if(el.hidden)return;el.hidden=true;q("rep-v").textContent="";grid.classList.remove("rep");tb.setAttribute("aria-pressed","false");setTimeout(()=>REP.layout&&REP.layout(),80)}
+q("rep-x").onclick=close;init.addEventListener("click",close);
+tb.onclick=()=>{if(!el.hidden)return close();const s=REP.current&&REP.current();if(s)show(...s);else{q("rep-t").textContent="CNR report. Click any item on the drawing to jump to its page.";const c=q("rep-c");c.textContent="";[[1,"Cover"],[3,"Summary p. 3"],[16,"Proposals p. 16"],[40,"Cost p. 40"],[97,"Drawings p. 97"]].forEach(([p,l])=>{const b=document.createElement("button");b.type="button";b.dataset.p=p;b.textContent=l;b.onclick=()=>{cur=p;view()};c.appendChild(b)});cur=1;open_().then(view)}};
+const REP=window.REP={REFS,show,close,get on(){return !el.hidden},has:id=>!!REFS[id],first:id=>REFS[id][0][1],layout:null,current:null};
+REP.current=()=>repSel;REP.layout=()=>{const it=sel&&byId[sel];if(it)focusOn(it);else fitWork()};
+})();
+</script><!--/REP-->
 </body>
 </html>
