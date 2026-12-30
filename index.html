@@ -331,7 +331,7 @@ footer { font-size: 12.5px; color: var(--muted); }
         <div class="card intro">
           <div class="intro-card">
             <div class="eyebrow">The problem</div>
-            <p>Coal and black carbon are stored in the open. In heavy rain, water carries the black dust into the plant drains and on to Sungai Chuping. The dust settles in the drains until they become shallow. The workshop also gets frequent flash floods, because its ground is low and no drain takes the water away.</p>
+            <p>Coal and black carbon are stored in the open. In heavy rain, water carries the black dust into the plant drains and on to Sungai Chuping. The dust settles in the drains until they become shallow. The workshop also gets frequent flash floods, because its ground is low and it has no proper drain leading to the main drain.</p>
           </div>
           <div class="intro-card">
             <div class="eyebrow">What CNR proposes</div>
@@ -477,7 +477,7 @@ footer { font-size: 12.5px; color: var(--muted); }
         <h2>Questions for CNR</h2>
         <ol class="qs">
           <li><b>Is the 600 mm drain deep enough?</b> For the coal storage drain, CNR's calculation uses a depth of 2.32 m, which carries 82 m³ a minute against a peak flow of 78. Drawing 14/17 allows at most 1.8 m, and the BQ prices a drain only 0.6 m deep. By the same formula, 0.6 m deep carries about 18 m³ a minute (worked out for this page). <span class="why">Why it matters: a drain built to the BQ size would overflow in the design rain, and a deeper one costs more.</span></li>
-          <li><b>Pond 1 is smaller than its own settling requirement.</b> The calculation appendix works out 1,204 m² of settling surface and a length of 215 m. The pond provides 647.5 m² and 185 m. The appendix marks the volume as OK only by adding the cut-off drain to the pond. <span class="why">Why it matters: with less surface, fine dust may leave before it settles.</span></li>
+          <li><b>Pond 1 is smaller than its own settling requirement.</b> The calculation appendix works out 1,204 m² of settling surface and a length of 215 m. The pond provides 647.5 m² and 185 m. The appendix needs 1,805 m³ in total and reaches it only by adding the cut-off drain (245 m³) to the pond (1,619 m³). <span class="why">Why it matters: with less surface, fine dust may leave before it settles.</span></li>
           <li><b>How long is the 600 mm drain?</b> The BQ has 2,141 m. The routes on the drawings measure about 1,580 m. <span class="why">Why it matters: at RM250 a metre, the 560 m difference is about RM140,000.</span></li>
           <li><b>Soil strength is not confirmed yet.</b> The report uses 100 kN/m² “pending final soil investigation report”. <span class="why">Why it matters: weaker soil means more piling and a higher cost.</span></li>
           <li><b>Some works have no price.</b> No BQ item was found for the drying beds, the gravel filters, repairing the old south wall, or carting away the rejected coal. <span class="why">Why it matters: ask CNR whether another item covers them.</span></li>
@@ -491,10 +491,11 @@ footer { font-size: 12.5px; color: var(--muted); }
           <li><b>Coal feeding sump: the sheets conflict.</b> Sheets 05 and 08/17 close the sump outlet towards the workshop and send the water north. Sheet 10/17 still shows the old route open, with check dams. <span class="why">Why it matters: the contractor needs to know which sheet is right.</span></li>
           <li><b>The orifice location is not marked on the drawings.</b> The report asks for the wall near the safety office to be broken out, but no label for it was found on the drawings. <span class="why">Why it matters: the contractor needs the exact spot.</span></li>
           <li><b>Number of baffles.</b> The report says five units, but arranged as two on the left and two on the right, which makes four. <span class="why">Why it matters: quantity and price follow this number.</span></li>
+          <li><b>Which box culvert size is right?</b> The drawings say 900 × 900 mm. The BQ prices 1500 × 900 mm. <span class="why">Why it matters: a bigger culvert costs more, and the price should match what is built.</span></li>
           <li><b>What happens to the two roofed coal stores in the north?</b> Both stand on the 83 m × 85 m “future coal storage” site and are clearly visible on the satellite image. The report and BQ do not say whether they are kept, extended or demolished. <span class="why">Why it matters: if they must be demolished, that cost is not in the BQ.</span></li>
           <li><b>The storage roof and coal feeder are marked “by others”.</b> That means work by another party, so they appear to be outside the RM2.28 million. <span class="why">Why it matters: without a roof, rain still falls on the coal. The total cost may be higher.</span></li>
-          <li><b>Road concrete grade.</b> The report says G35 and G40; the BQ says G30. <span class="why">Why it matters: a higher grade costs more.</span></li>
-          <li><b>Land beyond the boundary (encroachment).</b> The report summary mentions three locations; the table has four. Two locations at Jalan Mata Ayer are each given as 5,520 m², but drawing 17/17 shows 1,330 m² and 4,190 m², which add up to 5,520 m². <span class="why">Why it matters: this area may have been counted twice.</span> <a href="https://azimcimaperlis.github.io/CNR/land/">See the Land issue page.</a></li>
+          <li><b>Road concrete grade.</b> Page 26 of the report says G35 or G40. Page 27 and the BQ say G30. <span class="why">Why it matters: a higher grade costs more.</span></li>
+          <li><b>Land beyond the boundary (encroachment).</b> The report summary mentions three locations; the table has four. The table gives 5,520 m² for each of the two locations at Jalan Mata Ayer. The labels on the plan in drawing 17/17 give 1,330 m² and 4,190 m², which add up to 5,520 m². <span class="why">Why it matters: this area may have been counted twice.</span> <a href="https://azimcimaperlis.github.io/CNR/land/">See the Land issue page.</a></li>
           <li><b>Coordinates.</b> The Northing labels jump by 50 m where the two plan sheets meet. The pond 2 coordinates in the report are also about 75 m away from its position on the drawing. <span class="why">Why it matters: the contractor sets out the site from the coordinates.</span></li>
         </ol>
       </section>
@@ -796,7 +797,7 @@ const WHY = {
   pond: ["Today coal dust is washed straight into the drains. The pond gives it time to settle first.", "RM156,940 for 413 m of L-shape wall and RM2,160 for excavation. The BQ does not split pond 1 and pond 2."],
   baffleA: ["Fast water would carry the dust straight through the pond.", "RM6,250 for the baffle walls and RM28,670 for the 1.2 m drain they stand in, both ends together."],
   baffleB: ["Same job as the west baffles, for water arriving from the east side.", "Included with the west baffles."],
-  culvert: ["Lorries must cross here, so the water goes under the road.", "RM113,534 for 124 m of box culvert, all locations together."],
+  culvert: ["Lorries must cross here, so the water goes under the road.", "RM113,534 for 124 m of box culvert, all locations together. The BQ size is 1500 × 900 mm; the drawing says 900 mm."],
   dry: ["Wet sediment is heavy and messy to move. It has to dry before it is reused or carted away.", "No separate item found in the BQ."],
   pond2: ["Water from the coal mill never reaches pond 1, so it needs its own pond before it leaves through Gate A.", "Included in the L-shape wall item of pond 1. Not priced separately."],
   road: ["A hard, sloped surface sends the coal water to the drain and can be washed. Machines also need a way in to clean the pond.", "About RM654,000 for the concrete road (excavation, base, concrete, joints) and about RM20,000 for the ramp. Steel bars are priced separately."],
@@ -804,12 +805,12 @@ const WHY = {
   wash: ["Tyres carry coal dust onto the other roads, and rain then washes it into the clean drains.", "RM80,000."],
   toilet: ["The storage area is far from the existing toilets.", "RM60,810 (Bill 8)."],
   pcw: ["Loose coal spreads into the drains. A wall holds the pile and keeps the rainwater inside.", "RM95,360 for 298 m."],
-  cutoff: ["Without it, black water spreads to the clean drains and on to the river.", "About RM120,000 (±480 m × RM250, worked out here). The BQ prices all 600 mm drain together: 2,141 m, RM535,250."],
+  cutoff: ["Without it, black water spreads to the clean drains and on to the river.", "About RM120,000 (±480 m × RM250, worked out here), without digging and base. The BQ prices all 600 mm drain together: 2,141 m, RM535,250."],
   scupper: ["Collects the thin sheet of water that runs off the lorry road.", "RM27,210 for the V drain and RM25,200 for 200 m of 150 mm uPVC scupper pipe."],
-  feed: ["This is where black water starts its way to the workshop today.", "About RM85,000 (±340 m × RM250, worked out here). The BQ prices all 600 mm drain together: 2,141 m, RM535,250."],
+  feed: ["This is where black water starts its way to the workshop today.", "About RM85,000 (±340 m × RM250, worked out here), without digging and base. The BQ prices all 600 mm drain together: 2,141 m, RM535,250."],
   links: ["The water has to pass under the lorry road to reach the cut-off drain.", "Included in the RM113,534 for box culvert."],
-  outlet: ["Settled water needs its own way out, so it does not mix with black water again.", "About RM147,500 (±590 m × RM250, worked out here). The BQ prices all 600 mm drain together: 2,141 m, RM535,250."],
-  transfer: ["The workshop ground is low and has no outlet drain, so water collects there.", "About RM42,500 (±170 m × RM250, worked out here). The BQ prices all 600 mm drain together: 2,141 m, RM535,250."],
+  outlet: ["Settled water needs its own way out, so it does not mix with black water again.", "About RM147,500 (±590 m × RM250, worked out here), without digging and base. The BQ prices all 600 mm drain together: 2,141 m, RM535,250."],
+  transfer: ["The workshop ground is low and has no proper drain leading to the main drain, so water collects there.", "About RM42,500 (±170 m × RM250, worked out here), without digging and base. The BQ prices all 600 mm drain together: 2,141 m, RM535,250."],
   orifice: ["The small opening holds water back, and the low workshop floods.", "Not named in the BQ. RM1,500 for “RC Culvert” demolition may be it. Confirm with CNR."],
   plug: ["This outlet is how coal water reaches the workshop drains.", "Not named in the BQ."],
   deslA: ["Sediment takes up space in the drain, so it carries less water.", "The BQ allows RM2,100 for “existing drain cleaning along the roadside” but does not say which drains."],
@@ -942,7 +943,7 @@ handle.addEventListener("pointerenter", e => { if (e.pointerType === "mouse" && 
 
 /* ---------- guided tour ---------- */
 const TOUR = [
-  { t: "The problem today", ids: ["stock", "orifice"], work: 1, s: "The coal stockpile is exposed to rain. Rainwater carries coal dust into the drains and towards Sungai Chuping. The workshop also gets flash floods: its ground is low, it has no outlet drain, and a small orifice near the safety office holds the water back." },
+  { t: "The problem today", ids: ["stock", "orifice"], work: 1, s: "The coal stockpile is exposed to rain. Rainwater carries coal dust into the drains and towards Sungai Chuping. The workshop also gets flash floods: its ground is low, it has no proper drain leading to the main drain, and a small orifice near the safety office holds the water back." },
   { t: "Gather the coal in one place", ids: ["store1", "store2", "pcw", "exwall"], s: "The two green areas are the new coal storage sites. Concrete walls at least 2.4 m high are installed so the coal can be piled high without spilling out. The storage roof is marked as work by others." },
   { t: "Surround it with drains", ids: ["cutoff", "scupper", "feed", "links", "plug", "exdrainW", "exdrainE"], s: "A 600 mm concrete drain runs around the storage. The existing coal storage and coal feeding area also get new drains. All the dirty water is sent north, and the old route to Ketapang is closed." },
   { t: "Settle the dust in pond 1", ids: ["pond", "baffleA", "baffleB", "culvert", "dry"], s: "The rejected coal piled on this site is levelled and carted away. Dirty water enters the sedimentation pond, a concrete channel 185 m long. The water moves slowly inside, so the dust falls to the bottom. The sediment is dug out and dried on the drying beds. The diagram “How the sedimentation pond works” in this panel shows how." },
