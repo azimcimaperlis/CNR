@@ -172,7 +172,7 @@ svg.no-vec .it:not(.zone) { display: none; }
 .tour .cs { font-size: 14px; min-height: 9em; }
 
 .tour-nav { display: flex; gap: 6px; }
-.steps { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; margin: 4px 0 6px; }
+.steps { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 4px; margin: 4px 0 6px; }
 .steps button { border: 1px solid var(--line); background: none; border-radius: 4px; padding: 7px 0; cursor: pointer; font: 600 13px var(--font-mono); color: var(--ink); }
 .steps button:hover { border-color: var(--muted); }
 .steps button.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
@@ -321,7 +321,7 @@ footer { font-size: 12.5px; color: var(--muted); }
           <div class="tour-nav"><button class="tb" id="tour-prev" type="button" disabled>Back</button><button class="tb primary" id="tour-next" type="button">Start</button></div>
         </div>
         <div class="steps" id="tour-steps" role="group" aria-label="Choose a step"></div>
-        <div class="ct" id="tour-t">Follow the rainwater in 8 steps</div>
+        <div class="ct" id="tour-t">Follow the rainwater in 9 steps</div>
         <div class="cs" id="tour-s">Press Start. Each step highlights one part of the proposal on the plan and explains it in plain language.</div>
       </div>
 
@@ -945,11 +945,12 @@ const TOUR = [
   { t: "The problem today", ids: ["stock", "orifice"], work: 1, s: "The coal stockpile is exposed to rain. Rainwater carries coal dust into the drains and towards Sungai Chuping. The workshop also gets flash floods: its ground is low, it has no outlet drain, and a small orifice near the safety office holds the water back." },
   { t: "Gather the coal in one place", ids: ["store1", "store2", "pcw", "exwall"], s: "The two green areas are the new coal storage sites. Concrete walls at least 2.4 m high are installed so the coal can be piled high without spilling out. The storage roof is marked as work by others." },
   { t: "Surround it with drains", ids: ["cutoff", "scupper", "feed", "links", "plug", "exdrainW", "exdrainE"], s: "A 600 mm concrete drain runs around the storage. The existing coal storage and coal feeding area also get new drains. All the dirty water is sent north, and the old route to Ketapang is closed." },
-  { t: "Settle the dust in pond 1", ids: ["pond", "baffleA", "baffleB", "culvert", "dry"], s: "Dirty water enters the sedimentation pond, a concrete channel 185 m long. The water moves slowly inside, so the dust falls to the bottom. The sediment is dug out and dried on the drying beds. The diagram “How the sedimentation pond works” in this panel shows how." },
+  { t: "Settle the dust in pond 1", ids: ["pond", "baffleA", "baffleB", "culvert", "dry"], s: "The rejected coal piled on this site is levelled and carted away. Dirty water enters the sedimentation pond, a concrete channel 185 m long. The water moves slowly inside, so the dust falls to the bottom. The sediment is dug out and dried on the drying beds. The diagram “How the sedimentation pond works” in this panel shows how." },
   { t: "Carry the water out to the east", ids: ["outlet", "orifice"], s: "The settled water is carried by a new drain, ±590 m long, along the concrete road to the main drain behind the safety office. There, the orifice wall blocking the way is broken out so the water can flow full." },
   { t: "Lorries leave without carrying dust", ids: ["road", "wash", "turn", "toilet"], s: "An 8 m wide concrete road is built for lorries going to the storage. Before leaving, lorries pass through an automatic wheel wash so dust is not carried onto other roads. At the end of the road there is a lorry turning area and a toilet." },
   { t: "Solve the workshop flooding", ids: ["transfer", "deslA", "deslB", "deslC", "gravA", "gravB", "checkdam"], s: "New drains are installed on three sides of the workshop and run into the large concrete drain. The existing drains are desludged, the gravel filters are serviced or replaced, and check dams are installed to hold back coal powder." },
-  { t: "A second pond at Gate A", ids: ["pond2"], s: "Another, smaller sedimentation pond is built near the weighbridge to treat water from the coal mill before it enters the main drain." }
+  { t: "A second pond at Gate A", ids: ["pond2"], s: "Another, smaller sedimentation pond is built near the weighbridge to treat water from the coal mill before it enters the main drain." },
+  { t: "Keep it working after completion", ids: ["pond", "baffleA", "baffleB", "dry"], s: "CNR says the pond keeps working only if it is looked after. Every week, check the baffle walls, the inlet and the outlet. After heavy rain, check for sediment and blockage. Skim off floating carbon, dig out the sediment, dry it on the drying beds, and keep a record. Water samples are compared with today's reading: 500 mg/L of suspended solids." }
 ];
 let ti = -1;
 TOUR.forEach((st, i) => {
