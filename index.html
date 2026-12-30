@@ -267,6 +267,9 @@ h2.sec-h { margin: 0; font-size: 1.05rem; }
 .qs b { font-weight: 600; }
 .note { background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 6px; padding: 10px 12px; font-size: 13.5px; }
 footer { font-size: 12.5px; color: var(--muted); }
+.kt{all:unset;cursor:pointer;pointer-events:auto;font:600 12px/18px "IBM Plex Sans",system-ui,sans-serif;grid-column:1/-1}.kt::after{content:" –"}.shut>.kt::after{content:" +"}.shut>:not(.kt){display:none!important}.kt:focus-visible{outline:2px solid #0b62bd;outline-offset:3px}
+@media (min-width:901px){.caption:has(#cap-x[hidden]){min-height:0;padding:4px 12px}.caption:has(#cap-x[hidden]) .ct{display:none}}
+@media (min-width:981px) and (max-width:1450px),(min-width:981px) and (max-height:760px){.wrap{padding-top:8px!important;padding-bottom:8px!important}header.top{padding-bottom:6px;margin-bottom:8px}header.top h1{font-size:1.25rem}.nav1 a,.nav1 button{height:32px;padding:5px 11px;font-size:13px}.grid{grid-template-columns:minmax(0,1fr) 16px 330px;gap:0 6px}.grid.closed{grid-template-columns:minmax(0,1fr) 16px}.zb.txt{height:30px;padding:0 9px}.zb{width:32px;height:32px}.stage-col{gap:6px}.caption{padding:5px 12px;min-height:40px}.caption .cs{font-size:13px}.tour{margin-bottom:6px;padding:8px 10px}.tour .cs{min-height:5.6em;font-size:13.5px}.panel{padding-bottom:6px}.panel .sec-h .eyebrow{display:none}.sec-h button{padding:8px 2px}.mapkey{bottom:36px;padding:5px 9px 6px;font-size:11.5px;gap:2px 7px}}
 header.top{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:16px;padding-bottom:8px;margin-bottom:10px;border-bottom:2px solid var(--ink)}
 header.top h1{font-size:clamp(1.05rem,1.75vw,1.5rem);line-height:1.15;margin:0;white-space:nowrap}
 .nav1{display:flex;gap:7px;flex:none}
@@ -788,7 +791,7 @@ function fit(x0, y0, x1, y1, pad = 24, maxK = KMAX) {
   tx = w / 2 - (x0 + x1) / 2 * k; ty = h / 2 - (y0 + y1) / 2 * k; apply();
 }
 const fitAll = () => fit(0, 0, D.w, D.h, 8);
-const fitWork = () => fit(10, 20, 2780, 2420, 8);
+const fitWork = () => fit(10, -190, 2780, 2420, 6);
 function scaleBar() {
   if (!D) return;
   const pxm = k * D.ppm, raw = 110 / pxm, p10 = Math.pow(10, Math.floor(Math.log10(raw)));
@@ -1145,6 +1148,8 @@ fetch("plan-data.json").then(r => { if (!r.ok) throw new Error(r.status); return
   new ResizeObserver(() => { kMin = Math.min(stage.clientWidth / D.w, stage.clientHeight / D.h) * 0.85; placePins(); }).observe(stage);
 }).catch(() => { $("loading").textContent = "The plan data could not be loaded. Try reloading the page."; });
 </script>
+<script>/* colour key folds */(()=>{const k=document.querySelector(".mapkey")||document.querySelector(".stage .key");k.removeAttribute("aria-hidden");const o=k.querySelector("b");if(o)o.remove();const b=document.createElement("button");b.type="button";b.className="kt";b.textContent="Colour key";const s=v=>{k.classList.toggle("shut",!v);b.setAttribute("aria-expanded",v);window.placePins&&placePins()};b.onclick=()=>s(k.classList.contains("shut"));b.setAttribute("aria-expanded",true);k.prepend(b);document.getElementById("b-init").addEventListener("click",()=>s(true))})()</script>
+<style>@media (min-width:981px) and (max-width:1120px){.nav1 a,.nav1 button{padding:5px 8px;font-size:12.5px}header.top h1{font-size:1.12rem}}</style>
 <!--REP--><script>
 /* CNR report beside the drawing. The report on this site is locked (AES-256-GCM); the password is not in this site. */
 (()=>{
