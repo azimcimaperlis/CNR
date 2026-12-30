@@ -19,11 +19,13 @@ im=Image.open(N+'page/aras.png').resize((670,960)); im.save(S+'aras.png')
 H=open(N+'v3/2d.html',encoding='utf-8').read()
 pick=lambda a,b:H[H.index(a):H.index(b,H.index(a))+len(b)]
 js=pick('const ITEMS = [','\n];')+pick('const SHORT = {','};')+pick('const TOUR = [','\n];')
-js+='console.log(JSON.stringify({ITEMS:ITEMS.map(({id,cat,major,t,s,d,p,flag,src},i)=>({id,cat,major,t,s,d,p,flag,src,n:i+1})).filter(i=>SHORT[i.id]),SHORT,TOUR}))'
+js+=pick('const WHY = {','\n};')+pick('const LABELS = [','\n];')
+js+='console.log(JSON.stringify({ITEMS:ITEMS.map(({id,cat,major,t,s,d,p,flag,src},i)=>({id,cat,major,t,s,d,p,flag,src,n:i+1})).filter(i=>SHORT[i.id]),SHORT,TOUR,WHY,LABELS}))'
 T=subprocess.run(['node','-e',js],capture_output=True,text=True,check=True).stdout.strip()
 P=N+'v3/package/'
 t=open(N+'v3/page.html',encoding='utf-8').read()
 t=t.replace('/*THREE*/',open(P+'build/three.min.js').read().replace('</script','<\\/script')).replace('/*ORBIT*/',open(P+'examples/js/controls/OrbitControls.js').read()).replace('/*TEXT*/','const TX='+T.replace('</','<\\/')+';')
+also=H[H.index('<h2>What else CNR says</h2>')+len('<h2>What else CNR says</h2>'):]; t=t.replace('/*ALSO*/',also[:also.index('</section>')].strip())
 import base64,os
 u=lambda f,m:'data:image/%s;base64,'%m+base64.b64encode(open(S+f,'rb').read()).decode()
 t=t.replace('/*MODEL*/',open(S+'model.json').read()).replace('/*BASE*/',u('base.webp','webp')).replace('/*ARAS*/',u('aras.png','png'))

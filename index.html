@@ -217,6 +217,7 @@ h2 { font-family: var(--font-display); font-weight: 600; font-size: 1.12rem; mar
 .lg-ticks { position: relative; height: 16px; font: 11px var(--font-mono); color: var(--muted); }
 .lg-ticks span { position: absolute; top: 2px; transform: translateX(-50%); }
 .lg-cap { font-size: 12.5px; color: var(--muted); }
+.panel section h3 { font: 600 14.5px/1.3 var(--font-body, inherit); margin: 14px 0 5px; }
 .sum { margin: 0 0 10px; padding-left: 18px; display: flex; flex-direction: column; gap: 5px; font-size: 14px; }
 .group { border-top: 1px solid var(--line); }
 .group:last-child { border-bottom: 1px solid var(--line); }
@@ -442,16 +443,51 @@ footer { font-size: 12.5px; color: var(--muted); }
       </section>
 
       <section>
+        <div class="eyebrow">Easy to miss in the report</div>
+        <h2>What else CNR says</h2>
+        <h3>Upkeep the plant must do</h3>
+        <ul class="sum">
+          <li><b>Every week:</b> check the baffle walls, the inlet and the outlet.</li>
+          <li><b>After heavy rain:</b> check for sediment and blockage.</li>
+          <li><b>As needed:</b> skim off floating black carbon by hand, dig out the sediment, repair damaged baffles.</li>
+          <li><b>Always:</b> dry the waste on the drying beds and keep a record of each check.</li>
+        </ul>
+        <p class="small">CNR says the pond keeps working only if this is done.</p>
+        <h3>How dirty the water is now</h3>
+        <p>Sample taken on 11 November 2026 after heavy rain: suspended solids (TSS) <b>500 mg/L</b>, turbidity <b>800 NTU</b>. Later samples at the pond inlet and outlet will be compared with these figures.</p>
+        <h3>What the design is based on</h3>
+        <ul class="sum">
+          <li>50-year rain plus 15% for climate change. For the coal storage drain that is about 188 mm an hour.</li>
+          <li>Site area 32.856 ha. Pond 1 serves 4.15 ha and pond 2 serves 0.81 ha; 11.32 ha drains directly to the main watercourse.</li>
+          <li>CNR concludes the system is adequate, “except for railway area will experience slight localized ponding”.</li>
+        </ul>
+        <h3>Also in the price</h3>
+        <ul class="sum">
+          <li>Piling: 34 concrete piles, RM55,800.</li>
+          <li>Safety handrail: 150 m, RM36,225.</li>
+          <li>Steel gratings for drains and sumps: 20 m², RM24,856.</li>
+          <li>Turfing: 934 m², RM9,340.</li>
+          <li>Silt fence, sandbags and rock check dams during construction: RM19,797.</li>
+          <li>Completion period: 26 weeks.</li>
+        </ul>
+      </section>
+
+      <section>
         <div class="eyebrow">Found while overlaying the drawings</div>
         <h2>Questions for CNR</h2>
         <ol class="qs">
+          <li><b>Is the 600 mm drain deep enough?</b> For the coal storage drain, CNR's calculation uses a depth of 2.32 m, which carries 82 m³ a minute against a peak flow of 78. Drawing 14/17 allows at most 1.8 m, and the BQ prices a drain only 0.6 m deep. By the same formula, 0.6 m deep carries about 18 m³ a minute (worked out for this page). <span class="why">Why it matters: a drain built to the BQ size would overflow in the design rain, and a deeper one costs more.</span></li>
+          <li><b>Pond 1 is smaller than its own settling requirement.</b> The calculation appendix works out 1,204 m² of settling surface and a length of 215 m. The pond provides 647.5 m² and 185 m. The appendix marks the volume as OK only by adding the cut-off drain to the pond. <span class="why">Why it matters: with less surface, fine dust may leave before it settles.</span></li>
+          <li><b>How long is the 600 mm drain?</b> The BQ has 2,141 m. The routes on the drawings measure about 1,580 m. <span class="why">Why it matters: at RM250 a metre, the 560 m difference is about RM140,000.</span></li>
+          <li><b>Soil strength is not confirmed yet.</b> The report uses 100 kN/m² “pending final soil investigation report”. <span class="why">Why it matters: weaker soil means more piling and a higher cost.</span></li>
+          <li><b>Some works have no price.</b> No BQ item was found for the drying beds, the gravel filters, repairing the old south wall, or carting away the rejected coal. <span class="why">Why it matters: ask CNR whether another item covers them.</span></li>
           <li><b>Water may spill at the coal feeding area before it reaches the pond weir.</b> The weir of pond 1 is at 16.40 m. The ground beside the new coal feeding drain is about 15.6–16.2 m, and that drain connects directly to the pond. <span class="why">Why it matters: if the pond level rises in extreme rain, water may back up and collect in the low area first. Ask CNR to check the backwater effect.</span></li>
-          <li><b>Pond 2 at Gate A: different sizes.</b> The report and the drawing label say 10 m × 6 m (90 m³). The calculation appendix uses 30 m × 8 m (600 m³), and the shape on the drawing is also about 30 m × 8 m. The calculation needs 229 m³. <span class="why">Why it matters: if it is built at 90 m³, it is smaller than CNR's own calculated requirement.</span></li>
+          <li><b>Pond 2 at Gate A: different sizes.</b> The report and the drawing label say 10 m × 6 m (90 m³). The calculation appendix uses 30 m × 8 m (600 m³), and the shape on the drawing is also about 30 m × 8 m. The calculation summary gives a third volume, 480 m³. The calculation needs 229 m³. <span class="why">Why it matters: if it is built at 90 m³, it is smaller than CNR's own calculated requirement.</span></li>
           <li><b>Pond 1: how deep is it really?</b> The report says 3.75 m on average (2,428 m³). The calculation appendix uses 2.5 m (1,619 m³). On the drawing, from the floor at 14.50 m to the weir at 16.40 m is only 1.9 m (about 1,230 m³, worked out for this page). Requirement: 1,377 m³. <span class="why">Why it matters: the volume below the weir decides how much rainwater can be held.</span></li>
           <li><b>Pond floor level.</b> The report says 4.15 m; the drawing shows 14.50 m. <span class="why">Why it matters: the ground there is 17–19 m, so 4.15 m does not make sense. It is probably a typing error.</span></li>
           <li><b>Pond earthworks look small in the BQ.</b> The BQ has 180 m³ of excavation for the pond, while the volume of pond 1 in the report is 2,428 m³. Part of the site is already an earth drain. <span class="why">Why it matters: missing quantities can become extra claims during the works.</span></li>
           <li><b>Desludging has only a small allowance in the price list.</b> The drawings mark several existing drains and a sump for desludging. The BQ allows RM2,100 for “existing drain cleaning along the roadside” and RM1,580 for repairing 100 m of roadside drain. No other desludging item was found. <span class="why">Why it matters: ask CNR which drains the RM2,100 covers. The rest may be an extra cost.</span></li>
-          <li><b>Cut-off drain gradient.</b> The report says 1:500 to 1:800; the drawings say 1:300. <span class="why">Why it matters: a flatter drain flows slowly and silts up faster.</span></li>
+          <li><b>Cut-off drain gradient.</b> The report says 1:500 to 1:800, with a minimum of 1:1000; the drawings say 1:300. <span class="why">Why it matters: a flatter drain flows slowly and silts up faster.</span></li>
           <li><b>Coal feeding sump: the sheets conflict.</b> Sheets 05 and 08/17 close the sump outlet towards the workshop and send the water north. Sheet 10/17 still shows the old route open, with check dams. <span class="why">Why it matters: the contractor needs to know which sheet is right.</span></li>
           <li><b>The orifice location is not marked on the drawings.</b> The report asks for the wall near the safety office to be broken out, but no label for it was found on the drawings. <span class="why">Why it matters: the contractor needs the exact spot.</span></li>
           <li><b>Number of baffles.</b> The report says five units, but arranged as two on the left and two on the right, which makes four. <span class="why">Why it matters: quantity and price follow this number.</span></li>
@@ -489,6 +525,8 @@ footer { font-size: 12.5px; color: var(--muted); }
           <div><dt>Gravel filter</dt><dd>A layer of small stones that filters silt out of the water.</dd></div>
           <div><dt>50-year rain (ARI 50)</dt><dd>Heavy rain expected on average once in 50 years. The pond is designed for rain of that size.</dd></div>
           <div><dt>BQ (bill of quantities)</dt><dd>The list of quantities and prices for every work item. The project cost estimate is the total of this list.</dd></div>
+          <div><dt>TSS (total suspended solids)</dt><dd>The weight of fine dust and silt floating in one litre of water. Lower is cleaner.</dd></div>
+          <div><dt>Turbidity (NTU)</dt><dd>How cloudy the water is. Lower is clearer.</dd></div>
           <div><dt>Black carbon</dt><dd>Very fine, light, black carbon powder.</dd></div>
           <div><dt>PRL</dt><dd>Proposed road surface level.</dd></div>
           <div><dt>Cul-de-sac</dt><dd>The widened end of a dead-end road where lorries can turn around.</dd></div>
@@ -655,7 +693,7 @@ CATS.forEach(c => {
     const dl = (it.d || []).map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("");
     r.innerHTML = `<input type="checkbox" id="c-${it.id}" checked aria-label="Show ${it.t}">
       <button type="button" id="b-${it.id}" aria-expanded="false"><span class="num${it.cat === "zon" ? " z" : ""}"${it.cat === "zon" ? ` style="background:${it.col};color:${inkOn(it.col)}"` : ""}>${it.n || (it.cat === "zon" ? it.lvl : "◆")}</span><span><span class="rt">${it.t}</span><br><span class="rs">${it.s}</span></span></button>
-      <div class="detail" hidden>${it.p ? `<p>${it.p}</p>` : ""}${it.flag ? `<p class="flag">${it.flag}</p>` : ""}${dl ? `<div class="dl-h">Technical details</div><dl>${dl}</dl>` : ""}<p class="src">Reference: ${it.src}</p></div>`;
+      <div class="detail" hidden>${WHY[it.id] ? `<p><b>Why:</b> ${WHY[it.id][0]}</p><p><b>Cost:</b> ${WHY[it.id][1]}</p>` : ""}${it.p ? `<p>${it.p}</p>` : ""}${it.flag ? `<p class="flag">${it.flag}</p>` : ""}${dl ? `<div class="dl-h">Technical details</div><dl>${dl}</dl>` : ""}<p class="src">Reference: ${it.src}</p></div>`;
     r.querySelector("button").addEventListener("click", () => select(sel === it.id ? null : it.id, true));
     r.querySelector("input").addEventListener("change", e => { vis[it.id] = e.target.checked; if (!vis[it.id] && sel === it.id) select(null); syncGroup(c.k); applyVis(); });
     gb.appendChild(r); rows[it.id] = r;
@@ -754,6 +792,39 @@ function readAt(cx, cy, pinIt) {
   ro.textContent = isNaN(z) ? "No survey point nearby" : "Level here ≈ " + z.toFixed(1) + " m";
   if (pinIt) { probe = [wx, wy]; placePins(); }
 }
+const WHY = {
+  pond: ["Today coal dust is washed straight into the drains. The pond gives it time to settle first.", "RM156,940 for 413 m of L-shape wall and RM2,160 for excavation. The BQ does not split pond 1 and pond 2."],
+  baffleA: ["Fast water would carry the dust straight through the pond.", "RM6,250 for the baffle walls and RM28,670 for the 1.2 m drain they stand in, both ends together."],
+  baffleB: ["Same job as the west baffles, for water arriving from the east side.", "Included with the west baffles."],
+  culvert: ["Lorries must cross here, so the water goes under the road.", "RM113,534 for 124 m of box culvert, all locations together."],
+  dry: ["Wet sediment is heavy and messy to move. It has to dry before it is reused or carted away.", "No separate item found in the BQ."],
+  pond2: ["Water from the coal mill never reaches pond 1, so it needs its own pond before it leaves through Gate A.", "Included in the L-shape wall item of pond 1. Not priced separately."],
+  road: ["A hard, sloped surface sends the coal water to the drain and can be washed. Machines also need a way in to clean the pond.", "About RM654,000 for the concrete road (excavation, base, concrete, joints) and about RM20,000 for the ramp. Steel bars are priced separately."],
+  turn: ["Lorries can turn around without reversing back along the storage.", "Not priced separately from the concrete road."],
+  wash: ["Tyres carry coal dust onto the other roads, and rain then washes it into the clean drains.", "RM80,000."],
+  toilet: ["The storage area is far from the existing toilets.", "RM60,810 (Bill 8)."],
+  pcw: ["Loose coal spreads into the drains. A wall holds the pile and keeps the rainwater inside.", "RM95,360 for 298 m."],
+  cutoff: ["Without it, black water spreads to the clean drains and on to the river.", "About RM120,000 (±480 m × RM250, worked out here). The BQ prices all 600 mm drain together: 2,141 m, RM535,250."],
+  scupper: ["Collects the thin sheet of water that runs off the lorry road.", "RM27,210 for the V drain and RM25,200 for 200 m of 150 mm uPVC scupper pipe."],
+  feed: ["This is where black water starts its way to the workshop today.", "About RM85,000 (±340 m × RM250, worked out here). The BQ prices all 600 mm drain together: 2,141 m, RM535,250."],
+  links: ["The water has to pass under the lorry road to reach the cut-off drain.", "Included in the RM113,534 for box culvert."],
+  outlet: ["Settled water needs its own way out, so it does not mix with black water again.", "About RM147,500 (±590 m × RM250, worked out here). The BQ prices all 600 mm drain together: 2,141 m, RM535,250."],
+  transfer: ["The workshop ground is low and has no outlet drain, so water collects there.", "About RM42,500 (±170 m × RM250, worked out here). The BQ prices all 600 mm drain together: 2,141 m, RM535,250."],
+  orifice: ["The small opening holds water back, and the low workshop floods.", "Not named in the BQ. RM1,500 for “RC Culvert” demolition may be it. Confirm with CNR."],
+  plug: ["This outlet is how coal water reaches the workshop drains.", "Not named in the BQ."],
+  deslA: ["Sediment takes up space in the drain, so it carries less water.", "The BQ allows RM2,100 for “existing drain cleaning along the roadside” but does not say which drains."],
+  deslB: ["Sediment takes up space in the drain, so it carries less water.", "The BQ allows RM2,100 for “existing drain cleaning along the roadside” but does not say which drains."],
+  deslC: ["If the downstream end is choked, everything upstream backs up.", "The BQ allows RM2,100 for “existing drain cleaning along the roadside” but does not say which drains."],
+  gravA: ["A clogged filter holds water back.", "No item found in the BQ."],
+  gravB: ["A clogged filter holds water back.", "No item found in the BQ."],
+  checkdam: ["Catches coal powder before it moves down the drain.", "RM3,000 for 6 m³ of rock check dam, listed under erosion control."],
+  stock: ["It stands where the pond will be built, and rain washes dust off it.", "No item found in the BQ for carting the coal away."],
+  exdrainW: ["The new concrete drain replaces it. An open earth drain lets coal water soak away.", "Not named in the BQ. RM4,670 for filling at drains may cover it."],
+  exdrainE: ["It has to line up with the new cut-off drain.", "Not named in the BQ. RM1,580 for repairing 100 m of roadside drain may cover it."],
+  exwall: ["It is reused as the south side of the storage.", "No item found in the BQ."],
+  store1: ["Coal under one roof and behind walls stays dry and loses less dust.", "The roof is “by others”, so it appears to be outside the RM2.28 million."],
+  store2: ["A second bay near the coal feeding area.", "The roof and feeder are “by others”, so they appear to be outside the RM2.28 million."]
+};
 const SHORT = { pond: "Sedimentation pond 1", baffleA: "Baffle walls", baffleB: "Baffle walls", culvert: "Box culvert", dry: "Drying beds", pond2: "Sedimentation pond 2", road: "Concrete lorry road", turn: "Lorry turning area", wash: "Wheel wash", toilet: "Toilet",
   pcw: "Concrete wall", cutoff: "Cut-off drain", scupper: "Scupper drain", feed: "Coal feeding drain", links: "Box culvert", outlet: "Discharge drain", transfer: "Workshop drain", orifice: "Orifice opened up", plug: "Outlet closed",
   deslA: "Desludging", deslB: "Desludging", deslC: "Desludging", gravA: "Gravel filter", gravB: "Gravel filter", checkdam: "Check dam", stock: "Stockpile removed", exdrainW: "Earth drain filled in", exdrainE: "0.9 m drain repaired", exwall: "Old wall repaired",
