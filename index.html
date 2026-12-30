@@ -121,6 +121,15 @@ svg.no-vec .it:not(.zone) { display: none; }
 .leads .on .lv { stroke: var(--paper-ink); stroke-width: 2.4; } .leads .on circle { fill: var(--paper-ink); }
 .lbl { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%) rotate(var(--r, 0deg)); font: 600 10.5px/1.1 var(--font-display); letter-spacing: .1em; text-transform: uppercase; color: #5a645f; white-space: nowrap; pointer-events: none;
   text-shadow: 0 0 2px #fbfaf6, 0 0 3px #fbfaf6, 0 0 4px #fbfaf6; }
+.gate { position: absolute; left: 0; top: 0; width: 0; height: 0; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; z-index: 3; }
+.gate i { position: absolute; left: -8px; top: -8px; width: 16px; height: 16px; background: #0b5563; border: 2px solid #fff; border-radius: 3px; box-shadow: 0 1px 4px rgba(0,0,0,.45); }
+.gate i::after { content: ""; position: absolute; left: 2px; right: 2px; top: 5px; height: 2px; background: #fff; }
+.gate span { position: absolute; left: 13px; top: -12px; background: #0b5563; color: #fff; border: 1.5px solid #fff; border-radius: 5px; font: 700 13px/21px var(--font-body); padding: 0 8px; white-space: nowrap; box-shadow: 0 1px 4px rgba(0,0,0,.4); }
+.gate.lft span { left: auto; right: 13px; }
+.gate small { font-weight: 500; font-size: 12px; margin-left: 6px; } .gate.sm small { display: none; }
+.gate:focus-visible span { outline: 3px solid #0b62bd; }
+.mapkey i.gt { width: 12px; height: 12px; border: 0; border-radius: 3px; background: #0b5563; justify-self: center; }
+.satim .lbl { color: #fff !important; font-size: 11.5px; text-shadow: 0 0 2px #000, 0 0 3px #000, 0 0 5px #000 !important; }
 .lbl.w { color: #2a6aa6; font-style: italic; text-shadow: 0 0 2px #fff, 0 0 3px #fff; }
 .mapkey { position: absolute; left: 10px; bottom: 44px; background: rgba(255,255,255,.93); border: 1px solid #c9cfcb; border-radius: 5px; padding: 7px 10px 8px; font: 12px/1.25 var(--font-body); color: var(--paper-ink); pointer-events: none; display: grid; grid-template-columns: 26px auto; gap: 4px 8px; align-items: center; }
 .mapkey b { grid-column: 1 / -1; font: 500 10.5px var(--font-mono); text-transform: uppercase; letter-spacing: .08em; color: #5b6662; }
@@ -299,10 +308,11 @@ footer { font-size: 12.5px; color: var(--muted); }
           <i class="cat-ubah dsh pv"></i><span class="pv">Repair of existing</span>
           <i class="cat-rizab gr pv"></i><span class="pv">Coal storage site</span>
           <i class="arr pv"></i><span class="pv">Arrow: flow direction</span>
+          <i class="gt"></i><span>Gate: drain water leaves here</span>
         </div>
         <div class="scalebar" id="scalebar"><span></span><i></i></div>
         <div class="north">N</div>
-        <div id="sat-cr" hidden style="position:absolute;right:60px;bottom:6px;font-size:11px;background:rgba(255,255,255,.88);color:#1d2422;padding:1px 6px;border-radius:3px;pointer-events:none">Satellite imagery: Esri, Maxar, Earthstar Geographics</div>
+        <div id="sat-cr" hidden style="position:absolute;right:60px;bottom:6px;font-size:11px;background:rgba(255,255,255,.88);color:#1d2422;padding:1px 6px;border-radius:3px;pointer-events:none">Satellite image 24 Jan 2026, 0.34 m per pixel. Esri, Vantor, Earthstar Geographics</div>
         <div class="readout" id="readout" hidden></div>
         <div class="loading" id="loading">Loading plan (3 MB)…</div>
       </div>
@@ -352,7 +362,7 @@ footer { font-size: 12.5px; color: var(--muted); }
           <li><b>The drain beside the KTM railway is dropped.</b> Water from the pond now goes east, along the concrete road, to the drain behind the safety office.</li>
           <li><b>The orifice near the safety office is opened up.</b> The wall blocking it is broken out so the box culvert can flow full.</li>
           <li><b>A second sedimentation pond beside the weighbridge</b>, for water from the coal mill.</li>
-          <li><b>New drains at the existing coal storage and coal feeding area.</b> Their water is sent to the pond in the north. The old route to Ketapang is closed.</li>
+          <li><b>New drains at the coal feeding area.</b> Their water is sent to the pond in the north. The old route to Ketapang is closed.</li>
           <li><b>Other additions:</b> drying beds for the sediment, piling, a water tank and a pump house. The wheel wash is now priced in the BQ (RM80k).</li>
           <li><b>The cost rises by RM193k</b>, from RM2.09 million to RM2.28 million.</li>
         </ul>
@@ -482,12 +492,14 @@ footer { font-size: 12.5px; color: var(--muted); }
           <li><b>Soil strength is not confirmed yet.</b> The report uses 100 kN/m² “pending final soil investigation report”. <span class="why">Why it matters: weaker soil means more piling and a higher cost.</span></li>
           <li><b>Some works have no price.</b> No BQ item was found for the drying beds, the gravel filters, repairing the old south wall, or carting away the rejected coal. <span class="why">Why it matters: ask CNR whether another item covers them.</span></li>
           <li><b>Water may spill at the coal feeding area before it reaches the pond weir.</b> The weir of pond 1 is at 16.40 m. The ground beside the new coal feeding drain is about 15.6–16.2 m, and that drain connects directly to the pond. <span class="why">Why it matters: if the pond level rises in extreme rain, water may back up and collect in the low area first. Ask CNR to check the backwater effect.</span></li>
-          <li><b>Where will pond 2 be built?</b> The drawing puts it beside the weighbridge. The report says “at the Gate A” with coordinates N60507, E-41624, about 125 m away and close to the main drain outlet. No drawing marks Gate A. Here it is shown at that outlet, where the plant knows it as a water gate. <span class="why">Why it matters: the pond must be built where the coal-mill water can reach it.</span></li>
+          <li><b>Where will pond 2 be built?</b> The drawings put it beside the weighbridge. Page 16 of the report says “at the Gate A” and gives N60507, E-41624, which is next to Gate A, about 85 to 125 m from the pond on the drawing. <span class="why">Why it matters: the pond must be built where the coal-mill water can reach it.</span></li>
           <li><b>Pond 2: different sizes.</b> The report and the drawing label say 10 m × 6 m (90 m³). The calculation appendix uses 30 m × 8 m (600 m³), and the shape on the drawing is also about 30 m × 8 m. The calculation summary gives a third volume, 480 m³. The calculation needs 229 m³. <span class="why">Why it matters: if it is built at 90 m³, it is smaller than CNR's own calculated requirement.</span></li>
           <li><b>Pond 1: how deep is it really?</b> The report says 3.75 m on average (2,428 m³). The calculation appendix uses 2.5 m (1,619 m³). On the drawing, from the floor at 14.50 m to the weir at 16.40 m is only 1.9 m (about 1,230 m³, worked out for this page). Requirement: 1,377 m³. <span class="why">Why it matters: the volume below the weir decides how much rainwater can be held.</span></li>
           <li><b>Pond floor level.</b> The report says 4.15 m; the drawing shows 14.50 m. <span class="why">Why it matters: the ground there is 17–19 m, so 4.15 m does not make sense. It is probably a typing error.</span></li>
           <li><b>Pond earthworks look small in the BQ.</b> The BQ has 180 m³ of excavation for the pond, while the volume of pond 1 in the report is 2,428 m³. Part of the site is already an earth drain. <span class="why">Why it matters: missing quantities can become extra claims during the works.</span></li>
           <li><b>Desludging has only a small allowance in the price list.</b> The drawings mark several existing drains and a sump for desludging. The BQ allows RM2,100 for “existing drain cleaning along the roadside” and RM1,580 for repairing 100 m of roadside drain. No other desludging item was found. <span class="why">Why it matters: ask CNR which drains the RM2,100 covers. The rest may be an extra cost.</span></li>
+          <li><b>Does the Gate A check include the water from pond 1?</b> CNR's check of the existing drain at Gate A counts areas D, E, F, J and K (9.22 ha). It leaves out the coal areas A and C (4.15 ha), whose water also reaches Gate A after pond 1. <span class="why">Why it matters: the drain can carry 4.29 m³ a second. CNR's figures give 2.60 without pond 1, and about 3.9 if the 1.3 from the coal areas is added at the same time (added up here).</span></li>
+          <li><b>Where does all the 600 mm drain go?</b> The BQ has 2,141 m. The drains drawn on the sheets add up to about 1,580 m (measured here). <span class="why">Why it matters: the difference of about 560 m is worth about RM140,000.</span></li>
           <li><b>Cut-off drain gradient.</b> The report says 1:500 to 1:800, with a minimum of 1:1000; the drawings say 1:300. <span class="why">Why it matters: a flatter drain flows slowly and silts up faster.</span></li>
           <li><b>Coal feeding sump: the sheets conflict.</b> Sheets 05 and 08/17 close the sump outlet towards the workshop and send the water north. Sheet 10/17 still shows the old route open, with check dams. <span class="why">Why it matters: the contractor needs to know which sheet is right.</span></li>
           <li><b>The orifice location is not marked on the drawings.</b> The report asks for the wall near the safety office to be broken out, but no label for it was found on the drawings. <span class="why">Why it matters: the contractor needs the exact spot.</span></li>
@@ -497,7 +509,7 @@ footer { font-size: 12.5px; color: var(--muted); }
           <li><b>The storage roof and coal feeder are marked “by others”.</b> That means work by another party, so they appear to be outside the RM2.28 million. <span class="why">Why it matters: without a roof, rain still falls on the coal. The total cost may be higher.</span></li>
           <li><b>Road concrete grade.</b> Page 26 of the report says G35 or G40. Page 27 and the BQ say G30. <span class="why">Why it matters: a higher grade costs more.</span></li>
           <li><b>Land beyond the boundary (encroachment).</b> The report summary mentions three locations; the table has four. The table gives 5,520 m² for each of the two locations at Jalan Mata Ayer. The labels on the plan in drawing 17/17 give 1,330 m² and 4,190 m², which add up to 5,520 m². <span class="why">Why it matters: this area may have been counted twice.</span> <a href="https://azimcimaperlis.github.io/CNR/land/">See the Land issue page.</a></li>
-          <li><b>Coordinates.</b> The Northing labels jump by 50 m where the two plan sheets meet. The pond 2 coordinates in the report are also about 75 m away from its position on the drawing. <span class="why">Why it matters: the contractor sets out the site from the coordinates.</span></li>
+          <li><b>Coordinates.</b> The Northing labels jump by 50 m where the two plan sheets meet. <span class="why">Why it matters: the contractor sets out the site from the coordinates.</span></li>
         </ol>
       </section>
 
@@ -600,10 +612,10 @@ const ITEMS = [
     d: [["West", "IL 15.86 → 15.66"], ["South and east", "IL 15.86 → 14.92 → 14.52"], ["Gradient (drawing)", "1:300"], ["Gradient (report)", "1:500 to 1:800"], ["Length", "±480 m (measured from the drawing)"]],
     p: "All the water flows north, to sedimentation pond 1. This drain is also counted as part of the pond's storage volume.", src: "05, 07/17; report p. 17, 78" },
   { id: "scupper", cat: "air", kind: "line", t: "750 mm V scupper drain", s: "Shallow drains north and south of the storage bay, between the lorry road and the storage.", d: [["Gradient", "1:300"]], src: "05, 07/17" },
-  { id: "feed", cat: "air", major: 1, kind: "line", t: "New drains at the existing coal storage and coal feeding area", s: "Collect the coal water here and send it north, no longer to the workshop.",
+  { id: "feed", cat: "air", major: 1, kind: "line", t: "New drains at the coal feeding area", s: "Collect the coal water here and send it north, no longer to the workshop.",
     d: [["Coal feeding area", "IL 15.50 → 15.07"], ["East sump", "IL 14.98"], ["Length", "±340 m (measured from the drawing)"]],
     flag: "The ground beside these drains is 15.6–16.2 m, lower than the pond weir (16.40 m). See Questions for CNR.", src: "05, 07/17" },
-  { id: "links", cat: "air", kind: "line heavy", t: "Box culverts under the concrete road", s: "Two connections under the road from the existing coal storage to the cut-off drain.", src: "05, 07/17" },
+  { id: "links", cat: "air", kind: "line heavy", t: "Box culverts under the concrete road", s: "Two connections under the road from the coal feeding area to the cut-off drain.", src: "05, 07/17" },
   { id: "outlet", cat: "air", major: 1, kind: "line", t: "600 mm discharge drain", s: "Carries settled water from pond 1 to the drain behind the safety office.",
     d: [["Route", "around the outside of the pond, down the east of the storage, along the concrete road, beside the bicycle parking"], ["Length", "±590 m (measured from the drawing)"], ["IL", "15.22 → 14.25"], ["Average gradient", "about 1:600"]],
     p: "Replaces the drain beside the KTM railway in the earlier version.", src: "05, 08/17; report p. 16" },
@@ -620,7 +632,7 @@ const ITEMS = [
   { id: "deslC", cat: "ubah", kind: "line dash", t: "Desludging: weighbridge to Gate A", s: "The last part of the main drain, ending at the Gate A outlet near Jalan Mata Ayer.", d: [["Drawing label", "desludging of existing sediment"]], src: "06, 08/17" },
   { id: "gravA", cat: "ubah", t: "Gravel filter serviced or replaced", s: "The existing gravel filter near the workshop.", src: "05, 08/17" },
   { id: "gravB", cat: "ubah", t: "Gravel filter (east) serviced or replaced", s: "At the main drain outlet by Gate A, near Jalan Mata Ayer.", src: "06, 08/17" },
-  { id: "checkdam", cat: "ubah", t: "Check dams (3 locations)", s: "Small stone dams around the coal feeding sump to hold back coal powder.", d: [["Drawing label", "prop check dam refer to detail"]], flag: "Shown only on sheet 10/17, not on 05 and 08/17.", src: "10/17" },
+  { id: "checkdam", cat: "ubah", kind: "area solid", t: "Check dams (3 locations)", s: "Small stone dams around the coal feeding sump to hold back coal powder.", d: [["Drawing label", "prop check dam refer to detail"]], flag: "Shown only on sheet 10/17, not on 05 and 08/17.", src: "10/17" },
   { id: "stock", cat: "ubah", t: "North coal stockpile removed", s: "The rejected coal on the pond site is levelled and carted away.", d: [["Drawing label", "ex coal/sand/rocks to be cart away to client’s instruction"]], src: "09/17; report p. 17" },
   { id: "exdrainW", cat: "ubah", kind: "line dash", t: "Old earth drain filled in", s: "Dried out, cut back and filled with approved material.", p: "The route was marked by hand and is an estimate only.", src: "05/17" },
   { id: "exdrainE", cat: "ubah", t: "0.9 m concrete drain (east) repaired", s: "Repaired to match the new cut-off drain.", src: "05/17" },
@@ -648,13 +660,20 @@ const $ = id => document.getElementById(id);
 const SZ=19,SATM=[0.0029925124884195384,-2.258936122819088e-06,2.2439583996086707e-06,0.0030123556616994977,408150.22264730046,252633.08079576315];
 async function sat(cv,sc,z){const f=2**(z-19),[a,b,c,d,e0,f0]=SATM.map(v=>v*f),W=cv.width/sc,H=cv.height/sc,U=[0,W].flatMap(x=>[0,H].map(y=>[a*x+c*y+e0,b*x+d*y+f0])),lo=i=>Math.floor(Math.min(...U.map(u=>u[i]))),hi=i=>Math.floor(Math.max(...U.map(u=>u[i])));
 const x=cv.getContext("2d"),X=lo(0),Y=lo(1),k=a*d-b*c,m=[d/k,-b/k,-c/k,a/k],ox=X-e0,oy=Y-f0;x.setTransform(sc*m[0],sc*m[1],sc*m[2],sc*m[3],sc*(m[0]*ox+m[2]*oy),sc*(m[1]*ox+m[3]*oy));
-const J=[];for(let i=X;i<=hi(0);i++)for(let j=Y;j<=hi(1);j++)J.push([i,j]);let bad=0;
-await Promise.all(J.map(([i,j])=>new Promise(r=>{const g=new Image();g.crossOrigin="anonymous";g.onload=()=>{x.drawImage(g,i-X,j-Y,1.004,1.004);r()};g.onerror=()=>{bad++;r()};g.src=`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${j}/${i}`})));
-if(bad>J.length/2)throw Error("sat");return bad}
+const J=[],T=256,q=document.createElement("canvas"),qx=(q.width=(hi(0)-X+1)*T,q.height=(hi(1)-Y+1)*T,q.getContext("2d",{willReadFrequently:true}));for(let i=X;i<=hi(0);i++)for(let j=Y;j<=hi(1);j++)J.push([i,j]);let bad=0;
+await Promise.all(J.map(([i,j])=>new Promise(r=>{const g=new Image();g.crossOrigin="anonymous";g.onload=()=>{qx.drawImage(g,(i-X)*T,(j-Y)*T);r()};g.onerror=()=>{bad++;r()};g.src=`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${j}/${i}`})));
+if(bad>J.length/2)throw Error("sat");
+/* clearer picture: more contrast and crisper edges from the same pixels, nothing invented */
+try{const w=q.width,h=q.height,I=qx.getImageData(0,0,w,h),p=I.data,n=w*h,L=new Float32Array(n),B=new Float32Array(n);for(let i=0;i<n;i++)L[i]=.3*p[4*i]+.59*p[4*i+1]+.11*p[4*i+2];
+for(let y=0;y<h;y++)for(let x0=2,o=y*w;x0<w-2;x0++){const i=o+x0;B[i]=(L[i-2]+L[i+2]+4*(L[i-1]+L[i+1])+6*L[i])/16}
+const lut=new Uint8ClampedArray(512);for(let i=0;i<512;i++)lut[i]=255*Math.pow(Math.max(0,Math.min(1,(i-128-34)/178)),.85);
+for(let y=2;y<h-2;y++)for(let i=y*w+2,e=y*w+w-2;i<e;i++){const d=1.25*(L[i]-(B[i-2*w]+B[i+2*w]+4*(B[i-w]+B[i+w])+6*B[i])/16)+128.5;p[4*i]=lut[Math.max(0,Math.min(511,p[4*i]+d|0))];p[4*i+1]=lut[Math.max(0,Math.min(511,p[4*i+1]+d|0))];p[4*i+2]=lut[Math.max(0,Math.min(511,p[4*i+2]+d|0))]}
+qx.putImageData(I,0,0)}catch(_){}
+x.imageSmoothingQuality="high";x.drawImage(q,0,0,q.width/T,q.height/T);q.width=q.height=0;return bad}
 let satOk = false;
 $("v-sat").addEventListener("click", async e => { const b = e.currentTarget, c = $("L-sat");
   if (!satOk) { b.disabled = true; b.textContent = "Loading…"; try { await sat(c, 1, SZ); satOk = true; } catch (x) {} b.disabled = false; b.textContent = satOk ? "Satellite image" : "Satellite unavailable"; if (!satOk) return; }
-  c.hidden = !c.hidden; b.setAttribute("aria-pressed", !c.hidden); b.style.cssText = "border:2px solid #0b62bd;" + (c.hidden ? "" : "background:var(--ink);color:var(--surface)"); $("sat-cr").hidden = c.hidden; });
+  c.hidden = !c.hidden; stage.classList.toggle("satim", !c.hidden); b.setAttribute("aria-pressed", !c.hidden); b.style.cssText = "border:2px solid #0b62bd;" + (c.hidden ? "" : "background:var(--ink);color:var(--surface)"); $("sat-cr").hidden = c.hidden; });
 const stage = $("stage"), world = $("world"), svg = $("L-vec"), pinsEl = $("pins");
 let D = null, k = 1, tx = 0, ty = 0, sel = null, kMin = 0.05;
 const KMAX = 5, byId = {}, vis = {}, pins = {}, rows = {}, groups = {};
@@ -838,10 +857,18 @@ const CALL = { baffleA: [30, 195, "l"], turn: [30, 273, "l"], toilet: [30, 351, 
   transfer: [1210, 1870, "r"], deslA: [1740, 1770, "l"], deslB: [1330, 1960, "l"], deslC: [2200, 2140, "r"], gravB: [2400, 2350, "c"], pond2: [2130, 2050, "c"] };
 const K0 = 0.4, KMIN = 0.3;
 const LABELS = [
-  { t: "Open coal stockpile", x: 1085, y: 318 }, { t: "Existing coal storage", x: 960, y: 1245 }, { t: "Main store", x: 1700, y: 1330 }, { t: "Football field", x: 1450, y: 690, z: 0.8 },
-  { t: "Office and canteen", x: 1900, y: 1040 }, { t: "Workshop", x: 1460, y: 1690 }, { t: "Process plant", x: 1300, y: 2150 },
-  { t: "Safety office", x: 2235, y: 1625 }, { t: "Lorry gate", x: 2560, y: 1850 }, { t: "Gate A (water gate)", x: 2680, y: 2140 }, { t: "Existing ponds", x: 765, y: 3180, w: 1 },
+  { t: "Open coal stockpile", x: 1085, y: 318 }, { t: "Main store", x: 1700, y: 1330 }, { t: "Football field", x: 1450, y: 690, z: 0.8 },
+  { t: "Office and canteen", x: 1900, y: 1040 }, { t: "Workshop", x: 1460, y: 1690 }, { t: "Raw mill pre-heater", x: 1595, y: 2062 }, { t: "Cement mill", x: 790, y: 2067 }, { t: "Raw material storage hall", x: 2189, y: 2570 }, { t: "Gypsum storage hall", x: 887, y: 2358 },
+  { t: "Packing plant", x: 799, y: 1641, z: 1.5 }, { t: "Coal feeding area", x: 795, y: 1383 }, { t: "Bag loading", x: 671, y: 1507, z: 1.9 }, { t: "Kiln cooler", x: 1275, y: 1997, z: 1.5 }, { t: "Control room", x: 1396, y: 2155, z: 1.5 },
+  { t: "Heavy machinery store", x: 2141, y: 2059, z: 1.5 }, { t: "Weighbridge", x: 2262, y: 1850, z: 1.5 }, { t: "Volleyball court", x: 1678, y: 742, z: 1.9 }, { t: "Surau", x: 2337, y: 1434, z: 1.9 },
+  { t: "Safety office", x: 2235, y: 1625 }, { t: "Lorry gate", x: 2600, y: 1850 }, { t: "Existing ponds", x: 765, y: 3180, w: 1 },
   { t: "Sungai Chuping", x: 1525, y: 3760, r: -40, w: 1 }, { t: "KTM railway", x: 262, y: 1800, r: -80 }, { t: "Jalan Mata Ayer", x: 2440, y: 1250, r: 61, z: 0.8 }
+];
+
+/* the two points where drain water leaves the plant, named on report p. 50 */
+const GATES = [
+  { id: "gateA", t: "Gate A", x: 2600, y: 2218, n: "main drain leaves here", s: "Where the main drain leaves the plant, on the east side by Jalan Mata Ayer.", p: "Water from the football field, offices, main store, workshop and safety office comes here. So does the settled water from pond 1. CNR checked the existing drain (1.5 m wide, 1.8 m deep): it can carry 4.29 m³ a second, and the peak flow is 2.60 m³ a second.", src: "Report p. 50 and 68–70; sheet 08/17" },
+  { id: "gateB", t: "Gate B", x: 2447, y: 2856, n: "southern drain leaves here", s: "Where the southern drain passes under the in-plant railway and runs on to Sungai Chuping.", p: "Water from the process area in the middle of the plant comes here. CNR checked the existing drain (1.5 m wide, 0.6 m deep): it can carry 3.05 m³ a second, and the peak flow is 2.22 m³ a second. CNR proposes no new work here.", src: "Report p. 50 and 71–73; sheet 06/17" }
 ];
 
 const hits = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
@@ -863,6 +890,13 @@ function placePins() {
     if (!SHORT[it.id] || !ok) p.classList.remove("named", "al", "call");
   });
   const sr = stage.getBoundingClientRect();
+  GATES.forEach(g => {
+    if (!g.el) return; const x = g.x * k + tx, y = g.y * k + ty, ok = lay.lbl.checked && x > 0 && y > 0 && x < w && y < h;
+    g.el.hidden = !ok; if (!ok) return;
+    g.el.classList.toggle("sm", k < 0.45 || w < 600 || x > w - 260); g.el.style.left = x + "px"; g.el.style.top = y + "px";
+    const r = g.el.lastElementChild, L = x + 18 + r.offsetWidth > w; g.el.classList.toggle("lft", L);
+    boxes.push(L ? [x - 15 - r.offsetWidth, y - 13, x + 10, y + 13, g.id] : [x - 10, y - 13, x + 15 + r.offsetWidth, y + 13, g.id]);
+  });
   stage.querySelectorAll(".views, .zoom, .mapkey, .scalebar").forEach(e => { const r = e.getBoundingClientRect(); if (r.width) boxes.push([r.left - sr.left, r.top - sr.top, r.right - sr.left, r.bottom - sr.top, "ui"]); });
   let leads = "";
   named.sort((a, b) => (b[0].major || 0) - (a[0].major || 0));
@@ -895,7 +929,7 @@ function placePins() {
   LABELS.forEach(l => {
     const x = l.x * k + tx, y = l.y * k + ty;
     let ok = showL && zm >= (l.z || 0) && x > -40 && y > -20 && x < w + 40 && y < h + 20;
-    if (ok && !l.r) { const B = [x - l.hw, y - 11, x + l.hw, y + 11]; ok = !boxes.some(o => hits(B, o)); }
+    if (ok && !l.r) { const B = [x - l.hw, y - 11, x + l.hw, y + 11]; ok = !boxes.some(o => hits(B, o)); if (ok) boxes.push([B[0] - 6, B[1], B[2] + 6, B[3]]); }
     l.el.hidden = !ok;
     if (ok) { l.el.style.left = x + "px"; l.el.style.top = y + "px"; }
   });
@@ -946,9 +980,9 @@ handle.addEventListener("pointerenter", e => { if (e.pointerType === "mouse" && 
 const TOUR = [
   { t: "The problem today", ids: ["stock", "orifice"], work: 1, s: "The coal stockpile is exposed to rain. Rainwater carries coal dust into the drains and towards Sungai Chuping. The workshop also gets flash floods: its ground is low, it has no proper drain leading to the main drain, and a small orifice near the safety office holds the water back." },
   { t: "Gather the coal in one place", ids: ["store1", "store2", "pcw", "exwall"], s: "The two green areas are the new coal storage sites. Concrete walls at least 2.4 m high are installed so the coal can be piled high without spilling out. The storage roof is marked as work by others." },
-  { t: "Surround it with drains", ids: ["cutoff", "scupper", "feed", "links", "plug", "exdrainW", "exdrainE"], s: "A 600 mm concrete drain runs around the storage. The existing coal storage and coal feeding area also get new drains. All the dirty water is sent north, and the old route to Ketapang is closed." },
+  { t: "Surround it with drains", ids: ["cutoff", "scupper", "feed", "links", "plug", "exdrainW", "exdrainE"], s: "A 600 mm concrete drain runs around the storage. The coal feeding area also gets new drains. All the dirty water is sent north, and the old route to Ketapang is closed." },
   { t: "Settle the dust in pond 1", ids: ["pond", "baffleA", "baffleB", "culvert", "dry"], s: "The rejected coal piled on this site is levelled and carted away. Dirty water enters the sedimentation pond, a concrete channel 185 m long. The water moves slowly inside, so the dust falls to the bottom. The sediment is dug out and dried on the drying beds. The diagram “How the sedimentation pond works” in this panel shows how." },
-  { t: "Carry the water out to the east", ids: ["outlet", "orifice"], s: "The settled water is carried by a new drain, ±590 m long, along the concrete road to the main drain behind the safety office. There, the orifice wall blocking the way is broken out so the water can flow full." },
+  { t: "Carry the water out to the east", ids: ["outlet", "orifice"], gate: 1, s: "The settled water is carried by a new drain, ±590 m long, along the concrete road to the main drain behind the safety office. There, the orifice wall blocking the way is broken out so the water can flow full. The main drain then takes it to Gate A, where it leaves the plant." },
   { t: "Lorries leave without carrying dust", ids: ["road", "wash", "turn", "toilet"], s: "An 8 m wide concrete road is built for lorries going to the storage. Before leaving, lorries pass through an automatic wheel wash so dust is not carried onto other roads. At the end of the road there is a lorry turning area and a toilet." },
   { t: "Solve the workshop flooding", ids: ["transfer", "deslA", "deslB", "deslC", "gravA", "gravB", "checkdam"], s: "New drains are installed on three sides of the workshop and run into the large concrete drain. The existing drains are desludged, the gravel filters are serviced or replaced, and check dams are installed to hold back coal powder." },
   { t: "A second pond by the weighbridge", ids: ["pond2"], s: "Another, smaller sedimentation pond is built near the weighbridge to treat water from the coal mill before it enters the main drain." },
@@ -962,7 +996,7 @@ TOUR.forEach((st, i) => {
   b.addEventListener("click", () => tourGo(i));
   $("tour-steps").appendChild(b);
 });
-function highlight(ids, work) {
+function highlight(ids, work, gate) {
   select(null); multi = new Set(ids);
   svg.classList.add("has-sel");
   svg.querySelectorAll(".it").forEach(g => g.classList.toggle("sel", multi.has(g.dataset.id)));
@@ -973,6 +1007,7 @@ function highlight(ids, work) {
     if (g) { const b = g.getBBox(); grow(b.x, b.y, b.x + b.width, b.y + b.height); }
     if (a) grow(a[0], a[1], a[0], a[1]);
   });
+  if (gate) grow(GATES[0].x + 60, GATES[0].y, GATES[0].x, GATES[0].y);
   if (work || x1 - x0 < 40) fitWork(); else fit(x0, y0, x1, y1, 70, 2.2);
 }
 function tourGo(i) {
@@ -987,7 +1022,7 @@ function tourGo(i) {
   preset(true, true, false, false);
   ITEMS.forEach(it => { if (st.ids.includes(it.id) && !vis[it.id]) { vis[it.id] = true; $("c-" + it.id).checked = true; } });
   applyVis();
-  highlight(st.ids, st.work);
+  highlight(st.ids, st.work, st.gate);
   if (ti === 3) openSection(document.querySelector(".fig").closest("section"));
 }
 $("tour-next").addEventListener("click", () => tourGo(ti === TOUR.length - 1 ? 0 : ti + 1));
@@ -1076,6 +1111,11 @@ fetch("plan-data.json").then(r => { if (!r.ok) throw new Error(r.status); return
     const e = document.createElement("div"); e.className = "lbl" + (l.w ? " w" : ""); e.textContent = l.t; e.hidden = true;
     if (l.r) e.style.setProperty("--r", l.r + "deg");
     pinsEl.appendChild(e); l.el = e; l.hw = l.t.length * 3.9 + 4;
+  });
+  GATES.forEach(g => {
+    const e = document.createElement("button"); e.type = "button"; e.className = "gate"; e.hidden = true; e.innerHTML = `<i></i><span>${g.t}<small>${g.n}</small></span>`; e.setAttribute("aria-label", `${g.t}: ${g.n}`);
+    e.addEventListener("click", ev => { ev.stopPropagation(); select(null); $("cap-t").textContent = g.t; $("cap-s").textContent = `${g.s} ${g.p} (${g.src})`; $("cap-x").hidden = false; $("caption").style.setProperty("--cap", "#0b5563"); fit(g.x - 330, g.y - 260, g.x + 330, g.y + 260, 20); });
+    pinsEl.appendChild(e); g.el = e;
   });
   svg.querySelectorAll(".it:not(.zone)").forEach(g => g.style.pointerEvents = "auto");
   ITEMS.forEach(it => {

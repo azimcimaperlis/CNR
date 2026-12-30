@@ -19,8 +19,8 @@ im=Image.open(N+'page/aras.png').resize((670,960)); im.save(S+'aras.png')
 H=open(N+'v3/2d.html',encoding='utf-8').read()
 pick=lambda a,b:H[H.index(a):H.index(b,H.index(a))+len(b)]
 js=pick('const ITEMS = [','\n];')+pick('const SHORT = {','};')+pick('const TOUR = [','\n];')
-js+=pick('const WHY = {','\n};')+pick('const LABELS = [','\n];')
-js+='console.log(JSON.stringify({ITEMS:ITEMS.map(({id,cat,major,t,s,d,p,flag,src},i)=>({id,cat,major,t,s,d,p,flag,src,n:i+1})).filter(i=>SHORT[i.id]),SHORT,TOUR,WHY,LABELS}))'
+js+=pick('const WHY = {','\n};')+pick('const LABELS = [','\n];')+pick('const GATES = [','\n];')
+js+='console.log(JSON.stringify({ITEMS:ITEMS.map(({id,cat,major,t,s,d,p,flag,src},i)=>({id,cat,major,t,s,d,p,flag,src,n:i+1})).filter(i=>SHORT[i.id]),SHORT,TOUR,WHY,LABELS,GATES}))'
 T=subprocess.run(['node','-e',js],capture_output=True,text=True,check=True).stdout.strip()
 P=N+'v3/package/'
 t=open(N+'v3/page.html',encoding='utf-8').read()
