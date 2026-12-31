@@ -14,6 +14,7 @@ To run locally, serve the folder (`python3 -m http.server`). Opening `index.html
 - CNR's proposed works, version 09.12.2026 (sheets 05 to 10/17), as a selectable layer: two sedimentation ponds, cut-off drain, discharge drain, concrete road, transfer drain and others.
 - A ground level map built from 1,469 levels read from the survey, with 14 named zones from low to high.
 - A plain-language summary, a 9-step guided tour, a glossary, changes since version 14.10.2026 and questions for CNR.
+- A price list (BQ) check in `bq/` (built by `tools/bq-page.py`): CNR's quantities against its drawings, its report and its own arithmetic. Unit rates are left out.
 - Optional satellite imagery, loaded live from Esri World Imagery. No satellite image is stored in this repo.
 - A land issue page: the four strips CNR suspects are outside the lot boundary (drawing 17/17), subject to a certified survey.
 
