@@ -13,7 +13,8 @@ a=np.array(Image.open(N+'page/base-clean.webp')).astype(int); m=(np.abs(a-[217,2
 m=cv2.morphologyEx(m,cv2.MORPH_CLOSE,np.ones((5,5),np.uint8)); m=cv2.morphologyEx(m,cv2.MORPH_OPEN,np.ones((7,7),np.uint8))
 c,_=cv2.findContours(m,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE); c=[cv2.approxPolyDP(q,3,True)[:,0].tolist() for q in c if cv2.contourArea(q)>19.36*25]
 D=json.load(open(N+'page/plan-data.json'))
-json.dump(dict(cols=h.shape[1],rows=h.shape[0],dz=d.ravel().tolist(),ok=''.join(map(str,o.ravel())),bld=c,shapes={k:v for k,v in D['shapes'].items() if k[:2]!='z_'},anchors=D['anchors']),open(S+'model.json','w'),separators=(',',':'))
+hb=json.load(open(N+'v3/heights.json')); assert len(hb['bh'])==len(c)
+json.dump(dict(cols=h.shape[1],rows=h.shape[0],dz=d.ravel().tolist(),ok=''.join(map(str,o.ravel())),bld=c,bh=hb['bh'],parts=hb['parts']+hb['round'],shapes={k:v for k,v in D['shapes'].items() if k[:2]!='z_'},anchors=D['anchors']),open(S+'model.json','w'),separators=(',',':'))
 Image.open(N+'page/base-clean.webp').save(S+'base.webp',quality=80)
 im=Image.open(N+'page/aras.png').resize((670,960)); im.save(S+'aras.png')
 H=open(N+'v3/2d.html',encoding='utf-8').read()

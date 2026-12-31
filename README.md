@@ -35,7 +35,8 @@ Black: new drain carrying coal water. Blue: new drain carrying rain or settled w
 - CNR's Northing labels differ by 50 m between the north and south sheets. The sheets are joined by matching buildings, using the south sheet's labels.
 - Levels between survey points are estimated in a straight line. There are no survey points inside buildings.
 - Zones and numbered points were placed by hand. The orifice position follows the report text, because it is not marked on the drawings.
-- Heights of existing buildings, the old wall, the tank and the toilet in the 3D model are estimates.
+- Building and silo heights in the 3D model are satellite estimates, not survey heights: Google Open Buildings 2.5D Temporal (CC BY 4.0), median of 2019, 2021, 2022 and 2023 inside each CNR outline (`tools/building-heights.json`). Low buildings are close; tall towers and silos can be out by 10 m or more. The outline beside the northern coal store has no building in that data, so it is drawn flat.
+- Heights of the old wall, the tank and the toilet in the 3D model are estimates.
 - The two existing coal stores in the north are shown half see-through after completion, because CNR does not say whether they are kept.
 - This is a summary for reference, not a construction drawing.
 

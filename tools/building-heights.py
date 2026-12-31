@@ -1,0 +1,61 @@
+# Existing building heights for the 3D page: median of Google Open Buildings 2.5D Temporal
+# (2019, 2021, 2022, 2023) inside each CNR footprint. Round tanks and silos come from CNR's DWG circles.
+import pickle,re,json,math,numpy as np
+from rasterio.warp import transform
+from rasterio.features import rasterize,shapes
+from affine import Affine
+from shapely.geometry import Polygon,Point,shape
+from PIL import Image,ImageDraw,ImageFont
+hs=[]
+for f in('g2019.pkl','g2021.pkl','g2022.pkl','g.pkl'):
+    k,crs,_,a,tr=pickle.load(open(f,'rb'))[0];hs.append(np.nan_to_num(a[1]))
+tr=Affine(*tr[:6]);H=np.median(hs,axis=0)
+t=open('../v3/site/index.html',encoding='utf-8').read();B=json.loads(re.search(r'id="d-model">(.*?)</script>',t,re.S).group(1))['bld']
+M=[0.0029925124884195384,-2.258936122819088e-06,2.2439583996086707e-06,0.0030123556616994977,408150.22264730046,252633.08079576315];n=2**19;P=4.4
+def utm(p):
+    X=[M[0]*x+M[2]*y+M[4] for x,y in p];Y=[M[1]*x+M[3]*y+M[5] for x,y in p]
+    return list(zip(*transform('EPSG:4326',crs,[v/n*360-180 for v in X],[math.degrees(math.atan(math.sinh(math.pi*(1-2*v/n)))) for v in Y])))
+# linear map px -> utm for the inverse
+A=np.array([[0,0,1],[2948,0,1],[0,4224,1],[2948,4224,1]],float);U=np.array(utm([a[:2] for a in A]));C=np.linalg.lstsq(A,U,rcond=None)[0].T;px=~Affine(*C.ravel())
+def msk(pg):
+    if pg.is_empty: return np.zeros(H.shape,bool)
+    return rasterize([(pg,1)],H.shape,transform=tr)==1
+G=[Polygon(utm(p)).buffer(0) for p in B]
+O=pickle.load(open('../au/z.pkl','rb'));cs={(round(o[2],1),round(o[3],1),round(o[5],1)) for o in O if o[1]=='CIRCLE' and -39400<o[2]<-38300 and o[5]>4}
+CI=[]
+for x,y,r in sorted(cs):
+    c=((x-3105+42235)*P,(61045-y)*P);poly=[[round(c[0]+r*P*math.cos(i*math.pi/12)),round(c[1]+r*P*math.sin(i*math.pi/12))] for i in range(24)];CI.append((poly,Polygon(utm(poly)),c,r))
+r5=lambda v:round(float(v)*2)/2
+silo=[];sg=[]
+for poly,g,c,r in CI:
+    same=[i for i,q in enumerate(G) if q.intersection(g).area/q.union(g).area>.6];ins=[i for i,q in enumerate(G) if q.intersection(g).area/g.area>.5]
+    m=msk(g.buffer(-1.5));h=r5(np.median(H[m]));yr=[float(np.median(q[m])) for q in hs];print('circle',[round(v) for v in c],r,'h',h,yr,'same',same,'inside',ins)
+    if not same: silo.append([poly,h,ins]);sg.append(g)
+bh=[];tw=[]
+from shapely.ops import unary_union
+S=unary_union(sg)
+for i,g in enumerate(G):
+    ar=g.area;q=g.difference(S.buffer(2));e=q.buffer(-1.5) if ar>300 else q;v=H[msk(e if e.area>20 else g)]
+    b=np.median(v) if len(v) else 0;h=r5(b)
+    if h<2.5: bh.append(None);continue
+    bh.append(h)
+    if ar>600:
+        m=msk(e)&(H>max(1.4*b,b+6))
+        for s,val in shapes(m.astype('uint8'),mask=m,transform=tr):
+            s=shape(s).buffer(-1.5).buffer(1.5).simplify(1.6)
+            for z in getattr(s,'geoms',[s]):
+                if z.area>70:
+                    th=r5(np.percentile(H[msk(z)],75));tw.append([[[round(c) for c in px*pt] for pt in list(z.exterior.coords)[:-1]],th,i])
+keep=[]
+for p,h,ins in silo:
+    if ins and h<bh[ins[0]]+3 if ins and bh[ins[0]] else False: continue
+    keep.append([p,max(h,2.5),ins])
+json.dump(dict(source='Google Open Buildings 2.5D Temporal v1 (CC BY 4.0), median of 2019, 2021, 2022, 2023',bh=bh,parts=[[p,h] for p,h,_ in tw],round=[[p,h] for p,h,_ in keep]),open('heights.json','w'),separators=(',',':'))
+print('bh',[(i,round(G[i].area),h) for i,h in enumerate(bh)]);print('parts',[(i,h,len(p),round(Polygon(p).area/P/P)) for p,h,i in tw]);print('round',len(keep))
+im=Image.new('RGB',(2948,4224),'white');d=ImageDraw.Draw(im);f=ImageFont.load_default(30)
+cl=lambda h:(255,max(0,230-int(h*3.4)),max(0,200-int(h*4)))
+for p,h in list(zip(B,bh))+[(p,h) for p,h,_ in tw]+[(p,h) for p,h,_ in keep]:
+    d.polygon([tuple(a) for a in p],fill=cl(h) if h else '#ccd',outline='black')
+for p,h in list(zip(B,bh))+[(p,h) for p,h,_ in tw]+[(p,h) for p,h,_ in keep]:
+    d.text((sum(a[0] for a in p)/len(p)-20,sum(a[1] for a in p)/len(p)-14),str(h),fill='blue',font=f)
+im.crop((300,150,2900,3100)).resize((1300,1475)).save('hp.png')
