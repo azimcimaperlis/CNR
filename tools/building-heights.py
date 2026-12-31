@@ -49,7 +49,8 @@ for i,g in enumerate(G):
                 if z.area>70:
                     th=r5(np.percentile(H[msk(z)],75));tw.append([[[round(c) for c in px*pt] for pt in list(z.exterior.coords)[:-1]],th,i])
 # map px centre of each measured silo -> height (m)
-MEAS={(610,1599):55,(726,1620):52,(612,1856):34,(596,1949):34,(1720,2371):38,(1809,2387):34,(2209,2170):35,(1188,1983):34,(1071,2129):37,(1647,1998):57,(1705,2008):57}
+# the first two and the last but two come from CIMA's 1986 as-built elevations (FL+58 200 and FL+52 300 marks)
+MEAS={(610,1599):55,(726,1620):55,(612,1856):34,(596,1949):34,(1720,2371):38,(1809,2387):34,(2209,2170):35,(1188,1983):34,(1071,2129):45,(1647,1998):57,(1705,2008):57}
 hit=set()
 def meas(p):
     x=sum(a[0] for a in p)/len(p);y=sum(a[1] for a in p)/len(p)
@@ -67,7 +68,14 @@ for p,h,ins in silo:
     if ins and h<bh[ins[0]]+3 if ins and bh[ins[0]] else False: continue
     keep.append([p,max(h,2.5),ins])
 assert hit==set(MEAS),set(MEAS)-hit
-json.dump(dict(source='Google Open Buildings 2.5D Temporal v1 (CC BY 4.0), median of 2019, 2021, 2022, 2023; tallest structures and the eastern coal store measured from the 25 Feb 2026 satellite image (Esri, Vantor)',bh=bh,parts=[[p,h] for p,h,_ in tw],round=[[p,h] for p,h,_ in keep]),open('heights.json','w'),separators=(',',':'))
+def ring(c,rad): return [[round(c[0]+rad*P*math.cos(i*math.pi/12),1),round(c[1]+rad*P*math.sin(i*math.pi/12),1)] for i in range(24)]
+def rect(c,e,n,w,d,a=.19): # centre offset east/north of the silo centre, size east-west and north-south, in metres on the plant grid
+    f=lambda u,v:[round(c[0]+(u*math.cos(a)+v*math.sin(a))*P,1),round(c[1]+(u*math.sin(a)-v*math.cos(a))*P,1)]
+    return [f(e-w/2,n-d/2),f(e+w/2,n-d/2),f(e+w/2,n+d/2),f(e-w/2,n+d/2)]
+k=(1071,2129);cap=[ # rings of [outline, height]: silo 3 cone and top house, top houses of silos 1 (east) and 2 (west)
+ [[ring(k,14.7),45],[ring(k,4.9),52.3]],[[rect(k,0,4,8,11.6),52.3],[rect(k,0,4,8,11.6),61.5]],
+ [[rect((726,1620),0,0,11,5.8),55],[rect((726,1620),0,0,11,5.8),61.5]],[[rect((610,1599),3,-1.7,7.9,9.2),55],[rect((610,1599),3,-1.7,7.9,9.2),63.5]]]
+json.dump(dict(caps=cap,source='Google Open Buildings 2.5D Temporal v1 (CC BY 4.0), median of 2019, 2021, 2022, 2023; tallest structures and the eastern coal store measured from the 25 Feb 2026 satellite image (Esri, Vantor); silos west of the packing plant and the largest silo from the 1986 as-built elevations',bh=bh,parts=[[p,h,i] for p,h,i in tw],round=[[p,h,ins[0] if ins else -1] for p,h,ins in keep],capon=[16,16,40,44]),open('heights.json','w'),separators=(',',':'))
 print('bh',[(i,round(G[i].area),h) for i,h in enumerate(bh)]);print('parts',[(i,h,len(p),round(Polygon(p).area/P/P)) for p,h,i in tw]);print('round',len(keep))
 im=Image.new('RGB',(2948,4224),'white');d=ImageDraw.Draw(im);f=ImageFont.load_default(30)
 cl=lambda h:(255,max(0,230-int(h*3.4)),max(0,200-int(h*4)))
