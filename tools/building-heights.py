@@ -1,5 +1,7 @@
 # Existing building heights for the 3D page: median of Google Open Buildings 2.5D Temporal
 # (2019, 2021, 2022, 2023) inside each CNR footprint. Round tanks and silos come from CNR's DWG circles.
+# The tallest structures are then replaced by heights measured from shadow length and roof offset in the
+# 0.34 m satellite image of 25 Feb 2026 (sun elevation 64.9 deg, azimuth 128.3 deg, fitted on 8 silos; about +-5 m).
 import pickle,re,json,math,numpy as np
 from rasterio.warp import transform
 from rasterio.features import rasterize,shapes
@@ -46,11 +48,26 @@ for i,g in enumerate(G):
             for z in getattr(s,'geoms',[s]):
                 if z.area>70:
                     th=r5(np.percentile(H[msk(z)],75));tw.append([[[round(c) for c in px*pt] for pt in list(z.exterior.coords)[:-1]],th,i])
+# map px centre of each measured silo -> height (m)
+MEAS={(610,1599):55,(726,1620):52,(612,1856):34,(596,1949):34,(1720,2371):38,(1809,2387):34,(2209,2170):35,(1188,1983):34,(1071,2129):37,(1647,1998):57,(1705,2008):57}
+hit=set()
+def meas(p):
+    x=sum(a[0] for a in p)/len(p);y=sum(a[1] for a in p)/len(p)
+    for c,h in MEAS.items():
+        if math.hypot(x-c[0],y-c[1])<18: hit.add(c);return h
+silo=[[p,meas(p) or h,ins] for p,h,ins in silo]
+bh=[(meas(p) if G[i].area<460 else None) or h for i,(p,h) in enumerate(zip(B,bh))]
+bh[61]=12.0  # eastern coal store: built after the 2023 data, seen in the 2026 image; roof edge about 12 m
+inv=np.linalg.inv(np.array([[M[0],M[2]],[M[1],M[3]]]))
+def box(x0,y0,x1,y1,k): # tile px at zoom 19 (origin 408149,252633) -> map px, k = slant
+    return [[round(float(c)) for c in inv@np.array([x/256+408149-M[4],y/256+252633-M[5]])] for x,y in((x0+k,y0),(x1+k,y0+6),(x1,y1+6),(x0,y1))]
+tw=[[p,45.0 if i==20 else h,i] for p,h,i in tw]+[[box(1545,1628,1583,1660,5),78.0,20],[box(1660,1711,1700,1773,8),78.0,-1]]
 keep=[]
 for p,h,ins in silo:
     if ins and h<bh[ins[0]]+3 if ins and bh[ins[0]] else False: continue
     keep.append([p,max(h,2.5),ins])
-json.dump(dict(source='Google Open Buildings 2.5D Temporal v1 (CC BY 4.0), median of 2019, 2021, 2022, 2023',bh=bh,parts=[[p,h] for p,h,_ in tw],round=[[p,h] for p,h,_ in keep]),open('heights.json','w'),separators=(',',':'))
+assert hit==set(MEAS),set(MEAS)-hit
+json.dump(dict(source='Google Open Buildings 2.5D Temporal v1 (CC BY 4.0), median of 2019, 2021, 2022, 2023; tallest structures and the eastern coal store measured from the 25 Feb 2026 satellite image (Esri, Vantor)',bh=bh,parts=[[p,h] for p,h,_ in tw],round=[[p,h] for p,h,_ in keep]),open('heights.json','w'),separators=(',',':'))
 print('bh',[(i,round(G[i].area),h) for i,h in enumerate(bh)]);print('parts',[(i,h,len(p),round(Polygon(p).area/P/P)) for p,h,i in tw]);print('round',len(keep))
 im=Image.new('RGB',(2948,4224),'white');d=ImageDraw.Draw(im);f=ImageFont.load_default(30)
 cl=lambda h:(255,max(0,230-int(h*3.4)),max(0,200-int(h*4)))
