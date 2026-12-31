@@ -289,7 +289,7 @@ TX.ITEMS.forEach(i=>{const p=mk(i.id,`<b>${i.n}</b><span>${TX.SHORT[i.id]}</span
 const lv=(id,t)=>{mk(id,`<span>${t}</span>`,"lv","#a3211b",0,()=>U.mx.value>0||U.lo.value>13.81).b.tabIndex=-1};
 lv("lvLo","14.09 m, lowest");lv("lvHi","19.47 m, highest");lv("lvWs","Workshop, about 16.0 m");
 const roof=(x,y)=>Math.max(0,...[...M.bld.map((p,i)=>[p,M.bh[i]||0]),...M.parts].filter(([p])=>{let c=false;p.forEach((a,i)=>{const b=p[(i+1)%p.length];if(a[1]>y!==b[1]>y&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c});return c}).map(q=>q[1]));
-TX.LABELS.filter(l=>l.t!=="Open coal stockpile").forEach((l,i)=>{const p=mk("lm"+i,`<span>${l.t}</span>`,"lv","#5b6662",/Workshop|gate|office|Chuping/.test(l.t)?2:4,()=>true);p.a=[l.x,l.y];p.up=roof(l.x,l.y);p.b.tabIndex=-1});
+TX.LABELS.filter(l=>l.t!=="Open coal stockpile").forEach((l,i)=>{const p=mk("lm"+i,`<span>${l.t}</span>`,"lv","#5b6662",/Workshop|gate|office|Chuping/.test(l.t)?2:4,()=>true);p.a=l.g||[l.x,l.y];p.up=roof(...p.a);p.b.tabIndex=-1});
 TX.GATES.forEach(g=>{const p=mk(g.id,`<b>⊟</b><span>${g.t}<small>${g.n}</small></span>`,"gt","#0b5563",0,()=>true);p.a=[g.x,g.y];p.b.onclick=()=>gate(g,true)});
 const near=()=>cam.position.distanceTo(ct.target)<260;[["Lorry, 12 m",[727,664],()=>near()&&mode==="new"],["Lorry, 12 m",[1660,1183],near],["Person, 1.7 m",[1252,470],()=>near()&&mode==="new"],["Person, 1.7 m",[1400,1772],near]].forEach(([t,a,f],i)=>{const p=mk("sz"+i,`<span>${t}</span>`,"lv","#8a6a00",5,f);p.a=a;p.b.tabIndex=-1});
 {const p=mk("pool","<span>Water collects on the low ground</span>","lv","#0b4f6c",-1,()=>mode==="now"&&U.pl.value>15.7);p.a=[1500,1770];p.b.tabIndex=-1}
